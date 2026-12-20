@@ -1,0 +1,157 @@
+---
+// URL historique conservée : /about-us/ (EN /en/about-us/, ES /es/sobre-nosotros/)
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import { getLang, r } from '../i18n';
+import { getSite, getStory } from '../i18n/data';
+import { ui } from '../i18n/ui';
+import { imgUrl } from '../lib/img';
+
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const u = ui(lang);
+const { maison, chef, philosophy, eva } = getStory(lang);
+const timeline = chef.timeline.filter((t) => t.publish);
+const q = (s: string) => (lang === 'en' ? `“${s}”` : `« ${s} »`);
+
+const T = {
+  fr: {
+    title: 'Notre histoire — Jhonny Setjo & Eva Morella | Madriz Bistro, Crans-Montana',
+    description: 'L’histoire de Madriz Bistro à Crans-Montana : le parcours du chef Jhonny Setjo (DiverXO, StreetXO, Four Seasons Madrid) et d’Eva Morella, sommelière, entre champagne et Guide Repsol.',
+    eyebrow: 'Notre histoire', heroTitle: 'Un rêve partagé, <em>entre Madrid et les Alpes.</em>',
+    maisonSuffix: '— ou l’accent madrilène.', discoverMenu: 'Découvrez la carte du chef',
+    chef: 'Le chef', portrait: 'Portrait', timeline: 'Parcours de Jhonny Setjo',
+    followJhonny: 'Suivre Jhonny sur Instagram', followEva: 'Suivre Eva sur Instagram',
+  },
+  en: {
+    title: 'Our story — Jhonny Setjo & Eva Morella | Madriz Bistro, Crans-Montana',
+    description: 'The story of Madriz Bistro in Crans-Montana: the career of chef Jhonny Setjo (DiverXO, StreetXO, Four Seasons Madrid) and of Eva Morella, sommelier, from champagne to the Repsol Guide.',
+    eyebrow: 'Our story', heroTitle: 'A shared dream, <em>between Madrid and the Alps.</em>',
+    maisonSuffix: '— or the Madrid accent.', discoverMenu: 'Discover the chef’s menu',
+    chef: 'The chef', portrait: 'Portrait', timeline: 'Jhonny Setjo’s career',
+    followJhonny: 'Follow Jhonny on Instagram', followEva: 'Follow Eva on Instagram',
+  },
+  es: {
+    title: 'Nuestra historia — Jhonny Setjo y Eva Morella | Madriz Bistro, Crans-Montana',
+    description: 'La historia de Madriz Bistro en Crans-Montana: la trayectoria del chef Jhonny Setjo (DiverXO, StreetXO, Four Seasons Madrid) y de Eva Morella, sumiller, entre el champán y la Guía Repsol.',
+    eyebrow: 'Nuestra historia', heroTitle: 'Un sueño compartido, <em>entre Madrid y los Alpes.</em>',
+    maisonSuffix: '— o el acento madrileño.', discoverMenu: 'Descubra la carta del chef',
+    chef: 'El chef', portrait: 'Retrato', timeline: 'Trayectoria de Jhonny Setjo',
+    followJhonny: 'Seguir a Jhonny en Instagram', followEva: 'Seguir a Eva en Instagram',
+  },
+}[lang];
+
+const people = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Person', name: 'Jhonny Setjo', jobTitle: u.founderChef, worksFor: { '@id': `${site.url}/#restaurant` }, sameAs: [site.social.chefInstagram] },
+    { '@type': 'Person', name: 'Eva Morella', jobTitle: u.founderEva, worksFor: { '@id': `${site.url}/#restaurant` }, sameAs: [site.social.evaInstagram] },
+  ],
+};
+---
+<Base
+  title={T.title}
+  description={T.description}
+  image={imgUrl('chef-jhonny/jhonny-setjo-portrait', 1200)}
+  jsonLd={[people]}
+>
+  <PageHero eyebrow={T.eyebrow} crumb={T.eyebrow} title={T.heroTitle} lead={maison.paragraphs[0]} image="restaurant-interieur/salle-soir-panoramique" position="50% 60%" />
+
+  <!-- La maison -->
+  <section class="section theme-light">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow" data-reveal>{maison.eyebrow}</span>
+        <h2 data-split data-reveal="fade">{maison.title.replace(/\.$/, '')} <em>{T.maisonSuffix}</em></h2>
+        <p class="lead" data-reveal>{maison.lead}</p>
+        {maison.paragraphs.slice(1).map((p) => <p data-reveal>{p}</p>)}
+        <p data-reveal style="margin-top:2rem"><a class="link-line" href={r('menu', lang)}>{T.discoverMenu}</a></p>
+      </div>
+      <div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/enseigne-madriz-bistro" sizes="(max-width: 900px) 100vw, 45vw" reveal position="40% 30%" /></div>
+    </div>
+  </section>
+
+  <!-- Le chef : portrait magazine -->
+  <section class="section chef" id="parcours" aria-labelledby="chef-h">
+    <div class="wrap">
+      <div class="section-index"><span class="eyebrow">{T.chef}</span><span class="num">{T.portrait}</span></div>
+      <div class="chef-layout">
+        <div class="chef-portrait">
+          <div class="ratio"><Img src="chef-jhonny/jhonny-setjo-portrait" sizes="(max-width: 900px) 88vw, 46vw" reveal position="50% 20%" /></div>
+          <span class="tag">{chef.role}</span>
+        </div>
+        <div class="chef-copy">
+          <h2 class="chef-name" id="chef-h" data-split data-reveal="fade"><span>Jhonny</span> <span>Setjo</span></h2>
+          <h3 data-reveal>{chef.title}</h3>
+          <p class="lead" data-reveal>{chef.lead}</p>
+          {chef.paragraphs.map((p) => <p data-reveal>{p}</p>)}
+
+          <ol class="timeline" aria-label={T.timeline}>
+            {timeline.map((t, i) => (
+              <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+                <div>
+                  <span class="t-place">{t.place}</span>
+                  <h4>{t.title}</h4>
+                  <p>{t.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <blockquote class="chef-quote" data-reveal>
+            <p>{q(chef.ownQuote.text)}</p>
+            <cite><a href={chef.ownQuote.url} target="_blank" rel="noopener">{chef.ownQuote.source}</a></cite>
+          </blockquote>
+          <p data-reveal style="margin-top:2.25rem"><a class="link-line" href={site.social.chefInstagram} target="_blank" rel="noopener">{T.followJhonny}</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophie -->
+  <section class="section theme-bordeaux philo" aria-labelledby="philo-h">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow eyebrow--plain" data-reveal>{philosophy.eyebrow}</span>
+      <h2 id="philo-h" class="bigquote" style="font-style:normal" data-split data-reveal="fade">{philosophy.title}</h2>
+      <p class="philo-text" data-reveal>{philosophy.text}</p>
+      <ul class="values">
+        {philosophy.values.map((v, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{v.word}</strong><span>{v.text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Eva Morella -->
+  <section class="section theme-walnut vins" id="eva" aria-labelledby="eva-h">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <div class="section-index"><span class="eyebrow">{eva.role}</span><span class="num">{T.portrait}</span></div>
+      <div class="vins-layout">
+        <div class="vins-media">
+          <div class="ratio" style="aspect-ratio:4/5"><Img src="eva-morella/eva-morella-portrait" sizes="(max-width: 900px) 72vw, 36vw" reveal position="50% 30%" /></div>
+          <div class="vins-eva" style="aspect-ratio:2/3"><Img src="vins-et-champagnes/vega-sicilia-unico-2009-service" sizes="(max-width: 900px) 34vw, 17vw" reveal delay={0.3} /></div>
+        </div>
+        <div class="vins-copy">
+          <h2 class="chef-name" id="eva-h" style="font-size:clamp(3.6rem,8vw,8rem)" data-split data-reveal="fade"><span>Eva</span> <span>Morella</span></h2>
+          <h3 class="title-m" data-reveal style="margin-bottom:1.6rem">{eva.title}</h3>
+          <p class="lead" data-reveal>{eva.lead}</p>
+          {eva.paragraphs.map((p) => <p data-reveal>{p}</p>)}
+          <ul class="milestones">
+            {eva.milestones.map((m, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{m.label}</strong><span>{m.text}</span></li>)}
+          </ul>
+          <p data-reveal style="margin-top:2.25rem"><a class="link-line" href={site.social.evaInstagram} target="_blank" rel="noopener">{T.followEva}</a></p>
+        </div>
+      </div>
+      <div style="margin-top:clamp(5rem,9vw,8rem)">
+        <h3 class="title-l" data-split data-reveal="fade">{eva.wine.title}</h3>
+        <p class="muted measure" data-reveal style="margin-top:1.5rem">{eva.wine.text}</p>
+      </div>
+      <div class="regions">
+        {eva.wine.regions.map((r, i) => (
+          <div data-reveal style={`--d:${i * 0.1}s`}><span class="r-n">0{i + 1}</span><h3>{r.name}</h3><p>{r.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

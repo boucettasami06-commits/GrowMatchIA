@@ -1,25 +1,30 @@
 ---
-import site from '../data/site.json';
+import { getLang, r } from '../i18n';
+import { getSite } from '../i18n/data';
+import { ui } from '../i18n/ui';
 import Icon from './Icon.astro';
 import Hours from './Hours.astro';
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const t = ui(lang).dialog;
 const c = site.contact;
 ---
-<dialog class="reserve-dialog" aria-labelledby="rd-title" data-reserve-dialog>
+<dialog class="reserve-dialog" aria-labelledby="rd-title" data-reserve-dialog data-fallback={`${r('contact', lang)}`}>
   <div class="rd-inner">
     <div class="motif" aria-hidden="true"></div>
-    <button class="rd-close" type="button" aria-label="Fermer" data-reserve-close><Icon name="close" /></button>
-    <span class="eyebrow">Réservation</span>
-    <h2 id="rd-title">Réserver <em>une table</em></h2>
-    <p class="muted">{site.reservation.note} Nous vous répondons avec plaisir.</p>
+    <button class="rd-close" type="button" aria-label={t.close} data-reserve-close><Icon name="close" /></button>
+    <span class="eyebrow">{t.eyebrow}</span>
+    <h2 id="rd-title" set:html={t.title} />
+    <p class="muted">{site.reservation.note} {t.reply}</p>
     <div class="rd-channels">
       <a class="rd-channel" href={c.whatsapp} target="_blank" rel="noopener">
-        <Icon name="whatsapp" /><div><strong>WhatsApp</strong><span>Message ou SMS · {c.phoneDisplay}</span></div><span class="go" aria-hidden="true">→</span>
+        <Icon name="whatsapp" /><div><strong>WhatsApp</strong><span>{t.whatsappSub} · {c.phoneDisplay}</span></div><span class="go" aria-hidden="true">→</span>
       </a>
       <a class="rd-channel" href={`tel:${c.phoneE164}`}>
-        <Icon name="phone" /><div><strong>Téléphone</strong><span>{c.phoneDisplay}</span></div><span class="go" aria-hidden="true">→</span>
+        <Icon name="phone" /><div><strong>{t.phone}</strong><span>{c.phoneDisplay}</span></div><span class="go" aria-hidden="true">→</span>
       </a>
-      <a class="rd-channel" href={`mailto:${c.email}?subject=${encodeURIComponent('Réservation — Madriz Bistro')}`}>
-        <Icon name="mail" /><div><strong>E-mail</strong><span>{c.email}</span></div><span class="go" aria-hidden="true">→</span>
+      <a class="rd-channel" href={`mailto:${c.email}?subject=${encodeURIComponent(t.mailSubject)}`}>
+        <Icon name="mail" /><div><strong>{t.email}</strong><span>{c.email}</span></div><span class="go" aria-hidden="true">→</span>
       </a>
     </div>
     <Hours />

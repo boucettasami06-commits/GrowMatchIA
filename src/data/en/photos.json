@@ -1,0 +1,155 @@
+{
+  "_note": "English alt texts and captions (keys as in photos.json; gallery category is taken from photos.json).",
+  "chef-jhonny/jhonny-setjo-portrait": {
+    "alt": "Portrait of chef Jhonny Setjo in a black jacket, red crest, smiling",
+    "caption": "Jhonny Setjo, chef and co-founder"
+  },
+  "eva-morella/eva-morella-portrait": {
+    "alt": "Portrait of Eva Morella, sommelier and front-of-house manager at Madriz Bistro",
+    "caption": "Eva Morella, front of house & sommelier"
+  },
+  "vins-et-champagnes/vega-sicilia-unico-2009-service": {
+    "alt": "Serving a bottle of Vega Sicilia Único 2009 at the Madriz Bistro counter",
+    "caption": "Vega Sicilia Único 2009, Ribera del Duero"
+  },
+  "restaurant-interieur/salle-soir-panoramique": {
+    "alt": "The Madriz Bistro dining room in the evening: exposed beams, fur-covered banquettes, a large solid-wood table and glowing pendant lights",
+    "caption": "The dining room by night"
+  },
+  "restaurant-interieur/salle-soir-verticale": {
+    "alt": "Large solid-wood table, black chairs and chalet woodwork in the evening light",
+    "caption": "Woodwork and soft lighting"
+  },
+  "restaurant-interieur/salle-bar-poutres": {
+    "alt": "The dining room by day: old beams, wooden counter, terracotta floor and red carnations",
+    "caption": "Old beams and the counter"
+  },
+  "restaurant-interieur/salle-table-tournesols": {
+    "alt": "Table set with sunflowers beneath the chalet’s timber frame",
+    "caption": "A table set for guests"
+  },
+  "restaurant-interieur/banquette-oeillet": {
+    "alt": "Banquette corner lit by a wall lamp, red carnation on the table",
+    "caption": "The carnation, emblem of Madrid"
+  },
+  "restaurant-interieur/table-bois-sculpte": {
+    "alt": "Table with a carved wooden base and fur-covered banquettes",
+    "caption": "Carved wood and furs"
+  },
+  "restaurant-interieur/roses-table-video": {
+    "alt": "Bouquet of red roses on a wooden table",
+    "caption": "Table detail"
+  },
+  "restaurant-interieur/salle-cuisine-ouverte-video": {
+    "alt": "The Madriz Bistro dining room and counter, tables set",
+    "caption": "The dining room and the counter"
+  },
+  "restaurant-interieur/oeillets-vase-video": {
+    "alt": "Red carnations in a black ceramic vase on a wooden table",
+    "caption": "Red carnations"
+  },
+  "restaurant-exterieur/enseigne-madriz-bistro": {
+    "alt": "Wooden “Madriz Bistro” sign on the white façade, with baskets and dried flowers",
+    "caption": "The sign"
+  },
+  "restaurant-exterieur/terrasse-ete": {
+    "alt": "The Madriz Bistro terrace facing the Étang Grenon, wooden façade and string lights",
+    "caption": "The terrace, facing the Étang Grenon"
+  },
+  "restaurant-exterieur/terrasse-hiver": {
+    "alt": "Winter terrace: armchairs draped with furs and throws, snow in the background",
+    "caption": "The terrace in winter"
+  },
+  "restaurant-exterieur/terrasse-paniers-video": {
+    "alt": "Sunny terrace with hanging woven baskets and the chalet façade",
+    "caption": "The terrace in the sun"
+  },
+  "restaurant-exterieur/terrasse-soir-video": {
+    "alt": "The Madriz terrace at dusk: string lights, wooden façade, tables set with throws and furs",
+    "caption": "The terrace at dusk"
+  },
+  "crans-montana/etang-grenon-crans-montana": {
+    "alt": "The Étang Grenon in Crans-Montana at blue hour, the illuminated CRANS MONTANA letters and the Alps behind",
+    "caption": "The Étang Grenon, a few steps away"
+  },
+  "crans-montana/etang-grenon-alpes-video": {
+    "alt": "The Étang Grenon and the snow-capped peaks of the Valais Alps",
+    "caption": "The Valais Alps"
+  },
+  "gastronomie/jamon-iberico-bellota": {
+    "alt": "A plate of jamón ibérico de bellota held out on blue ceramic",
+    "caption": "Jamón ibérico de bellota"
+  },
+  "gastronomie/paella-noire-calamars": {
+    "alt": "Black paella with squid ink, squid and dots of aioli",
+    "caption": "Black paella with squid"
+  },
+  "gastronomie/cabillaud-fenouil-yuzu-palourdes": {
+    "alt": "Cod with fennel and yuzu sauce and clams in a patterned bowl",
+    "caption": "Cod, fennel, yuzu and clams"
+  },
+  "gastronomie/salade-russe": {
+    "alt": "Russian salad, reinvented, on a textured ceramic plate",
+    "caption": "Russian salad"
+  },
+  "gastronomie/steak-tartare": {
+    "alt": "Steak tartare served on a green stoneware plate",
+    "caption": "Steak tartare"
+  },
+  "gastronomie/poulpe-grille": {
+    "alt": "Grilled octopus tentacle with purée and crispy shards on a ribbed plate",
+    "caption": "Grilled octopus"
+  },
+  "gastronomie/croquetas-ragout-boeuf": {
+    "alt": "Beef stew croquetas with tomato tartare and pork belly on a wooden board",
+    "caption": "Beef stew croquetas"
+  },
+  "gastronomie/chipirones-encre": {
+    "alt": "Baby squid in squid ink sauce",
+    "caption": "Baby squid in ink"
+  },
+  "gastronomie/paella-joue-de-boeuf-champignons": {
+    "alt": "Beef cheek and mushroom paella, seen from above",
+    "caption": "Beef cheek and mushroom paella"
+  },
+  "gastronomie/cachopo": {
+    "alt": "Homemade cachopo on a blue and white ceramic plate",
+    "caption": "Homemade cachopo"
+  },
+  "gastronomie/croquetas-champignons-truffe": {
+    "alt": "Mushroom and truffle croquetas on a black plate",
+    "caption": "Mushroom & truffle croquetas"
+  },
+  "gastronomie/creation-assiette-noire": {
+    "alt": "A chef’s creation in a deep bowl, vegetables and edible flowers",
+    "caption": "Chef’s creation"
+  },
+  "gastronomie/creation-crabe-curry": {
+    "alt": "Fried soft-shell crab on a fragrant yellow sauce",
+    "caption": "Chef’s creation"
+  },
+  "gastronomie/creation-mijote-cocotte": {
+    "alt": "A slow-cooked dish in a ceramic bowl next to a turquoise casserole, on wood",
+    "caption": "Chef’s creation"
+  },
+  "gastronomie/creation-assiette-pierre": {
+    "alt": "A chef’s creation on a stone plate, purée and roasted vegetables",
+    "caption": "Chef’s creation"
+  },
+  "gastronomie/creation-salade-fleurs": {
+    "alt": "Fresh salad with edible flowers in a blue-patterned ceramic bowl",
+    "caption": "Chef’s creation"
+  },
+  "identite/aquarelle-madrid-metropolis": {
+    "alt": "Watercolour of Madrid: the dome of the Metrópolis building and the Gran Vía at sunset",
+    "caption": "Madrid — illustration from the Madriz menu"
+  },
+  "identite/aquarelle-bali": {
+    "alt": "Watercolour of Bali: terraced rice fields, palm trees and a volcano",
+    "caption": "Bali — Madriz illustration"
+  },
+  "identite/texture-motif": {
+    "alt": "",
+    "caption": ""
+  }
+}

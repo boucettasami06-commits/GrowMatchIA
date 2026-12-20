@@ -1,0 +1,57 @@
+{
+  "posts": [
+    {
+      "slug": "post-3",
+      "kind": "Prensa",
+      "date": "2024-09-14",
+      "title": "«Nuevo restaurante español en Crans-Montana» — Gault&Millau",
+      "excerpt": "Estamos muy contentos con el artículo publicado por Gault&Millau: una acogida estupenda de la guía para la presentación de nuestro proyecto.",
+      "image": "gastronomie/paella-joue-de-boeuf-champignons",
+      "body": [
+        "Estamos muy contentos con el artículo publicado por Gault&Millau: una acogida estupenda de la guía para la presentación de nuestro proyecto."
+      ],
+      "quote": {
+        "text": "Madriz Bistro hace su entrada en la escena culinaria de Crans-Montana. ¡Una nueva mesa estupenda!",
+        "author": "Siméon Calame, Gault&Millau — 14 de septiembre de 2024 (traducido del francés)"
+      },
+      "link": {
+        "label": "Leer el artículo completo en gaultmillau.ch (en francés)",
+        "url": "https://www.gaultmillau.ch/fr/les-news/nouveau-resto-espagnol-a-crans-montana-745014"
+      },
+      "outro": "¡Muchísimas gracias, les esperamos en Madriz!"
+    },
+    {
+      "slug": "post-2",
+      "kind": "Prensa",
+      "date": "2025-02-08",
+      "title": "¿Crans-Montana, la estación de los gastrónomos?",
+      "excerpt": "Grandes chefs, aperturas, una diversidad sorprendente: la estación del Valais está en plena efervescencia este invierno. El análisis de Gault&Millau.",
+      "image": "crans-montana/etang-grenon-crans-montana",
+      "body": [
+        "Grandes chefs, aperturas, una diversidad sorprendente: la estación del Valais está en plena efervescencia este invierno. En su análisis sobre la vitalidad culinaria de Crans-Montana, Gault&Millau cita a Madriz Bistro entre las aperturas más destacadas de la estación."
+      ],
+      "quote": {
+        "text": "Jhonny Setjo abrió Madriz Bistro en agosto de 2024. ¡Cocina española y felicidad en el plato!",
+        "author": "Siméon Calame, Gault&Millau — 8 de febrero de 2025 (traducido del francés)"
+      },
+      "link": {
+        "label": "Leer el artículo completo en gaultmillau.ch (en francés)",
+        "url": "https://www.gaultmillau.ch/fr/les-news/crans-montana-la-station-des-gastronomes-788707"
+      },
+      "outro": "¡Muchas gracias, una vez más, por su apoyo y su reconocimiento!"
+    },
+    {
+      "slug": "post-1",
+      "kind": "Noticias",
+      "date": "2025-04-21",
+      "title": "Una segunda terraza frente al lago Grenon",
+      "excerpt": "Les anunciamos la apertura de una segunda terraza frente al lago Grenon, prevista para la primera semana de junio de 2025.",
+      "image": "restaurant-exterieur/terrasse-ete",
+      "body": [
+        "Les anunciamos la apertura de una segunda terraza frente al lago Grenon. La apertura está prevista para la primera semana de junio.",
+        "Tenemos previsto empezar el montaje en mayo de 2025 y permaneceremos abiertos, si el tiempo lo permite, hasta septiembre de 2025.",
+        "En las próximas semanas les informaremos del horario, del menú y de los eventos previstos para el verano."
+      ]
+    }
+  ]
+}

@@ -23,17 +23,21 @@ Node.js 20 ou plus récent est requis.
 
 Les URL de l'ancien site WordPress sont **toutes conservées** (référencement, liens partagés, fiche Google) :
 
-| URL | Page | Source |
-|---|---|---|
-| `/` | Accueil (hero, univers, chef, philosophie, cuisine, intérieur, vins, galerie, accès, réservation) | `src/pages/index.astro` |
-| `/about-us/` | Notre histoire : la maison, le chef Jhonny Setjo (parcours), philosophie, Eva Morella et les vins | `src/pages/about-us.astro` |
-| `/restaurant-crans-montana/` | Le restaurant : salle, terrasses, Crans-Montana | `src/pages/restaurant-crans-montana.astro` |
-| `/menu/` | La carte complète (plats, prix, allergènes) + PDF officiel | `src/pages/menu.astro` |
-| `/galerie/` | Galerie photo filtrable (nouvelle page) | `src/pages/galerie.astro` |
-| `/blog/` | Presse et actualités | `src/pages/blog.astro` |
-| `/post-1/`, `/post-2/`, `/post-3/` | Articles (anciennes URL WordPress) | `src/pages/[post].astro` |
-| `/contact/` | Contact, réservation, horaires, plan | `src/pages/contact.astro` |
-| `/admin/` | Back-office (Decap CMS) | `public/admin/` |
+Le site existe en **trois langues** : le français reste à la racine (adresses historiques inchangées), l'anglais est sous `/en/`, l'espagnol sous `/es/`.
+
+| Page | Français (historique) | English | Español | Vue |
+|---|---|---|---|---|
+| Accueil | `/` | `/en/` | `/es/` | `src/views/Home.astro` |
+| Notre histoire (maison, chef, Eva) | `/about-us/` | `/en/about-us/` | `/es/sobre-nosotros/` | `src/views/About.astro` |
+| Le restaurant | `/restaurant-crans-montana/` | `/en/restaurant-crans-montana/` | `/es/restaurante-crans-montana/` | `src/views/Restaurant.astro` |
+| La carte + PDF | `/menu/` | `/en/menu/` | `/es/carta/` | `src/views/Menu.astro` |
+| Galerie (nouvelle page) | `/galerie/` | `/en/gallery/` | `/es/galeria/` | `src/views/Gallery.astro` |
+| Presse & actualités | `/blog/` | `/en/press/` | `/es/prensa/` | `src/views/Press.astro` |
+| Articles (anciennes URL WordPress) | `/post-1/` … `/post-3/` | `/en/post-1/` … | `/es/post-1/` … | `src/views/Post.astro` |
+| Contact, horaires, plan | `/contact/` | `/en/contact/` | `/es/contacto/` | `src/views/Contact.astro` |
+| Back-office (Decap CMS) | `/admin/` | | | `public/admin/` |
+
+Les fichiers de `src/pages/` ne font que choisir l'adresse : chacun affiche une *vue* de `src/views/`, qui détecte la langue depuis l'URL. Chaque page déclare ses équivalents dans les autres langues (`hreflang`, `x-default` = français) et le sélecteur **FR · EN · ES** (en-tête, menu mobile, pied de page) mène directement à la même page dans l'autre langue.
 
 Le plan du site (`/sitemap-index.xml`) et `robots.txt` sont générés automatiquement.
 
@@ -53,6 +57,9 @@ Le site embarque [Decap CMS](https://decapcms.org) : une interface en français 
 | Réglages → La carte | sections, plats, descriptions, prix, allergènes, notes | `src/data/menu.json` |
 | Textes → Maison, chef, Eva | textes de présentation, parcours du chef, citations, régions viticoles | `src/data/story.json` |
 | Actualités & presse | articles de la page Presse | `src/data/posts.json` |
+| 🇬🇧 / 🇪🇸 English, Español (dans chaque rubrique) | traductions des textes du site, de la présentation et des articles | `src/data/en/*.json`, `src/data/es/*.json` |
+
+La carte est traduite **dans le même fichier** (`menu.json`) : pour chaque plat, `en` (traduction anglaise de la carte officielle), `es` (espagnol), et `noteEn` / `noteEs` pour les mentions. Les prix et allergènes ne sont saisis qu'une fois.
 
 **Mise en service** (une fois, par la personne qui gère l'hébergement) :
 
@@ -66,6 +73,8 @@ Ouvrir le fichier JSON, modifier le texte entre guillemets, enregistrer, puis `n
 
 - **Horaires** : `site.json` → `hours` (une ligne par groupe de jours ; `"closed": true` pour un jour de fermeture). Les horaires alimentent aussi les données structurées Google (`openingHoursSpecification`) : un seul endroit à tenir à jour.
 - **Nouvelle carte** : mettre à jour `menu.json` (`season`, sections, plats), déposer le nouveau PDF dans `public/documents/` et changer `menuPdf` dans `site.json`.
+- **Traductions** : `src/data/en/` et `src/data/es/` ne contiennent que des textes ; coordonnées, heures, prix, liens et photos restent dans les fichiers français et valent pour les trois langues. Les textes de l'interface (menus, boutons, titres de sections) sont dans `src/i18n/ui.ts` et dans l'objet `T` en tête de chaque vue. Les textes alternatifs des photos sont traduits dans `src/data/en/photos.json` et `src/data/es/photos.json`.
+- **Ajouter un article** : l'ajouter dans `posts.json` *et* dans ses deux traductions, avec le même `slug`.
 - **Parcours du chef** : `story.json` → `chef.timeline`. Chaque étape a un champ `publish` : seules celles à `true` s'affichent. L'étape *Luis Irízar Eskola* est en `false` tant que la formation n'est pas confirmée par une source (voir plus bas).
 
 ---
@@ -119,8 +128,10 @@ Si un système de réservation (TheFork, Zenchef, SevenRooms…) est mis en plac
 src/
   layouts/Base.astro        squelette HTML, SEO (title, meta, Open Graph, canonical), JSON-LD Restaurant
   components/               Header, Footer, Img (picture AVIF/WebP), Hours, ReserveDialog, Lightbox, PageHero, Monogram (logo SVG), Icon
-  pages/                    une page = un fichier
-  data/                     contenu éditable (JSON)
+  pages/                    adresses (FR à la racine, en/, es/) — chaque fichier affiche une vue
+  views/                    les pages elles-mêmes, communes aux trois langues
+  i18n/                     langues : routes localisées, hreflang, textes d'interface (ui.ts), fusion des traductions (data.ts)
+  data/                     contenu éditable (JSON) ; data/en et data/es : traductions
   lib/img.ts                accès au manifeste d'images
   scripts/main.js           interactions (JS natif, sans dépendance)
   styles/global.css         variables (couleurs, typo, espacements), base, composants
@@ -139,7 +150,7 @@ photos-originals/           photos sources
 
 **Animations** — révélation des titres mot par mot, rideau sur les images, parallaxe légère, header qui s'assombrit au défilement, menu mobile plein écran, carrousel, lightbox. Tout est en CSS/JS natif, piloté par `IntersectionObserver` et `requestAnimationFrame`, et **désactivé automatiquement** si le visiteur a demandé la réduction des animations dans son système.
 
-**SEO** — un `<h1>` par page, hiérarchie H2/H3, `title` et `description` propres à chaque page, Open Graph / Twitter, URL canoniques, sitemap, données structurées `Restaurant` (adresse, horaires, téléphone, menu, réseaux), `Menu`, `Person` (chef) et `BlogPosting`.
+**SEO** — un `<h1>` par page, hiérarchie H2/H3, `title` et `description` propres à chaque page, Open Graph / Twitter, URL canoniques, `hreflang` FR/EN/ES + `x-default`, `og:locale`, sitemap, données structurées `Restaurant` (adresse, horaires, téléphone, menu, réseaux), `Menu`, `Person` (chef) et `BlogPosting`.
 
 **Accessibilité** — contrastes AA, navigation au clavier, lien d'évitement, focus visibles, `aria` sur les composants interactifs, textes alternatifs descriptifs, `<dialog>` natif, `inert` sur le menu fermé.
 
@@ -164,4 +175,5 @@ Ces éléments n'ont pas pu être vérifiés par une source publique et ont ét�
 3. **Horaires** : ceux de l'ancien site (lundi-mardi soir, mercredi fermé, jeudi-dimanche midi et soir). À ajuster selon la saison.
 4. **Droits photo** : voir les lignes « À confirmer » de `PHOTO_SOURCES.md` (photographes à créditer, images retouchées, aquarelles).
 5. **Allergènes** : trois mentions étaient annotées « à vérifier » dans le PDF officiel de la carte ; elles ont été omises du site en attendant confirmation.
-6. **Lien téléphone de l'ancien site** : il appelait `+41 77 22 69 98 65` (un chiffre en trop). Le nouveau site utilise `+41 77 269 98 65`.
+6. **Traductions** : les textes anglais et espagnols ont été rédigés à partir des textes français validés ; à faire relire par l'équipe (Eva et Jhonny sont hispanophones). Les citations de presse traduites sont signalées comme telles. Le PDF de la carte reste en français et en anglais.
+7. **Lien téléphone de l'ancien site** : il appelait `+41 77 22 69 98 65` (un chiffre en trop). Le nouveau site utilise `+41 77 269 98 65`.

@@ -1,0 +1,187 @@
+---
+// URL historique conservée : /restaurant-crans-montana/
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getLang, r } from '../i18n';
+import { getSite } from '../i18n/data';
+import { ui } from '../i18n/ui';
+import { imgUrl, meta as photoMeta } from '../lib/img';
+
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const u = ui(lang);
+const meta = (k: string) => photoMeta(k, lang);
+const c = site.contact;
+const salle = [
+  'restaurant-interieur/salle-soir-verticale',
+  'restaurant-interieur/salle-table-tournesols',
+  'restaurant-interieur/banquette-oeillet',
+  'restaurant-interieur/roses-table-video',
+  'restaurant-interieur/table-bois-sculpte',
+  'restaurant-interieur/oeillets-vase-video',
+];
+
+const T = {
+  fr: {
+    title: 'Le restaurant — Un chalet espagnol à Crans-Montana | Madriz Bistro',
+    description: 'Poutres anciennes, bois massif, fourrures et lumière tamisée : découvrez la salle et la terrasse de Madriz Bistro, face à l’étang Grenon à Crans-Montana.',
+    eyebrow: 'Le restaurant', heroTitle: 'L’esprit de Madrid, <em>au cœur des Alpes.</em>',
+    lead: 'Un chalet de bois et de pierre, réchauffé par l’esprit des bars à tapas madrilènes. Une maison où l’on prend le temps de recevoir.',
+    salle: 'La salle', salleTitle: 'Une maison, <em>pas un décor.</em>',
+    salleP1: 'Poutres anciennes et plafond de bois clair, sol en terre cuite, banquettes habillées de fourrure, grandes tables en bois massif : la salle de Madriz conjugue le charme d’un chalet alpin et la convivialité espagnole.',
+    salleP2: 'Le soir, les suspensions et les guirlandes dessinent une lumière douce et chaude. Sur chaque table, l’œillet rouge — emblème de Madrid — rappelle d’où vient la maison.',
+    details: 'Matières <em>& détails</em>',
+    detailsText: 'Bois, terre cuite, fourrures, céramiques : une atmosphère chaleureuse, pensée pour les longues tablées comme pour les dîners à deux.',
+    ambiance: 'Ambiance', ambianceTitle: 'Le temps <em>de recevoir.</em>',
+    ambP1: 'Au comptoir, près de la cuisine, ou autour d’une grande table : Madriz se vit comme une maison où l’on partage les assiettes, où l’on débouche une belle bouteille et où l’on prend le temps.',
+    ambP2: 'Une cuisine 100 % faite maison, préparée sur place, et un accueil chaleureux, spontané et attentif, orchestré par Eva.',
+    menu: 'La carte', terrace: 'La terrasse', terraceTitle: 'Face à l’étang Grenon.',
+    terraceText: 'Profitez de notre terrasse avec une vue imprenable sur l’étang Grenon. L’été, à l’ombre des paniers tressés ; l’hiver, au chaud sous les plaids et les fourrures, face aux sommets enneigés.',
+    cmTitle: 'Les Alpes <em>en horizon.</em>',
+    cmText: 'Lors d’un séjour à Crans-Montana, Eva et Jhonny tombent sous le charme : la beauté des Alpes valaisannes, la lumière, l’atmosphère unique de la station. Madriz s’est installé au bord de l’étang Grenon, à deux pas des grandes lettres de la station.',
+    directions: 'Itinéraire', contact: 'Contact & horaires',
+  },
+  en: {
+    title: 'The restaurant — A Spanish chalet in Crans-Montana | Madriz Bistro',
+    description: 'Old beams, solid wood, furs and soft light: discover the dining room and terrace of Madriz Bistro, facing the Étang Grenon in Crans-Montana.',
+    eyebrow: 'The restaurant', heroTitle: 'The spirit of Madrid, <em>in the heart of the Alps.</em>',
+    lead: 'A chalet of wood and stone, warmed by the spirit of Madrid’s tapas bars. A home where we take the time to welcome you.',
+    salle: 'The dining room', salleTitle: 'A home, <em>not a set.</em>',
+    salleP1: 'Old beams and a pale wooden ceiling, terracotta floors, fur-covered banquettes, large solid-wood tables: the Madriz dining room combines the charm of an Alpine chalet with Spanish conviviality.',
+    salleP2: 'In the evening, pendant lamps and string lights create a soft, warm glow. On every table, the red carnation — emblem of Madrid — recalls where the house comes from.',
+    details: 'Materials <em>& details</em>',
+    detailsText: 'Wood, terracotta, furs, ceramics: a warm atmosphere, designed for long shared tables as well as dinners for two.',
+    ambiance: 'Atmosphere', ambianceTitle: 'Time <em>to welcome.</em>',
+    ambP1: 'At the counter near the kitchen, or around a large table: Madriz is a home where plates are shared, a fine bottle is opened and time slows down.',
+    ambP2: '100% homemade cooking, prepared on site, and a warm, spontaneous and attentive welcome, led by Eva.',
+    menu: 'The menu', terrace: 'The terrace', terraceTitle: 'Facing the Étang Grenon.',
+    terraceText: 'Enjoy our terrace with a stunning view of the Étang Grenon. In summer, in the shade of woven baskets; in winter, warm under throws and furs, facing the snowy peaks.',
+    cmTitle: 'The Alps <em>on the horizon.</em>',
+    cmText: 'During a stay in Crans-Montana, Eva and Jhonny fell under its spell: the beauty of the Valais Alps, the light, the resort’s unique atmosphere. Madriz settled beside the Étang Grenon, a stone’s throw from the resort’s giant letters.',
+    directions: 'Directions', contact: 'Contact & opening hours',
+  },
+  es: {
+    title: 'El restaurante — Un chalet español en Crans-Montana | Madriz Bistro',
+    description: 'Vigas antiguas, madera maciza, pieles y luz tenue: descubra el comedor y la terraza de Madriz Bistro, frente al lago Grenon en Crans-Montana.',
+    eyebrow: 'El restaurante', heroTitle: 'El espíritu de Madrid, <em>en el corazón de los Alpes.</em>',
+    lead: 'Un chalet de madera y piedra, caldeado por el espíritu de los bares de tapas madrileños. Una casa en la que nos tomamos el tiempo de recibir.',
+    salle: 'El comedor', salleTitle: 'Una casa, <em>no un decorado.</em>',
+    salleP1: 'Vigas antiguas y techo de madera clara, suelo de barro cocido, bancos tapizados de piel, grandes mesas de madera maciza: el comedor de Madriz une el encanto de un chalet alpino y la convivencia española.',
+    salleP2: 'Por la noche, las lámparas y las guirnaldas crean una luz suave y cálida. En cada mesa, el clavel rojo — emblema de Madrid — recuerda de dónde viene la casa.',
+    details: 'Materiales <em>y detalles</em>',
+    detailsText: 'Madera, barro cocido, pieles, cerámica: un ambiente cálido, pensado tanto para las grandes mesas como para las cenas a dos.',
+    ambiance: 'Ambiente', ambianceTitle: 'El tiempo <em>de recibir.</em>',
+    ambP1: 'En la barra, junto a la cocina, o alrededor de una gran mesa: Madriz se vive como una casa donde se comparten los platos, se descorcha una buena botella y uno se toma su tiempo.',
+    ambP2: 'Una cocina 100 % casera, elaborada aquí mismo, y una acogida cálida, espontánea y atenta, dirigida por Eva.',
+    menu: 'La carta', terrace: 'La terraza', terraceTitle: 'Frente al lago Grenon.',
+    terraceText: 'Disfrute de nuestra terraza con unas vistas inmejorables al lago Grenon. En verano, a la sombra de las cestas trenzadas; en invierno, al calor de mantas y pieles, frente a las cumbres nevadas.',
+    cmTitle: 'Los Alpes <em>en el horizonte.</em>',
+    cmText: 'Durante una estancia en Crans-Montana, Eva y Jhonny se enamoran del lugar: la belleza de los Alpes del Valais, la luz, el ambiente único de la estación. Madriz se instaló a orillas del lago Grenon, a dos pasos de las grandes letras de la estación.',
+    directions: 'Cómo llegar', contact: 'Contacto y horario',
+  },
+}[lang];
+---
+<Base
+  title={T.title}
+  description={T.description}
+  image={imgUrl('restaurant-interieur/salle-soir-panoramique', 1200)}
+>
+  <PageHero eyebrow={T.eyebrow} crumb={T.eyebrow} title={T.heroTitle} lead={T.lead} image="restaurant-interieur/salle-bar-poutres" position="50% 55%" />
+
+  <!-- Intro -->
+  <section class="section theme-light">
+    <div class="wrap split split--wide-media">
+      <div class="ratio" style="aspect-ratio:4/3"><Img src="restaurant-interieur/salle-soir-panoramique" sizes="(max-width: 900px) 100vw, 58vw" reveal /></div>
+      <div>
+        <span class="eyebrow" data-reveal>{T.salle}</span>
+        <h2 data-split data-reveal="fade" set:html={T.salleTitle} />
+        <p data-reveal>{T.salleP1}</p>
+        <p data-reveal>{T.salleP2}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie de la salle -->
+  <section class="section" aria-labelledby="details-h">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,5vw,4rem)">
+        <h2 class="title-l" id="details-h" data-split data-reveal="fade" set:html={T.details} />
+        <p class="muted measure" data-reveal>{T.detailsText}</p>
+      </div>
+      <div class="mosaic" data-gallery>
+        {salle.map((k, i) => (
+          <a class={`m${i + 1}`} href={imgUrl(k, 1600)} data-lb-item data-full={imgUrl(k, 1600)} data-caption={meta(k).caption} data-alt={meta(k).alt} aria-label={`${u.enlarge} : ${meta(k).caption}`} data-reveal="image" style={`--d:${(i % 3) * 0.1}s`}>
+            <Img src={k} sizes="(max-width: 760px) 50vw, 40vw" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Vidéo + bar -->
+  <section class="section theme-walnut" aria-labelledby="ambiance-h">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="wrap split" style="position:relative">
+      <div class="resto-video resto-video--split" data-reveal="image">
+        <video data-ambient muted loop playsinline preload="none" poster="/video/madriz-espaces-poster.webp" aria-label={u.video.label}>
+          <source src="/video/madriz-espaces-720.mp4" type="video/mp4" />
+        </video>
+        <button class="video-toggle" type="button" aria-label={u.video.toggle} aria-pressed="false" data-video-toggle>
+          <Icon name="pause" class="i-pause" /><Icon name="play" class="i-play" />
+        </button>
+      </div>
+      <div>
+        <span class="eyebrow" data-reveal>{T.ambiance}</span>
+        <h2 id="ambiance-h" data-split data-reveal="fade" set:html={T.ambianceTitle} />
+        <p data-reveal>{T.ambP1}</p>
+        <p data-reveal>{T.ambP2}</p>
+        <div class="btn-row" data-reveal style="margin-top:2rem">
+          <button class="btn btn--brass" type="button" data-reserve>{u.reserveTable}</button>
+          <a class="btn" href={r('menu', lang)}>{T.menu}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terrasse -->
+  <section class="section" aria-labelledby="terrasse-h">
+    <div class="wrap">
+      <div class="resto-terrace" style="margin-top:0">
+        <div data-reveal>
+          <span class="eyebrow">{T.terrace}</span>
+          <h3 id="terrasse-h">{T.terraceTitle}</h3>
+          <p>{T.terraceText}</p>
+        </div>
+        <div class="ratio"><Img src="restaurant-exterieur/terrasse-ete" sizes="(max-width: 900px) 100vw, 55vw" reveal position="50% 60%" /></div>
+      </div>
+      <div class="grid-12" style="margin-top:clamp(2rem,4vw,3rem); row-gap:1.5rem">
+        <figure style="grid-column:span 4; margin:0" data-reveal><div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/terrasse-hiver" sizes="(max-width: 900px) 50vw, 30vw" /></div><figcaption class="caption"><span class="n">i.</span>{meta('restaurant-exterieur/terrasse-hiver').caption}</figcaption></figure>
+        <figure style="grid-column:span 4; margin:0; padding-top:4rem" data-reveal><div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/terrasse-paniers-video" sizes="(max-width: 900px) 50vw, 30vw" /></div><figcaption class="caption"><span class="n">ii.</span>{meta('restaurant-exterieur/terrasse-paniers-video').caption}</figcaption></figure>
+        <figure style="grid-column:span 4; margin:0" data-reveal><div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/terrasse-soir-video" sizes="(max-width: 900px) 50vw, 30vw" /></div><figcaption class="caption"><span class="n">iii.</span>{meta('restaurant-exterieur/terrasse-soir-video').caption}</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Crans-Montana -->
+  <section class="lieu" aria-labelledby="cm-h">
+    <div class="lieu-media"><Img src="crans-montana/etang-grenon-crans-montana" sizes="100vw" parallax={0.12} /></div>
+    <div class="wrap">
+      <div class="lieu-card">
+        <span class="eyebrow" data-reveal>Crans-Montana</span>
+        <h2 id="cm-h" data-split data-reveal="fade" set:html={T.cmTitle} />
+        <p data-reveal>{T.cmText}</p>
+        <address data-reveal style="margin-top:1.6rem">{c.street}<br />{c.postalCode} {c.city}</address>
+        <div class="parking" data-reveal><b>P</b>{c.parking}</div>
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--brass" href={c.mapsLink} target="_blank" rel="noopener">{T.directions} <span class="btn-arrow"></span></a>
+          <a class="btn" href={r('contact', lang)}>{T.contact}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Lightbox />
+</Base>

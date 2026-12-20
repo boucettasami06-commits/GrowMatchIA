@@ -1,0 +1,145 @@
+---
+// URL historique conservée : /menu/ (EN /en/menu/, ES /es/carta/)
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import { getLang, r } from '../i18n';
+import { getSite, getStory, getMenu } from '../i18n/data';
+import { ui } from '../i18n/ui';
+import { imgUrl } from '../lib/img';
+
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const story = getStory(lang);
+const menu = getMenu(lang);
+const u = ui(lang);
+const A = menu.allergens;
+
+const T = {
+  fr: {
+    title: 'La carte — Méditerranée & Asie | Madriz Bistro, Crans-Montana',
+    description: 'La carte de Madriz Bistro à Crans-Montana : tapas, paellas, poissons, viandes et desserts du chef Jhonny Setjo, entre Méditerranée et Asie. Carte d’hiver 2026–27 et version PDF.',
+    crumb: 'La carte', heroTitle: 'Entre <em>Méditerranée</em> et Asie.',
+    lead: 'Des recettes traditionnelles revisitées avec audace, des associations surprenantes et une touche d’originalité. Des entrées gourmandes aux plats signatures, sans oublier nos paellas.',
+    pdf: 'Carte en PDF', sections: 'Sections de la carte', allergensNav: 'Allergènes', allergensSymbols: 'Allergènes et symboles',
+    allergensTitle: 'Allergènes & origines', pricesIn: 'Prix en', aside: 'Illustrations et informations',
+    wines: 'Les vins', evaSelection: 'La sélection d’Eva', download: 'Télécharger',
+    pdfNote: '',
+  },
+  en: {
+    title: 'Menu — Mediterranean & Asia | Madriz Bistro, Crans-Montana',
+    description: 'The Madriz Bistro menu in Crans-Montana: tapas, paellas, fish, meat and desserts by chef Jhonny Setjo, between the Mediterranean and Asia. Winter menu 2026–27 and PDF version.',
+    crumb: 'Menu', heroTitle: 'Between the <em>Mediterranean</em> and Asia.',
+    lead: 'Traditional recipes boldly reinvented, surprising pairings and a touch of originality. From indulgent starters to signature dishes — not forgetting our paellas.',
+    pdf: 'Menu (PDF)', sections: 'Menu sections', allergensNav: 'Allergens', allergensSymbols: 'Allergens and symbols',
+    allergensTitle: 'Allergens & origins', pricesIn: 'Prices in', aside: 'Pictures and information',
+    wines: 'Wines', evaSelection: 'Eva’s selection', download: 'Download',
+    pdfNote: 'The PDF menu is in French and English.',
+  },
+  es: {
+    title: 'La carta — Mediterráneo y Asia | Madriz Bistro, Crans-Montana',
+    description: 'La carta de Madriz Bistro en Crans-Montana: tapas, paellas, pescados, carnes y postres del chef Jhonny Setjo, entre el Mediterráneo y Asia. Carta de invierno 2026–27 y versión PDF.',
+    crumb: 'La carta', heroTitle: 'Entre el <em>Mediterráneo</em> y Asia.',
+    lead: 'Recetas tradicionales reinventadas con audacia, combinaciones sorprendentes y un toque de originalidad. De los entrantes golosos a los platos insignia, sin olvidar nuestras paellas.',
+    pdf: 'Carta en PDF', sections: 'Secciones de la carta', allergensNav: 'Alérgenos', allergensSymbols: 'Alérgenos y símbolos',
+    allergensTitle: 'Alérgenos y orígenes', pricesIn: 'Precios en', aside: 'Imágenes e información',
+    wines: 'Los vinos', evaSelection: 'La selección de Eva', download: 'Descargar',
+    pdfNote: 'La carta en PDF está en francés e inglés.',
+  },
+}[lang];
+
+const menuLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: `${site.name} — ${menu.title}`,
+  inLanguage: lang,
+  hasMenuSection: menu.sections.map((s) => ({
+    '@type': 'MenuSection',
+    name: s.title,
+    hasMenuItem: s.items.map((i) => ({ '@type': 'MenuItem', name: i.name, description: i.sub, offers: { '@type': 'Offer', price: i.price, priceCurrency: menu.currency } })),
+  })),
+};
+---
+<Base
+  title={T.title}
+  description={T.description}
+  image={imgUrl('gastronomie/paella-joue-de-boeuf-champignons', 1200)}
+  jsonLd={[menuLd]}
+>
+  <PageHero eyebrow={menu.title} crumb={T.crumb} title={T.heroTitle} lead={T.lead} image="gastronomie/paella-joue-de-boeuf-champignons" position="50% 50%">
+    <div class="btn-row" data-reveal style="--d:.4s; margin-top:2.2rem">
+      <a class="btn btn--brass" href={site.menuPdf.url} target="_blank" rel="noopener"><Icon name="download" class="ico" /> {T.pdf}</a>
+      <button class="btn" type="button" data-reserve>{u.reserveTable}</button>
+    </div>
+  </PageHero>
+
+  <div class="theme-light">
+    <nav class="menu-nav" aria-label={T.sections}>
+      <div class="wrap">
+        {menu.sections.map((s) => <a href={`#${s.id}`} data-menu-link>{s.title}</a>)}
+        <a href="#allergenes">{T.allergensNav}</a>
+      </div>
+    </nav>
+
+    <div class="wrap menu-cols" style="padding-bottom:var(--section)">
+      <div>
+        {menu.sections.map((s) => (
+          <section class="menu-section" id={s.id} aria-labelledby={`h-${s.id}`}>
+            <div class="menu-section-head" data-reveal>
+              <h2 id={`h-${s.id}`}>{s.title}</h2>
+              <span lang={s.subtitleLang}>{s.subtitle}</span>
+            </div>
+            {s.items.map((item) => (
+              <article class="dish" data-reveal>
+                <h3>{item.name}</h3>
+                <span class="price"><span class="sr-only">{u.price} : </span>{item.price}</span>
+                <p class="en" lang={item.subLang}>{item.sub}</p>
+                <div class="meta">
+                  <span class="allergens" aria-label={T.allergensSymbols}>
+                    {item.allergens.split(' ').map((code) => <abbr title={A[code] ?? code}>{code}</abbr>)}
+                  </span>
+                  {item.note && <span>{item.note}</span>}
+                </div>
+              </article>
+            ))}
+          </section>
+        ))}
+
+        <section class="menu-section" id="allergenes" aria-labelledby="h-all">
+          <div class="menu-section-head"><h2 id="h-all" style="font-size:clamp(2rem,3.5vw,3rem)">{T.allergensTitle}</h2><span>{T.pricesIn} {menu.currency}</span></div>
+          <dl class="legend" style="margin-top:1.75rem">
+            {Object.entries(A).map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+          </dl>
+          <div style="margin-top:2rem; color:var(--muted-on-light); font-size:0.92rem">
+            {menu.origins.map((o) => <p>{o}</p>)}
+            <p><em>{menu.footnote}</em></p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="menu-aside" aria-label={T.aside}>
+        <div class="ratio"><Img src="gastronomie/croquetas-champignons-truffe" sizes="(max-width: 960px) 100vw, 30vw" reveal /></div>
+        <div>
+          <span class="eyebrow">{T.wines}</span>
+          <p style="margin-top:1rem; color:var(--muted-on-light)">{story.eva.wine.text}</p>
+          <p style="margin-top:1rem"><a class="link-line" href={`${r('about', lang)}#eva`}>{T.evaSelection}</a></p>
+        </div>
+        <div style="padding:1.75rem; border:1px solid var(--line-light)">
+          <span class="eyebrow eyebrow--plain">{T.download}</span>
+          <p style="margin:0.8rem 0 1.2rem; font-family:var(--serif); font-size:1.4rem; color:var(--encre)">{site.menuPdf.label}</p>
+          {T.pdfNote && <p style="margin:-0.6rem 0 1.2rem; font-size:0.85rem; color:var(--muted-on-light)">{T.pdfNote}</p>}
+          <a class="btn btn--bordeaux" href={site.menuPdf.url} target="_blank" rel="noopener"><Icon name="download" class="ico" /> PDF</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section class="full-bleed" aria-hidden="true">
+    <Img src="identite/aquarelle-madrid-metropolis" sizes="100vw" parallax={0.1} alt="" />
+  </section>
+</Base>
+
+<style is:global>
+  .btn .ico { width: 18px; height: 18px; }
+</style>

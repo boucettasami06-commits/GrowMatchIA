@@ -1,7 +1,8 @@
 # ---------------------------------------------------------------------------
 # Decap CMS — back-office de Madriz Bistro
 # Permet de modifier sans coder : coordonnées, horaires, carte, PDF du menu,
-# textes de présentation (chef, Eva, maison) et actualités/presse.
+# textes de présentation (chef, Eva, maison) et actualités/presse,
+# en français (référence), anglais et espagnol.
 # Chaque enregistrement crée un commit Git ; l'hébergeur reconstruit le site.
 #
 # Configuration du backend : voir README.md (Netlify Identity + Git Gateway,
@@ -94,12 +95,36 @@ collections:
           - { name: servesCuisine, label: Types de cuisine (SEO), widget: list }
           - { name: foundingDate, label: "Date d’ouverture (AAAA-MM)", widget: string }
 
+      - name: site_en
+        label: "🇬🇧 English — Textes du site (coordonnées et heures : voir ci-dessus)"
+        file: src/data/en/site.json
+        format: json
+        fields: &siteTr
+          - { name: _note, label: Note interne, widget: hidden }
+          - { name: baseline, label: Ligne de lieu (hero), widget: string }
+          - { name: signature, label: Signature (hero), widget: string }
+          - { name: intro, label: Sous-titre (hero), widget: text }
+          - { name: defaultDescription, label: Description SEO par défaut, widget: text }
+          - { name: contact, label: Contact, widget: object, fields: [ { name: parking, label: Information parking, widget: string } ] }
+          - { name: reservation, label: Réservation, widget: object, fields: [ { name: note, label: Texte d’information, widget: text } ] }
+          - { name: hours, label: "Libellés des horaires (même ordre que le français)", widget: list, fields: [ { name: label, label: Libellé, widget: string } ] }
+          - { name: hoursNote, label: Note sous les horaires, widget: string }
+          - { name: menuPdf, label: Carte en PDF, widget: object, fields: [ { name: label, label: Titre, widget: string }, { name: sizeLabel, label: Mention, widget: string } ] }
+          - { name: servesCuisine, label: Types de cuisine (SEO), widget: list }
+      - name: site_es
+        label: "🇪🇸 Español — Textes du site"
+        file: src/data/es/site.json
+        format: json
+        fields: *siteTr
+
       - name: menu
         label: La carte (plats & prix)
         file: src/data/menu.json
         format: json
         fields:
           - { name: title, label: Titre de la carte, widget: string }
+          - { name: titleEn, label: Titre de la carte (anglais), widget: string }
+          - { name: titleEs, label: Titre de la carte (espagnol), widget: string }
           - { name: source, label: Note interne de source, widget: string, required: false }
           - { name: currency, label: Devise, widget: string, default: CHF }
           - name: sections
@@ -110,6 +135,7 @@ collections:
               - { name: id, label: "Identifiant (sans espace)", widget: string }
               - { name: title, label: Titre, widget: string }
               - { name: titleEn, label: Titre anglais, widget: string }
+              - { name: titleEs, label: Titre espagnol, widget: string }
               - name: items
                 label: Plats
                 widget: list
@@ -117,12 +143,21 @@ collections:
                 fields:
                   - { name: name, label: Nom du plat, widget: string }
                   - { name: en, label: Traduction anglaise, widget: string }
+                  - { name: es, label: Traduction espagnole, widget: string }
                   - { name: price, label: "Prix (ex. 34.00)", widget: string }
                   - { name: allergens, label: "Codes allergènes séparés par des espaces (ex. V G N)", widget: string }
                   - { name: note, label: Mention (facultatif), widget: string, required: false }
+                  - { name: noteEn, label: Mention en anglais, widget: string, required: false }
+                  - { name: noteEs, label: Mention en espagnol, widget: string, required: false }
           - { name: allergens, label: Légende des allergènes, widget: object, fields: [ { name: V, label: V, widget: string }, { name: A, label: A, widget: string }, { name: P, label: P, widget: string }, { name: C, label: C, widget: string }, { name: M, label: M, widget: string }, { name: G, label: G, widget: string }, { name: E, label: E, widget: string }, { name: L, label: L, widget: string }, { name: N, label: N, widget: string }, { name: AR, label: AR, widget: string }, { name: S, label: S, widget: string }, { name: SE, label: SE, widget: string }, { name: CE, label: CE, widget: string }, { name: MU, label: MU, widget: string }, { name: SU, label: SU, widget: string }, { name: CH, label: CH, widget: string }, { name: VG, label: VG, widget: string }, { name: SG, label: SG, widget: string } ] }
+          - { name: allergensEn, label: Légende des allergènes (anglais), widget: object, fields: [ { name: V, label: V, widget: string }, { name: A, label: A, widget: string }, { name: P, label: P, widget: string }, { name: C, label: C, widget: string }, { name: M, label: M, widget: string }, { name: G, label: G, widget: string }, { name: E, label: E, widget: string }, { name: L, label: L, widget: string }, { name: N, label: N, widget: string }, { name: AR, label: AR, widget: string }, { name: S, label: S, widget: string }, { name: SE, label: SE, widget: string }, { name: CE, label: CE, widget: string }, { name: MU, label: MU, widget: string }, { name: SU, label: SU, widget: string }, { name: CH, label: CH, widget: string }, { name: VG, label: VG, widget: string }, { name: SG, label: SG, widget: string } ] }
+          - { name: allergensEs, label: Légende des allergènes (espagnol), widget: object, fields: [ { name: V, label: V, widget: string }, { name: A, label: A, widget: string }, { name: P, label: P, widget: string }, { name: C, label: C, widget: string }, { name: M, label: M, widget: string }, { name: G, label: G, widget: string }, { name: E, label: E, widget: string }, { name: L, label: L, widget: string }, { name: N, label: N, widget: string }, { name: AR, label: AR, widget: string }, { name: S, label: S, widget: string }, { name: SE, label: SE, widget: string }, { name: CE, label: CE, widget: string }, { name: MU, label: MU, widget: string }, { name: SU, label: SU, widget: string }, { name: CH, label: CH, widget: string }, { name: VG, label: VG, widget: string }, { name: SG, label: SG, widget: string } ] }
           - { name: origins, label: Origine des produits, widget: list }
+          - { name: originsEn, label: Origine des produits (anglais), widget: list }
+          - { name: originsEs, label: Origine des produits (espagnol), widget: list }
           - { name: footnote, label: Note de bas de carte, widget: text }
+          - { name: footnoteEn, label: Note de bas de carte (anglais), widget: text }
+          - { name: footnoteEs, label: Note de bas de carte (espagnol), widget: text }
 
   - name: textes
     label: Textes de présentation
@@ -132,7 +167,7 @@ collections:
         label: Maison, chef, philosophie, cuisine, Eva
         file: src/data/story.json
         format: json
-        fields:
+        fields: &storyFields
           - { name: _note, label: Note interne, widget: hidden }
           - name: maison
             label: La maison
@@ -194,6 +229,17 @@ collections:
               - { name: wine, label: La carte des vins, widget: object, fields: [ { name: title, label: Titre, widget: string }, { name: text, label: Texte, widget: text }, { name: regions, label: Régions, widget: list, fields: [ { name: name, label: Région, widget: string }, { name: text, label: Texte, widget: string } ] } ] }
               - { name: sources, label: Sources (interne), widget: list, required: false }
 
+      - name: story_en
+        label: "🇬🇧 English — Maison, chef, philosophie, cuisine, Eva"
+        file: src/data/en/story.json
+        format: json
+        fields: *storyFields
+      - name: story_es
+        label: "🇪🇸 Español — Maison, chef, philosophie, cuisine, Eva"
+        file: src/data/es/story.json
+        format: json
+        fields: *storyFields
+
   - name: actualites
     label: Presse & actualités
     editor: { preview: false }
@@ -218,3 +264,29 @@ collections:
               - { name: quote, label: Citation, widget: object, required: false, fields: [ { name: text, label: Citation, widget: text }, { name: author, label: Auteur, widget: string } ] }
               - { name: link, label: Lien externe, widget: object, required: false, fields: [ { name: label, label: Libellé, widget: string }, { name: url, label: URL, widget: string } ] }
               - { name: outro, label: Conclusion, widget: string, required: false }
+
+      - name: posts_en
+        label: "🇬🇧 English — Articles (mêmes adresses post-N que le français)"
+        file: src/data/en/posts.json
+        format: json
+        fields: &postsTr
+          - name: posts
+            label: Articles
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { name: slug, label: "Adresse (identique au français, ex. post-4)", widget: string }
+              - { name: kind, label: "Type (ex. Press / Prensa)", widget: string }
+              - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { name: title, label: Titre, widget: string }
+              - { name: excerpt, label: Résumé, widget: text }
+              - { name: image, label: "Photo (clé de la photothèque)", widget: string }
+              - { name: body, label: Paragraphes, widget: list, field: { name: p, label: Paragraphe, widget: text } }
+              - { name: quote, label: Citation, widget: object, required: false, fields: [ { name: text, label: Citation, widget: text }, { name: author, label: Auteur, widget: string } ] }
+              - { name: link, label: Lien externe, widget: object, required: false, fields: [ { name: label, label: Libellé, widget: string }, { name: url, label: URL, widget: string } ] }
+              - { name: outro, label: Conclusion, widget: string, required: false }
+      - name: posts_es
+        label: "🇪🇸 Español — Articles"
+        file: src/data/es/posts.json
+        format: json
+        fields: *postsTr

@@ -1,0 +1,17 @@
+{
+  "_note": "Textos en español de site.json. Los datos de contacto, el horario (horas) y los enlaces se mantienen en src/data/site.json.",
+  "baseline": "Crans-Montana — Suiza",
+  "signature": "España en el alma. Los Alpes en el horizonte.",
+  "intro": "Una cocina con carácter, entre el Mediterráneo y Asia, creada por el chef Jhonny Setjo.",
+  "defaultDescription": "Madriz Bistro, restaurante en Crans-Montana: la cocina con carácter del chef Jhonny Setjo, entre el Mediterráneo y Asia, y la selección de vinos de Eva Morella. Terraza frente al lago Grenon.",
+  "contact": { "parking": "Plazas de aparcamiento reservadas para nuestros clientes, justo al lado del restaurante." },
+  "reservation": { "note": "Para reservar, contáctenos directamente por WhatsApp, SMS o teléfono." },
+  "hours": [
+    { "label": "Lunes y martes" },
+    { "label": "Miércoles" },
+    { "label": "Jueves — domingo" }
+  ],
+  "hoursNote": "El horario puede variar según la temporada: ante cualquier duda, llámenos.",
+  "menuPdf": { "label": "Carta de invierno 2026–27 (en francés e inglés)", "sizeLabel": "PDF · 2 páginas" },
+  "servesCuisine": ["Mediterránea", "Española", "Asiática", "Tapas"]
+}

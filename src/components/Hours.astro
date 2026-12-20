@@ -1,17 +1,23 @@
 ---
-import site from '../data/site.json';
+import { getLang } from '../i18n';
+import { getSite } from '../i18n/data';
+import { ui } from '../i18n/ui';
 interface Props { class?: string; compact?: boolean }
 const { class: cls = '' } = Astro.props;
-const fmt = (t: string) => t.replace(':', 'h');
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const t = ui(lang);
+// 18:30 → 18h30 en français ; 18:30 en anglais et en espagnol
+const fmt = (s: string) => (lang === 'fr' ? s.replace(':', 'h') : s);
 ---
 <dl class={`hours ${cls}`} data-hours>
   {site.hours.map((h) => (
     <div data-days={h.days.join(',')}>
-      <dt>{h.label}</dt>
+      <dt data-today={t.today}>{h.label}</dt>
       {h.slots.length ? (
         <dd>{h.slots.map((s) => `${fmt(s[0])} – ${fmt(s[1])}`).join(' · ')}</dd>
       ) : (
-        <dd class="closed">Fermé</dd>
+        <dd class="closed">{t.closed}</dd>
       )}
     </div>
   ))}

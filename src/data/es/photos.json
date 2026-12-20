@@ -1,0 +1,155 @@
+{
+  "_note": "Textos alternativos y leyendas en español (claves de photos.json; la categoría de galería se toma de photos.json).",
+  "chef-jhonny/jhonny-setjo-portrait": {
+    "alt": "Retrato del chef Jhonny Setjo con chaqueta negra y cresta roja, sonriente",
+    "caption": "Jhonny Setjo, chef y cofundador"
+  },
+  "eva-morella/eva-morella-portrait": {
+    "alt": "Retrato de Eva Morella, sumiller y jefa de sala de Madriz Bistro",
+    "caption": "Eva Morella, sala y sumiller"
+  },
+  "vins-et-champagnes/vega-sicilia-unico-2009-service": {
+    "alt": "Servicio de una botella de Vega Sicilia Único 2009 en la barra de Madriz Bistro",
+    "caption": "Vega Sicilia Único 2009, Ribera del Duero"
+  },
+  "restaurant-interieur/salle-soir-panoramique": {
+    "alt": "El comedor de Madriz Bistro por la noche: vigas a la vista, bancos tapizados de piel, gran mesa de madera maciza y lámparas colgantes",
+    "caption": "El comedor, de noche"
+  },
+  "restaurant-interieur/salle-soir-verticale": {
+    "alt": "Gran mesa de madera maciza, sillas negras y la madera del chalet a la luz de la noche",
+    "caption": "Madera y luz tenue"
+  },
+  "restaurant-interieur/salle-bar-poutres": {
+    "alt": "El comedor de día: vigas antiguas, barra de madera, suelo de barro cocido y claveles rojos",
+    "caption": "Vigas antiguas y la barra"
+  },
+  "restaurant-interieur/salle-table-tournesols": {
+    "alt": "Mesa puesta con girasoles bajo la estructura de madera del chalet",
+    "caption": "Mesa puesta"
+  },
+  "restaurant-interieur/banquette-oeillet": {
+    "alt": "Rincón con banco a la luz de un aplique, clavel rojo sobre la mesa",
+    "caption": "El clavel, emblema madrileño"
+  },
+  "restaurant-interieur/table-bois-sculpte": {
+    "alt": "Mesa con pie de madera tallada y bancos tapizados de piel",
+    "caption": "Madera tallada y pieles"
+  },
+  "restaurant-interieur/roses-table-video": {
+    "alt": "Ramo de rosas rojas sobre una mesa de madera",
+    "caption": "Detalle de mesa"
+  },
+  "restaurant-interieur/salle-cuisine-ouverte-video": {
+    "alt": "El comedor y la barra de Madriz Bistro, mesas puestas",
+    "caption": "El comedor y la barra"
+  },
+  "restaurant-interieur/oeillets-vase-video": {
+    "alt": "Claveles rojos en un jarrón de cerámica negra sobre una mesa de madera",
+    "caption": "Claveles rojos"
+  },
+  "restaurant-exterieur/enseigne-madriz-bistro": {
+    "alt": "Letrero de madera «Madriz Bistro» en la fachada blanca, con cestas y flores secas",
+    "caption": "El letrero"
+  },
+  "restaurant-exterieur/terrasse-ete": {
+    "alt": "La terraza de Madriz Bistro frente al lago Grenon, fachada de madera y guirnalda de luces",
+    "caption": "La terraza, frente al lago Grenon"
+  },
+  "restaurant-exterieur/terrasse-hiver": {
+    "alt": "Terraza de invierno: sillones con pieles y mantas, nieve al fondo",
+    "caption": "La terraza en invierno"
+  },
+  "restaurant-exterieur/terrasse-paniers-video": {
+    "alt": "Terraza soleada con cestas trenzadas colgadas y fachada de chalet",
+    "caption": "La terraza al sol"
+  },
+  "restaurant-exterieur/terrasse-soir-video": {
+    "alt": "La terraza de Madriz al atardecer: guirnaldas de luces, fachada de madera, mesas con mantas y pieles",
+    "caption": "La terraza al atardecer"
+  },
+  "crans-montana/etang-grenon-crans-montana": {
+    "alt": "El lago Grenon en Crans-Montana a la hora azul, con las letras CRANS MONTANA iluminadas y los Alpes al fondo",
+    "caption": "El lago Grenon, a unos pasos"
+  },
+  "crans-montana/etang-grenon-alpes-video": {
+    "alt": "El lago Grenon y las cumbres nevadas de los Alpes del Valais",
+    "caption": "Los Alpes del Valais"
+  },
+  "gastronomie/jamon-iberico-bellota": {
+    "alt": "Plato de jamón ibérico de bellota presentado a mano sobre cerámica azul",
+    "caption": "Jamón ibérico de bellota"
+  },
+  "gastronomie/paella-noire-calamars": {
+    "alt": "Paella negra con tinta de sepia, calamares y puntos de alioli",
+    "caption": "Paella negra con calamares"
+  },
+  "gastronomie/cabillaud-fenouil-yuzu-palourdes": {
+    "alt": "Bacalao con salsa de hinojo y yuzu y almejas, en un plato hondo con motivos",
+    "caption": "Bacalao, hinojo, yuzu y almejas"
+  },
+  "gastronomie/salade-russe": {
+    "alt": "Ensaladilla rusa reinterpretada en un plato de cerámica texturizada",
+    "caption": "Ensaladilla rusa"
+  },
+  "gastronomie/steak-tartare": {
+    "alt": "Steak tartar emplatado sobre un plato de gres verde",
+    "caption": "Steak tartar"
+  },
+  "gastronomie/poulpe-grille": {
+    "alt": "Tentáculo de pulpo a la brasa con puré y crujientes sobre plato estriado",
+    "caption": "Pulpo a la brasa"
+  },
+  "gastronomie/croquetas-ragout-boeuf": {
+    "alt": "Croquetas de guiso de ternera con tartar de tomate y panceta sobre tabla de madera",
+    "caption": "Croquetas de guiso de ternera"
+  },
+  "gastronomie/chipirones-encre": {
+    "alt": "Chipirones en su tinta",
+    "caption": "Chipirones en su tinta"
+  },
+  "gastronomie/paella-joue-de-boeuf-champignons": {
+    "alt": "Paella de carrillera de ternera y setas, vista desde arriba",
+    "caption": "Paella de carrillera y setas"
+  },
+  "gastronomie/cachopo": {
+    "alt": "Cachopo casero sobre un plato de cerámica azul y blanca",
+    "caption": "Cachopo casero"
+  },
+  "gastronomie/croquetas-champignons-truffe": {
+    "alt": "Croquetas de setas y trufa sobre plato negro",
+    "caption": "Croquetas de setas y trufa"
+  },
+  "gastronomie/creation-assiette-noire": {
+    "alt": "Creación del chef en un plato hondo, verduras y flores comestibles",
+    "caption": "Creación del chef"
+  },
+  "gastronomie/creation-crabe-curry": {
+    "alt": "Cangrejo de caparazón blando frito sobre una salsa amarilla aromática",
+    "caption": "Creación del chef"
+  },
+  "gastronomie/creation-mijote-cocotte": {
+    "alt": "Guiso en un cuenco de cerámica junto a una cazuela turquesa, sobre madera",
+    "caption": "Creación del chef"
+  },
+  "gastronomie/creation-assiette-pierre": {
+    "alt": "Creación del chef sobre un plato de piedra, puré y verduras asadas",
+    "caption": "Creación del chef"
+  },
+  "gastronomie/creation-salade-fleurs": {
+    "alt": "Ensalada fresca con flores comestibles en un cuenco de cerámica con motivos azules",
+    "caption": "Creación del chef"
+  },
+  "identite/aquarelle-madrid-metropolis": {
+    "alt": "Acuarela de Madrid: la cúpula del edificio Metrópolis y la Gran Vía al atardecer",
+    "caption": "Madrid — ilustración de la carta de Madriz"
+  },
+  "identite/aquarelle-bali": {
+    "alt": "Acuarela de Bali: arrozales en terrazas, palmeras y volcán",
+    "caption": "Bali — ilustración de Madriz"
+  },
+  "identite/texture-motif": {
+    "alt": "",
+    "caption": ""
+  }
+}

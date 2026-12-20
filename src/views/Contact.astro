@@ -1,0 +1,116 @@
+---
+// URL historique conservée : /contact/ (EN /en/contact/, ES /es/contacto/)
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Hours from '../components/Hours.astro';
+import { getLang } from '../i18n';
+import { getSite } from '../i18n/data';
+import { ui } from '../i18n/ui';
+import { imgUrl } from '../lib/img';
+
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const u = ui(lang);
+const c = site.contact;
+const mapsEmbed = lang === 'fr' ? c.mapsEmbed : `${c.mapsEmbed}&hl=${lang}`;
+
+const T = {
+  fr: {
+    title: 'Contact & réservation | Madriz Bistro, Crans-Montana',
+    description: 'Réservez votre table chez Madriz Bistro à Crans-Montana par WhatsApp, SMS ou téléphone au +41 77 269 98 65. Route des Sommets de Crans 5. Horaires et accès.',
+    eyebrow: 'Contact & réservation', crumb: 'Contact', heroTitle: 'Votre table <em>vous attend.</em>',
+    lead: 'Une question, une envie de réserver ou simplement de nous rendre visite ? Nous serons ravis de vous accueillir chez Madriz, pour partager notre passion de la gastronomie dans une ambiance chaleureuse et conviviale.',
+    resa: 'Réservations', resaTitle: 'Réservez <em>en direct.</em>', byWhatsapp: 'Réserver par WhatsApp',
+    hoursEyebrow: 'Horaires d’ouverture', service: 'Le service', access: 'Accès', accessTitle: 'Au bord de <em>l’étang Grenon.</em>',
+    directions: 'Itinéraire Google Maps', googleProfile: 'Fiche Google', showMap: 'Afficher la carte',
+    mapNote: 'La carte interactive est fournie par Google Maps et ne se charge qu’à votre demande.',
+    igLabel: 'Instagram de Madriz Bistro', fbLabel: 'Facebook de Madriz Bistro',
+  },
+  en: {
+    title: 'Contact & reservations | Madriz Bistro, Crans-Montana',
+    description: 'Book your table at Madriz Bistro in Crans-Montana by WhatsApp, text message or phone on +41 77 269 98 65. Route des Sommets de Crans 5. Opening hours and directions.',
+    eyebrow: 'Contact & reservations', crumb: 'Contact', heroTitle: 'Your table <em>awaits.</em>',
+    lead: 'A question, a booking, or simply a visit? We will be delighted to welcome you at Madriz and share our passion for food in a warm, convivial atmosphere.',
+    resa: 'Reservations', resaTitle: 'Book <em>directly.</em>', byWhatsapp: 'Book via WhatsApp',
+    hoursEyebrow: 'Opening hours', service: 'Service', access: 'Getting here', accessTitle: 'Beside <em>the Étang Grenon.</em>',
+    directions: 'Directions on Google Maps', googleProfile: 'Google listing', showMap: 'Show the map',
+    mapNote: 'The interactive map is provided by Google Maps and only loads when you ask for it.',
+    igLabel: 'Madriz Bistro on Instagram', fbLabel: 'Madriz Bistro on Facebook',
+  },
+  es: {
+    title: 'Contacto y reservas | Madriz Bistro, Crans-Montana',
+    description: 'Reserve su mesa en Madriz Bistro, en Crans-Montana, por WhatsApp, SMS o teléfono al +41 77 269 98 65. Route des Sommets de Crans 5. Horario y cómo llegar.',
+    eyebrow: 'Contacto y reservas', crumb: 'Contacto', heroTitle: 'Su mesa <em>le espera.</em>',
+    lead: '¿Una pregunta, ganas de reservar o simplemente de visitarnos? Estaremos encantados de recibirle en Madriz para compartir nuestra pasión por la gastronomía en un ambiente cálido y acogedor.',
+    resa: 'Reservas', resaTitle: 'Reserve <em>directamente.</em>', byWhatsapp: 'Reservar por WhatsApp',
+    hoursEyebrow: 'Horario de apertura', service: 'El servicio', access: 'Cómo llegar', accessTitle: 'A orillas <em>del lago Grenon.</em>',
+    directions: 'Cómo llegar (Google Maps)', googleProfile: 'Ficha de Google', showMap: 'Mostrar el mapa',
+    mapNote: 'El mapa interactivo lo proporciona Google Maps y solo se carga si usted lo solicita.',
+    igLabel: 'Instagram de Madriz Bistro', fbLabel: 'Facebook de Madriz Bistro',
+  },
+}[lang];
+---
+<Base
+  title={T.title}
+  description={T.description}
+  image={imgUrl('restaurant-exterieur/enseigne-madriz-bistro', 1200)}
+  footerCta={false}
+>
+  <PageHero eyebrow={T.eyebrow} crumb={T.crumb} title={T.heroTitle} lead={T.lead} />
+
+  <section class="section" style="padding-top:0" aria-labelledby="resa-h">
+    <div class="wrap booking-grid">
+      <div>
+        <span class="eyebrow" data-reveal>{T.resa}</span>
+        <h2 id="resa-h" class="title-l" style="margin:1.4rem 0 1.4rem" data-split data-reveal="fade" set:html={T.resaTitle} />
+        <p class="muted measure" data-reveal>{site.reservation.note}</p>
+        <div class="channels">
+          <a class="channel" href={c.whatsapp} target="_blank" rel="noopener" data-reveal><Icon name="whatsapp" /><div><small>WhatsApp · SMS</small><strong>{T.byWhatsapp}</strong></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="channel" href={`tel:${c.phoneE164}`} data-reveal><Icon name="phone" /><div><small>{u.dialog.phone}</small><strong>{c.phoneDisplay}</strong></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="channel" href={`mailto:${c.email}`} data-reveal><Icon name="mail" /><div><small>{u.dialog.email}</small><strong>{c.email}</strong></div><span class="go" aria-hidden="true">→</span></a>
+        </div>
+        <p data-reveal style="margin-top:2.5rem; font-family:var(--serif); font-style:italic; font-size:1.5rem; color:var(--creme)">Eva &amp; Jhonny</p>
+      </div>
+      <aside class="booking-aside" data-reveal aria-labelledby="h-hours">
+        <div class="motif" aria-hidden="true"></div>
+        <div style="position:relative">
+          <span class="eyebrow">{T.hoursEyebrow}</span>
+          <h3 id="h-hours">{T.service}</h3>
+          <Hours />
+          <p class="note">{site.hoursNote}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section theme-charbon-2" id="carte" aria-labelledby="acces-h">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow" data-reveal>{T.access}</span>
+        <h2 id="acces-h" data-split data-reveal="fade" set:html={T.accessTitle} />
+        <address data-reveal style="font-style:normal; font-family:var(--serif); font-size:1.6rem; line-height:1.35; color:var(--creme); margin-bottom:1.4rem">{c.street}<br />{c.postalCode} {c.city}<br />{c.region} · {u.country}</address>
+        <div class="parking" data-reveal><b>P</b>{c.parking}</div>
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--brass" href={c.mapsLink} target="_blank" rel="noopener">{T.directions} <span class="btn-arrow"></span></a>
+          <a class="btn" href={c.googleProfile} target="_blank" rel="noopener">{T.googleProfile}</a>
+        </div>
+        <div class="social" style="margin-top:2.5rem" data-reveal>
+          <a href={site.social.instagram} target="_blank" rel="noopener" aria-label={T.igLabel}><Icon name="instagram" /></a>
+          <a href={site.social.facebook} target="_blank" rel="noopener" aria-label={T.fbLabel}><Icon name="facebook" /></a>
+        </div>
+      </div>
+      <div class="map-box" data-map={mapsEmbed} data-map-title={u.mapTitle} data-reveal>
+        <div class="map-cover">
+          <Img src="crans-montana/etang-grenon-crans-montana" sizes="(max-width: 900px) 100vw, 50vw" />
+          <div>
+            <button class="btn btn--brass" type="button" data-map-load><Icon name="pin" class="ico" /> {T.showMap}</button>
+            <p>{T.mapNote}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style is:global>.btn .ico { width: 18px; height: 18px; }</style>

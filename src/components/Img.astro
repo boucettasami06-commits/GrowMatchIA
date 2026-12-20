@@ -4,7 +4,8 @@
  * `npm run images`. Placeholder flou + apparition progressive.
  */
 import manifest from '../data/images.json';
-import photos from '../data/photos.json';
+import { getPhoto } from '../i18n/data';
+import { getLang } from '../i18n';
 
 interface Props {
   src: string; // ex. "gastronomie/salade-russe"
@@ -22,7 +23,7 @@ interface Props {
 const { src, alt, sizes = '100vw', class: cls = '', priority = false, position, reveal, delay, style = '', imgClass = '', parallax } = Astro.props;
 const m = (manifest as Record<string, any>)[src];
 if (!m) throw new Error(`Image introuvable dans le manifeste : ${src}`);
-const meta = (photos as Record<string, any>)[src] || {};
+const meta = getPhoto(src, getLang(Astro.url));
 const altText = alt ?? meta.alt ?? '';
 const set = (ext: string) => m.widths.map((w: number) => `${m.dir}/${m.name}-${w}.${ext} ${w}w`).join(', ');
 const fallbackW = m.widths.find((w: number) => w >= 1200) ?? m.widths[m.widths.length - 1];

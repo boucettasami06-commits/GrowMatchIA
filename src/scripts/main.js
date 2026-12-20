@@ -109,7 +109,7 @@ $$('[data-reserve]').forEach((btn) =>
   btn.addEventListener('click', () => {
     setMenu(false);
     if (dialog?.showModal) dialog.showModal();
-    else window.location.href = '/contact/';
+    else window.location.href = dialog?.dataset.fallback || '/contact/';
   })
 );
 $('[data-reserve-close]')?.addEventListener('click', () => dialog.close());
@@ -231,7 +231,7 @@ $$('[data-map]').forEach((box) => {
   $('[data-map-load]', box)?.addEventListener('click', () => {
     const iframe = document.createElement('iframe');
     iframe.src = box.dataset.map;
-    iframe.title = 'Carte : Madriz Bistro, Route des Sommets de Crans 5, Crans-Montana';
+    iframe.title = box.dataset.mapTitle || 'Madriz Bistro, Crans-Montana';
     iframe.loading = 'lazy';
     iframe.referrerPolicy = 'no-referrer-when-downgrade';
     iframe.allowFullscreen = true;

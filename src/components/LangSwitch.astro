@@ -1,0 +1,15 @@
+---
+import { getLang, alternates, LANGS, LANG_NAME, ROUTES } from '../i18n';
+import { ui } from '../i18n/ui';
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const lang = getLang(Astro.url);
+const alt = alternates(Astro.url.pathname) ?? ROUTES.home;
+---
+<nav class={`lang-switch ${cls}`} aria-label={ui(lang).langSwitch}>
+  {LANGS.map((l) => (
+    <a href={alt[l]} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={LANG_NAME[l]}>
+      <span aria-hidden="true">{l.toUpperCase()}</span><span class="sr-only">{LANG_NAME[l]}</span>
+    </a>
+  ))}
+</nav>

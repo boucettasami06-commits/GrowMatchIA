@@ -2,37 +2,44 @@
 import Monogram from './Monogram.astro';
 import Hours from './Hours.astro';
 import Icon from './Icon.astro';
-import site from '../data/site.json';
-import nav from '../data/nav.json';
+import LangSwitch from './LangSwitch.astro';
+import { getLang, r, type RouteKey } from '../i18n';
+import { getSite } from '../i18n/data';
+import { ui } from '../i18n/ui';
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const t = ui(lang);
+const f = t.footer;
 const c = site.contact;
 const year = new Date().getFullYear();
+const keys: RouteKey[] = ['about', 'restaurant', 'menu', 'gallery', 'press', 'contact'];
 ---
 <footer class="site-footer">
   <div class="motif" aria-hidden="true"></div>
   {cta && (
     <div class="wrap footer-cta">
-      <span class="eyebrow eyebrow--plain" data-reveal>Votre table vous attend</span>
-      <h2 class="title-l" data-split data-reveal="fade">Le temps d’un dîner, <em>Madrid</em> au cœur des Alpes.</h2>
+      <span class="eyebrow eyebrow--plain" data-reveal>{f.ctaEyebrow}</span>
+      <h2 class="title-l" data-split data-reveal="fade" set:html={f.ctaTitle} />
       <div class="btn-row" data-reveal style="--d:.2s; justify-content:center">
-        <button type="button" class="btn btn--brass" data-reserve>Réserver une table <span class="btn-arrow"></span></button>
-        <a class="btn" href="/menu/">Découvrir la carte</a>
+        <button type="button" class="btn btn--brass" data-reserve>{t.reserveTable} <span class="btn-arrow"></span></button>
+        <a class="btn" href={r('menu', lang)}>{f.discoverMenu}</a>
       </div>
     </div>
   )}
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a href="/" class="brand" aria-label="Madriz Bistro — accueil">
+      <a href={r('home', lang)} class="brand" aria-label={t.homeAria}>
         <Monogram />
         <span class="brand-word"><strong>MADRIZ</strong><small>Mediterranean &amp; Asian cuisine</small></span>
       </a>
-      <p>Vous êtes madrilène si vous dites Madriz au lieu de Madrid.</p>
+      <p>{f.tagline}</p>
     </div>
     <div>
-      <h3>Nous trouver</h3>
+      <h3>{f.find}</h3>
       <address>
-        <a href={c.mapsLink} target="_blank" rel="noopener">{c.street}<br />{c.postalCode} {c.city}<br />{c.region}, Suisse</a>
+        <a href={c.mapsLink} target="_blank" rel="noopener">{c.street}<br />{c.postalCode} {c.city}<br />{c.region}, {t.country}</a>
       </address>
       <ul style="margin-top:1.2rem">
         <li><a href={`tel:${c.phoneE164}`}>{c.phoneDisplay}</a></li>
@@ -40,23 +47,24 @@ const year = new Date().getFullYear();
       </ul>
     </div>
     <div>
-      <h3>Horaires</h3>
+      <h3>{f.hours}</h3>
       <Hours />
     </div>
     <div>
-      <h3>Explorer</h3>
+      <h3>{f.explore}</h3>
       <ul>
-        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        {keys.map((k) => <li><a href={r(k, lang)}>{t.nav[k]}</a></li>)}
       </ul>
       <div class="social" style="margin-top:1.75rem">
-        <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram de Madriz Bistro"><Icon name="instagram" /></a>
-        <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook de Madriz Bistro"><Icon name="facebook" /></a>
-        <a href={c.googleProfile} target="_blank" rel="noopener" aria-label="Madriz Bistro sur Google"><Icon name="google" /></a>
+        <a href={site.social.instagram} target="_blank" rel="noopener" aria-label={f.instagram}><Icon name="instagram" /></a>
+        <a href={site.social.facebook} target="_blank" rel="noopener" aria-label={f.facebook}><Icon name="facebook" /></a>
+        <a href={c.googleProfile} target="_blank" rel="noopener" aria-label={f.google}><Icon name="google" /></a>
       </div>
     </div>
   </div>
   <div class="wrap footer-bottom">
     <span>© {year} Madriz Bistro · Crans-Montana</span>
+    <LangSwitch class="lang-switch--footer" />
     <span>Jhonny Setjo &amp; Eva Morella</span>
   </div>
   <div class="footer-word" aria-hidden="true">Madriz</div>

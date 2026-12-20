@@ -4,7 +4,9 @@ import '../styles/sections.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ReserveDialog from '../components/ReserveDialog.astro';
-import site from '../data/site.json';
+import { getLang, alternates, LANGS, OG_LOCALE, r } from '../i18n';
+import { getSite } from '../i18n/data';
+import { ui } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -14,6 +16,10 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
 }
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const t = ui(lang);
+const alt = alternates(Astro.url.pathname);
 const { title, description = site.defaultDescription, image = '/og-madriz.jpg', footerCta = true, jsonLd = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
@@ -26,7 +32,7 @@ const restaurant = {
   '@id': `${site.url}/#restaurant`,
   name: site.name,
   alternateName: 'Madriz',
-  url: `${site.url}/`,
+  url: new URL(r('home', lang), site.url).href,
   image: [ogImage],
   logo: new URL('/icon-512.png', site.url).href,
   description: site.defaultDescription,
@@ -34,12 +40,13 @@ const restaurant = {
   email: c.email,
   servesCuisine: site.servesCuisine,
   acceptsReservations: true,
-  menu: `${site.url}/menu/`,
-  hasMenu: `${site.url}/menu/`,
+  menu: new URL(r('menu', lang), site.url).href,
+  hasMenu: new URL(r('menu', lang), site.url).href,
+  inLanguage: lang,
   foundingDate: site.foundingDate,
   founder: [
-    { '@type': 'Person', name: 'Jhonny Setjo', jobTitle: 'Chef' },
-    { '@type': 'Person', name: 'Eva Morella', jobTitle: 'Sommelière et responsable de salle' },
+    { '@type': 'Person', name: 'Jhonny Setjo', jobTitle: t.founderChef },
+    { '@type': 'Person', name: 'Eva Morella', jobTitle: t.founderEva },
   ],
   address: { '@type': 'PostalAddress', streetAddress: c.street, postalCode: c.postalCode, addressLocality: c.city, addressRegion: c.region, addressCountry: c.countryCode },
   hasMap: c.mapsLink,
@@ -50,7 +57,7 @@ const restaurant = {
 const ld = [restaurant, ...jsonLd];
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -58,12 +65,15 @@ const ld = [restaurant, ...jsonLd];
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && alt && LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(alt[l], site.url).href} />)}
+    {!noindex && alt && <link rel="alternate" hreflang="x-default" href={new URL(alt.fr, site.url).href} />}
     <meta name="theme-color" content="#120f0d" />
     <meta name="color-scheme" content="dark light" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="fr_CH" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={OG_LOCALE[l]} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
@@ -95,13 +105,13 @@ const ld = [restaurant, ...jsonLd];
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <a class="skip-link" href="#contenu">{t.skip}</a>
     <Header />
     <main id="contenu">
       <slot />
     </main>
     <Footer cta={footerCta} />
-    <button type="button" class="btn btn--brass reserve-float" data-reserve data-reserve-float>Réserver une table</button>
+    <button type="button" class="btn btn--brass reserve-float" data-reserve data-reserve-float>{t.reserveTable}</button>
     <ReserveDialog />
     <script>
       import '../scripts/main.js';

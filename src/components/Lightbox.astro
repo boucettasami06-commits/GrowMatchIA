@@ -1,15 +1,18 @@
 ---
 import Icon from './Icon.astro';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
+const t = ui(getLang(Astro.url)).lightbox;
 ---
-<div class="lightbox" role="dialog" aria-modal="true" aria-label="Galerie photo" data-lightbox inert>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label={t.label} data-lightbox inert>
   <div class="lb-top">
     <span data-lb-count></span>
-    <button class="lb-btn" type="button" aria-label="Fermer la galerie" data-lb-close><Icon name="close" /></button>
+    <button class="lb-btn" type="button" aria-label={t.close} data-lb-close><Icon name="close" /></button>
   </div>
   <div class="lb-stage">
     <img alt="" />
-    <button class="lb-btn lb-prev" type="button" aria-label="Photo précédente" data-lb-prev><Icon name="arrow-left" /></button>
-    <button class="lb-btn lb-next" type="button" aria-label="Photo suivante" data-lb-next><Icon name="arrow-right" /></button>
+    <button class="lb-btn lb-prev" type="button" aria-label={t.prev} data-lb-prev><Icon name="arrow-left" /></button>
+    <button class="lb-btn lb-next" type="button" aria-label={t.next} data-lb-next><Icon name="arrow-right" /></button>
   </div>
   <p class="lb-caption" data-lb-caption aria-live="polite"></p>
 </div>

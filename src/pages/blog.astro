@@ -1,24 +1,4 @@
 ---
-// URL historique conservée : /blog/
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Img from '../components/Img.astro';
-import postsData from '../data/posts.json';
-const posts = postsData.posts;
-const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
-const fmt = (d: string) => new Intl.DateTimeFormat('fr-CH', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d));
+import View from '../views/Press.astro';
 ---
-<Base title="Presse & actualités | Madriz Bistro, Crans-Montana" description="Madriz Bistro dans la presse (Gault&Millau) et les actualités du restaurant à Crans-Montana.">
-  <PageHero eyebrow="Presse & actualités" crumb="Presse" title="On parle <em>de Madriz.</em>" lead="Articles de presse et nouvelles de la maison." />
-  <section class="section" style="padding-top:0">
-    <div class="wrap posts">
-      {sorted.map((p) => (
-        <a class="post-row" href={`/${p.slug}/`} data-reveal>
-          <span class="date"><span class="kind">{p.kind}</span>{fmt(p.date)}</span>
-          <div><h2>{p.title}</h2><p>{p.excerpt}</p></div>
-          <div class="ratio"><Img src={p.image} sizes="(max-width: 800px) 100vw, 22vw" /></div>
-        </a>
-      ))}
-    </div>
-  </section>
-</Base>
+<View />

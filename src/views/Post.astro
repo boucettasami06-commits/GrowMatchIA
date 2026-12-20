@@ -1,0 +1,33 @@
+---
+// URL historiques conservées : /post-1/, /post-2/, /post-3/ (+ /en/post-N/, /es/post-N/)
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import { getLang, r, fmtDate } from '../i18n';
+import { getSite, getPosts } from '../i18n/data';
+import { imgUrl } from '../lib/img';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const p = getPosts(lang).find((x) => x.slug === slug)!;
+const q = (s: string) => (lang === 'en' ? `“${s}”` : `« ${s} »`);
+const back = { fr: '← Toutes les actualités', en: '← All news', es: '← Todas las noticias' }[lang];
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, inLanguage: lang, datePublished: p.date, image: new URL(imgUrl(p.image, 1200), site.url).href, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#restaurant` } };
+---
+<Base title={`${p.title} | Madriz Bistro`} description={p.excerpt} image={imgUrl(p.image, 1200)} jsonLd={[ld]}>
+  <PageHero eyebrow={`${p.kind} · ${fmtDate(p.date, lang)}`} crumb={p.kind} title={p.title} />
+  <article class="section" style="padding-top:0">
+    <div class="wrap split" style="align-items:start">
+      <div class="prose">
+        {p.body.map((t) => <p data-reveal>{t}</p>)}
+        {p.quote && <blockquote data-reveal>{q(p.quote.text)}<cite>{p.quote.author}</cite></blockquote>}
+        {p.link && <p data-reveal><a class="link-line" href={p.link.url} target="_blank" rel="noopener">{p.link.label}</a></p>}
+        {p.outro && <p data-reveal style="margin-top:2rem; font-family:var(--serif); font-style:italic; font-size:1.4rem; color:var(--creme)">{p.outro}</p>}
+        <p style="margin-top:3rem"><a class="link-line" href={r('press', lang)}>{back}</a></p>
+      </div>
+      <div class="ratio" style="aspect-ratio:4/5"><Img src={p.image} sizes="(max-width: 900px) 100vw, 45vw" reveal /></div>
+    </div>
+  </article>
+</Base>

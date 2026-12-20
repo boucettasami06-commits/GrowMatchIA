@@ -1,0 +1,31 @@
+---
+// URL historique conservée : /blog/ (EN /en/press/, ES /es/prensa/)
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import { getLang, postPath, fmtDate } from '../i18n';
+import { getPosts } from '../i18n/data';
+
+const lang = getLang(Astro.url);
+const sorted = [...getPosts(lang)].sort((a, b) => b.date.localeCompare(a.date));
+
+const T = {
+  fr: { title: 'Presse & actualités | Madriz Bistro, Crans-Montana', description: 'Madriz Bistro dans la presse (Gault&Millau) et les actualités du restaurant à Crans-Montana.', eyebrow: 'Presse & actualités', crumb: 'Presse', heroTitle: 'On parle <em>de Madriz.</em>', lead: 'Articles de presse et nouvelles de la maison.' },
+  en: { title: 'Press & news | Madriz Bistro, Crans-Montana', description: 'Madriz Bistro in the press (Gault&Millau) and news from the restaurant in Crans-Montana.', eyebrow: 'Press & news', crumb: 'Press', heroTitle: 'Talking <em>about Madriz.</em>', lead: 'Press articles and news from the house.' },
+  es: { title: 'Prensa y noticias | Madriz Bistro, Crans-Montana', description: 'Madriz Bistro en la prensa (Gault&Millau) y las noticias del restaurante en Crans-Montana.', eyebrow: 'Prensa y noticias', crumb: 'Prensa', heroTitle: 'Se habla <em>de Madriz.</em>', lead: 'Artículos de prensa y noticias de la casa.' },
+}[lang];
+---
+<Base title={T.title} description={T.description}>
+  <PageHero eyebrow={T.eyebrow} crumb={T.crumb} title={T.heroTitle} lead={T.lead} />
+  <section class="section" style="padding-top:0">
+    <div class="wrap posts">
+      {sorted.map((p) => (
+        <a class="post-row" href={postPath(p.slug, lang)} data-reveal>
+          <span class="date"><span class="kind">{p.kind}</span>{fmtDate(p.date, lang)}</span>
+          <div><h2>{p.title}</h2><p>{p.excerpt}</p></div>
+          <div class="ratio"><Img src={p.image} sizes="(max-width: 800px) 100vw, 22vw" /></div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

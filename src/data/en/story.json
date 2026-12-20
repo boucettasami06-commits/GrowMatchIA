@@ -1,0 +1,197 @@
+{
+  "_note": "English editorial texts. Facts mirror story.json (French, sourced). Publish a timeline step only if 'publish' is true.",
+  "maison": {
+    "eyebrow": "The house",
+    "title": "Madriz, with a Z.",
+    "lead": "In Madrid, even the “D”s end up sounding like “Z”s. You’re a true Madrileño if you say Madriz instead of Madrid.",
+    "paragraphs": [
+      "Madriz Bistro was born from a dream shared by two people passionate about food and wine: Jhonny Setjo, a chef trained in Spain, and Eva Morella, a wine professional. For years they had wanted to create a place in their own image — authentic, warm and resolutely personal.",
+      "During a stay in Crans-Montana, they fell for the region: the beauty of the Valais Alps, the light, the unique atmosphere of the resort. This is where they decided to bring their project to life.",
+      "More than a restaurant, Madriz is a place for sharing, discovery and conviviality. A nod to their roots, to the Madrid spirit and to their very own way of living food: with character, generosity and a touch of mischief."
+    ]
+  },
+  "chef": {
+    "name": "Jhonny Setjo",
+    "role": "Chef & co-founder",
+    "title": "An international career. A personal signature.",
+    "lead": "Trained in Spain and shaped by some of the most demanding kitchens, Jhonny Setjo built his career alongside restaurants and culinary projects that defined his vision of contemporary cooking.",
+    "paragraphs": [
+      "From Madrid to London, his experience allowed him to develop a free, creative and deeply personal approach.",
+      "Today in Crans-Montana, his cooking at Madriz tells his story: Spanish roots, Balinese influences, a Mediterranean sensibility and an openness to Asia.",
+      "Cooking with character, with no compromise on flavour."
+    ],
+    "timeline": [
+      {
+        "publish": true,
+        "place": "Spain",
+        "title": "Training",
+        "text": "Jhonny Setjo trained in Spain, in the demanding environment of great Spanish kitchens.",
+        "sources": [
+          "restaurantmadriz.com — Notre histoire"
+        ]
+      },
+      {
+        "publish": false,
+        "place": "San Sebastián",
+        "title": "Luis Irízar Eskola",
+        "text": "Training at the Luis Irízar cookery school in San Sebastián.",
+        "sources": [],
+        "_todo": "Same status as the French version: unconfirmed, keep publish=false until the chef validates it."
+      },
+      {
+        "publish": true,
+        "place": "Madrid",
+        "title": "DiverXO",
+        "text": "He took part in the early days of DiverXO, chef Dabiz Muñoz’s restaurant, now holding three Michelin stars.",
+        "sources": [
+          "restaurantmadriz.com — Notre histoire",
+          "que.es, 30/11/2021 : « ha sido testigo de los comienzos de DiverXO »",
+          "Gault&Millau, 14/09/2024"
+        ]
+      },
+      {
+        "publish": true,
+        "place": "Madrid · London",
+        "title": "StreetXO",
+        "text": "He was involved in the opening and development of the StreetXO concept, first in Madrid and then in London — in 2015 he was its head chef, in charge of StreetXO’s growth worldwide. Together with DiverXO, an eleven-year adventure that deeply shaped his vision of cooking.",
+        "sources": [
+          "restaurantmadriz.com — Notre histoire",
+          "Gastroeconomy, janvier 2015 : « jefe de cocina de StreetXO para el crecimiento en el mundo »",
+          "que.es, 30/11/2021"
+        ]
+      },
+      {
+        "publish": true,
+        "place": "Madrid",
+        "title": "Four Seasons Hotel Madrid — ISA",
+        "text": "As Head Chef of ISA, the gastrobar of the Four Seasons Hotel Madrid, he developed bold cooking where Mediterranean, Asian and Peruvian influences meet.",
+        "sources": [
+          "que.es, 30/11/2021 : « su Head Chef, Jhonny Setjo »",
+          "restaurantmadriz.com — Notre histoire",
+          "Te veo en Madrid, 2022"
+        ]
+      },
+      {
+        "publish": true,
+        "place": "Crans-Montana",
+        "title": "A first chapter in Valais",
+        "text": "Having settled in Crans-Montana, he first launched Makan in the resort, before devoting himself to his own project.",
+        "sources": [
+          "Gault&Millau : « qui avait lancé le Makan dans la station »"
+        ]
+      },
+      {
+        "publish": true,
+        "place": "Crans-Montana",
+        "title": "Madriz Bistro",
+        "text": "In August 2024 he opened Madriz Bistro with Eva Morella, beside the Étang Grenon. A house where he fully expresses his personality.",
+        "sources": [
+          "Gault&Millau, 14/09/2024",
+          "restaurantmadriz.com"
+        ]
+      }
+    ],
+    "pressQuote": {
+      "text": "The chef is quite a character, and he has serious experience.",
+      "source": "Gault&Millau (translated from French)",
+      "date": "September 2024",
+      "url": "https://www.gaultmillau.ch/fr/les-news/nouveau-resto-espagnol-a-crans-montana-745014"
+    },
+    "ownQuote": {
+      "text": "From the start I imagined it as a restaurant for the people of Valais. Valais has given me so much; I’m trying to give a little of it back.",
+      "source": "Jhonny Setjo, quoted by Gault&Millau (translated from French)",
+      "url": "https://www.gaultmillau.ch/fr/les-news/nouveau-resto-espagnol-a-crans-montana-745014"
+    }
+  },
+  "philosophy": {
+    "eyebrow": "Philosophy",
+    "title": "Great produce, precision, the pleasure of sharing.",
+    "text": "Carefully selected produce, handled with precision to bring out balanced flavours and elegant textures. Traditional recipes boldly revisited, surprising pairings, everything 100% homemade. Each dish is designed as an experience to share.",
+    "values": [
+      {
+        "word": "Creative",
+        "text": "Classics revisited with sensitivity, unexpected pairings."
+      },
+      {
+        "word": "Generous",
+        "text": "Plates full of character, made for sharing."
+      },
+      {
+        "word": "Precise",
+        "text": "Balanced flavours and elegant textures."
+      },
+      {
+        "word": "Grounded",
+        "text": "Carefully chosen produce, everything prepared on site."
+      },
+      {
+        "word": "Free",
+        "text": "Respectful of tradition, borderless in expression."
+      }
+    ]
+  },
+  "cuisine": {
+    "eyebrow": "The cuisine",
+    "title": "Between the Mediterranean and Asia.",
+    "lead": "Of Spanish and Balinese descent, chef Jhonny Setjo has developed a personal cuisine in which Mediterranean and Asian influences subtly intertwine.",
+    "text": "Jamón ibérico de bellota, croquetas, truffled tortilla and paellas sit alongside Indonesian rendang, tom yum and saffron yellow curry. From indulgent starters to signature dishes, each creation reflects the chef’s personality: sincere cooking, full of character and without borders.",
+    "origins": [
+      {
+        "place": "Madrid",
+        "text": "The energy of tapas bars, generous rice dishes, Spanish tradition."
+      },
+      {
+        "place": "Bali",
+        "text": "Spices, curries, the freshness of herbs and citrus."
+      }
+    ]
+  },
+  "eva": {
+    "name": "Eva Morella",
+    "role": "Front of house & sommelier · co-founder",
+    "title": "Wine, another way of telling a story.",
+    "lead": "Wine is her passion; gastronomy, her devotion.",
+    "paragraphs": [
+      "Passionate about wine, food and the art of hospitality, Eva Morella has built her career around taste, encounters and sharing.",
+      "After several years in marketing and communications, she moved into the world of champagne, notably with the prestigious house of Bollinger, whose image and communications she supported in Spain.",
+      "Her experience also led her to work with the Guía Repsol as a restaurant inspector in Barcelona and Catalonia — an adventure that sharpened her eye for cooking, produce and the dining experience.",
+      "In the dining room she cultivates a warm, spontaneous and attentive welcome, where everyone should feel at home, alongside her “partner in crime”, chef Jhonny Setjo."
+    ],
+    "milestones": [
+      {
+        "label": "Champagne",
+        "text": "Image and communications for Bollinger in Spain"
+      },
+      {
+        "label": "Guía Repsol",
+        "text": "Restaurant inspector, Barcelona & Catalonia"
+      },
+      {
+        "label": "Madriz",
+        "text": "Wine selection and front of house"
+      }
+    ],
+    "wine": {
+      "title": "A wine list that reflects who we are",
+      "text": "From Spain to Valais by way of France, the wine list accompanies Jhonny’s cooking with character and personality. Winemakers we love, iconic appellations, fine discoveries and a selection of large formats, carefully chosen by Eva.",
+      "regions": [
+        {
+          "name": "Spain",
+          "text": "Spain’s great terroirs, from iconic appellations to fine discoveries."
+        },
+        {
+          "name": "Valais",
+          "text": "The canton’s vineyards, right on our doorstep."
+        },
+        {
+          "name": "France",
+          "text": "Grands crus and fine references, chosen for the table."
+        }
+      ]
+    },
+    "sources": [
+      "restaurantmadriz.com — Notre histoire",
+      "Profil LinkedIn public d’Eva Morella (Marketing Manager Champagne Bollinger, Espagne)"
+    ]
+  }
+}

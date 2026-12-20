@@ -1,0 +1,76 @@
+---
+// URL historique conservée : /galerie/ (EN /en/gallery/, ES /es/galeria/)
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { galleryKeys, meta as photoMeta, imgUrl } from '../lib/img';
+
+const lang = getLang(Astro.url);
+const u = ui(lang);
+const meta = (k: string) => photoMeta(k, lang);
+
+const T = {
+  fr: {
+    title: 'Galerie — Cuisine, salle & terrasse | Madriz Bistro, Crans-Montana',
+    description: 'Galerie photo de Madriz Bistro à Crans-Montana : les assiettes du chef Jhonny Setjo, la salle du chalet, la terrasse face à l’étang Grenon.',
+    eyebrow: 'Galerie', heroTitle: 'Instants <em>Madriz.</em>',
+    lead: 'Les assiettes, la salle, la terrasse et l’étang Grenon : toutes les photographies sont celles de la maison.',
+    filter: 'Filtrer la galerie',
+    cats: { all: 'Tout', cuisine: 'Cuisine', salle: 'La salle', terrasse: 'Terrasse & façade', vins: 'Vins', 'crans-montana': 'Crans-Montana' },
+  },
+  en: {
+    title: 'Gallery — Food, dining room & terrace | Madriz Bistro, Crans-Montana',
+    description: 'Photo gallery of Madriz Bistro in Crans-Montana: chef Jhonny Setjo’s plates, the chalet dining room, the terrace facing the Étang Grenon.',
+    eyebrow: 'Gallery', heroTitle: 'Madriz <em>moments.</em>',
+    lead: 'The plates, the dining room, the terrace and the Étang Grenon: every photograph is of the house itself.',
+    filter: 'Filter the gallery',
+    cats: { all: 'All', cuisine: 'Food', salle: 'Dining room', terrasse: 'Terrace & façade', vins: 'Wines', 'crans-montana': 'Crans-Montana' },
+  },
+  es: {
+    title: 'Galería — Cocina, comedor y terraza | Madriz Bistro, Crans-Montana',
+    description: 'Galería de fotos de Madriz Bistro en Crans-Montana: los platos del chef Jhonny Setjo, el comedor del chalet, la terraza frente al lago Grenon.',
+    eyebrow: 'Galería', heroTitle: 'Instantes <em>Madriz.</em>',
+    lead: 'Los platos, el comedor, la terraza y el lago Grenon: todas las fotografías son de la casa.',
+    filter: 'Filtrar la galería',
+    cats: { all: 'Todo', cuisine: 'Cocina', salle: 'El comedor', terrasse: 'Terraza y fachada', vins: 'Vinos', 'crans-montana': 'Crans-Montana' },
+  },
+}[lang];
+
+const cats = (['all', 'cuisine', 'salle', 'terrasse', 'vins', 'crans-montana'] as const).map((id) => ({ id, label: T.cats[id] }));
+// Alterne cuisine et lieux pour une narration visuelle
+const keys = galleryKeys();
+const byCat = (c: string) => keys.filter((k) => meta(k).gallery === c);
+const food = byCat('cuisine');
+const places = [...byCat('salle'), ...byCat('terrasse'), ...byCat('vins'), ...byCat('crans-montana')];
+const ordered: string[] = [];
+while (food.length || places.length) {
+  if (food.length) ordered.push(food.shift()!);
+  if (places.length) ordered.push(places.shift()!);
+}
+---
+<Base
+  title={T.title}
+  description={T.description}
+  image={imgUrl('restaurant-interieur/salle-bar-poutres', 1200)}
+>
+  <PageHero eyebrow={T.eyebrow} crumb={T.eyebrow} title={T.heroTitle} lead={T.lead} />
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label={T.filter} data-filter-group="gallery-grid">
+        {cats.map((c, i) => <button type="button" data-filter={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label}</button>)}
+      </div>
+      <div class="masonry" id="gallery-grid" data-gallery>
+        {ordered.map((k) => (
+          <a href={imgUrl(k, 1600)} data-lb-item data-full={imgUrl(k, 1600)} data-caption={meta(k).caption} data-alt={meta(k).alt} data-cat={meta(k).gallery} aria-label={`${u.enlarge} : ${meta(k).caption}`}>
+            <figure style="margin:0"><Img src={k} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /><figcaption>{meta(k).caption}</figcaption></figure>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Lightbox />
+</Base>
