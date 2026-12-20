@@ -9,6 +9,7 @@
       800,
       1200
     ],
+    "hash": "b0d56de0fb02a429ffcc5639b7959f548e44322b",
     "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZQCsABujwffjsTwA/u6gsJQNe/BSwAf2sU/lPYMD07mEaPx9TqYYAAA="
   },
   "chef-jhonny/jhonny-setjo-portrait-salle": {
@@ -21,6 +22,7 @@
       800,
       1200
     ],
+    "hash": "375729605dff0d513e25dc558be4d95c83ad54e7",
     "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBQCdASoUABkAPu1or1CppaQiqAqpMB2JZQDG9BECGV4eYvLh14xT8PeH37UtPHY1QvAA/UZtetsojmRxWxB6n0/vlqf2N7vVK48QfuTmDImWp5JW17rjjryptYyTsecjEmmApfMaqMvsRF74u8ODSqrDzUj5PsOvYY9ofUn6gAAA"
   },
   "chef-jhonny/jhonny-setjo-portrait": {
@@ -33,6 +35,7 @@
       800,
       1200
     ],
+    "hash": "0f1ae48d8acd39c0efa147ff287b10511c239444",
     "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAwCdASoUABYAPu1iqU2ppaOiMAgBMB2JZwDO7CHf3mAeFrTbT7I4AP70IzmrZuUEQ3EV/ZVSiqG7gSgsMVaNsKAAAA=="
   },
   "chef-jhonny/jhonny-setjo-streetxo-londres": {
@@ -45,6 +48,7 @@
       800,
       1200
     ],
+    "hash": "69ef29a77b6eeeb19b253d48da9c101c44f1632d",
     "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUABIAPuVgpk2pJaOiN/VYASAciWcAwcwEX8oJhNt4bsg4hqKwmjquAAD+xrs2NsK5cC6QPCfA/zAzR0hlDKupWADUNmW0jvCa1J9oAe8E8HrBrKluLwvTSzeLQIwwIBLwAA=="
   },
   "chef-jhonny/jhonny-setjo-thon-rouge-madriz": {
@@ -56,6 +60,7 @@
       480,
       706
     ],
+    "hash": "f681277a7c93003127dedf13eee7513723eb2486",
     "placeholder": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBgCdASoUADAAPu1cqU2ppKOiNVQMATAdiWYAnTmB174tgevbku5D710/dWikzT9/Lx2o7aaQAzxl7jBAAP7a1NeBnS9Y1rzJCIZLR8yj9o9K4agCACp5ViqT1dF93erYtvCU662EkUqgLehzQgRDjcs1rnZPEdJ6lDSETHVlJF8TF1KIYvAlXcZWgkY7KUhnj44HElVWhB3fdhp2kMC3sdtpmfHg5ZYn8cLHRI56Dh2PSLN6viBg9SV2WwUTivwAAA=="
   },
   "crans-montana/etang-grenon-alpes-video": {
@@ -68,6 +73,7 @@
       800,
       1080
     ],
+    "hash": "552f3f42e61c3288c9cd5cb7dc8e83d25289608e",
     "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASoUACQAPuVepk2pJSOiMBqtUSAciWIAtRtQyPAZJxP6Kzb3M0OsHtjzglbBWtmN2wAA/WW571VLMJd4bXP0MHMdHt0EcrgFVNDZwsjKfRBd72iG72m3Ag9KFelfyJ1Pj+81ATi8u155tYP2MQn/g54fPLl1jQSmO+BBlI8AAAA="
   },
   "crans-montana/etang-grenon-crans-montana": {
@@ -80,7 +86,21 @@
       800,
       1200
     ],
+    "hash": "da98763e13655e1ccd8dc0c5f104d5b1c27b8bb7",
     "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQBACdASoUABQAPu1urlIppiQiqAgBMB2JYgCdMoR8CBK4p/8/K4ZbrVxmKtRw8ADNwP15lu171WmrRwC7XF8Frm8/QVWLS72rHe3h4NiJ67jMAYHRM5Q68Lf7+Sn3n3J3t0yS2o2Nyj8YxvB+lQn3NtqHbE8/HFRM2NYAAAA="
+  },
+  "crans-montana/etang-grenon-crepuscule-video": {
+    "dir": "/images/madriz/crans-montana",
+    "name": "etang-grenon-crepuscule-video",
+    "width": 1080,
+    "height": 1040,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "hash": "7df5a264b6fcc62bdbdcf0d82f944f5c3d84a8df",
+    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoUABMAPu1qqU8ppiOiMBgIATAdiWQAtRrhj/gFdiql+8EG0nqaLvxBoLjgAP7ktC+MHxFTVvGFnWsNIfFrCj3ISwaCQOAUBZjCR+7ENASOX9myLXtHqkTXHWznATAXI6BgAA=="
   },
   "eva-morella/eva-morella-portrait": {
     "dir": "/images/madriz/eva-morella",
@@ -92,6 +112,7 @@
       800,
       1024
     ],
+    "hash": "fb48083cc6a92fec041048b9812941f8651c0e2d",
     "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoUABQAPu1iq1AppSOisBgIATAdiWUAACMriw7/FgA2BZhQ86vJAAD+0Do7hr6PT+AB45Ic1X9MBZkD9zd7TXtstFJgU+egXyDH+mRMaIvIIj32ZDDa097oUgAAAA=="
   },
   "gastronomie/cabillaud-fenouil-yuzu-palourdes": {
@@ -105,6 +126,7 @@
       1200,
       1440
     ],
+    "hash": "60a83221bfaf5da7b08a2652bf8a99b199462a64",
     "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBQCdASoUABsAPu1oq0+ppiOiMBgIATAdiUAX5wIc0eUlUTWtlp/arU5sqrmgQCpGIQAA/pfQyGaZukKdyP17BmqNMg/SEy5+CKVFdJKIdXUdVK8rlhNDZ99/3Jcej43xtgAA"
   },
   "gastronomie/cachopo": {
@@ -119,6 +141,7 @@
       1600,
       1920
     ],
+    "hash": "09d42cf16678d873e83d822669831ab6cde0d9cb",
     "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBQCdASoUABQAPu1sq1GppaOiqAqpMB2JaACdMoM8qBBJIfi7SB98inSgawAOudoAAP6M74fIaDCrmv2kNf/rekpkOhdbr0XauyndkwcM755VDZ85sXi2PSLEcHBN8hNIMNbUl1ExvYttX5ZNCoCfzAAAAA=="
   },
   "gastronomie/chipirones-encre": {
@@ -131,6 +154,7 @@
       800,
       1080
     ],
+    "hash": "33a6dc8667aa59345b99fc3194ba8ee552388d19",
     "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoUABQAPu1oqU+ppiOiKA1RMB2JYwDE2A41/bHL6Du/qZa1aw3jmeWtKIAAAPv+Gw5BIqgILxPVUeopr85k9iHQrOTuNWqfS0ZTHR5O+oGiM6tpWRz962nsLj4lXaXoNGAAAA=="
   },
   "gastronomie/creation-assiette-noire": {
@@ -143,6 +167,7 @@
       800,
       1150
     ],
+    "hash": "4c95b08e7b88da41277a3bb7c2c1abff5afee7d9",
     "placeholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoUABsAPu1qq08ppiOiMBgIATAdiWQAnTOAgS2ezBVTWA1wV328H0RLQyZrQAD+RtjM7V+G7TPXpzDMiX2aS0PABCbikQLbExGqNKvY9LLQMv06c2eBNjWC9TqR7x8CF7+CViJYoUqw8I5Nq0YQbTO+VCvgAA=="
   },
   "gastronomie/creation-assiette-pierre": {
@@ -155,6 +180,7 @@
       800,
       1200
     ],
+    "hash": "32b6a77f705ef017875606a77b5607e85dfb234a",
     "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASoUABIAPu1qr1CppaQiqAqpMB2JQBdgAiFqbu/XgEYhxsr5yYWoa/JAnkAA/vKo/gsygy7/uydx7IDcFYl1ZgKQlGe3mEtm234jnJl0QoZJ3qHzBt1FXtZoQbrgbz48V0gdpo8EasfhoIAA"
   },
   "gastronomie/creation-crabe-curry": {
@@ -169,6 +195,7 @@
       1600,
       2048
     ],
+    "hash": "4ac008427e75d8ac96f92081517d3c7d463ac3ca",
     "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoRwIr+AQypX9EGEVPAA/iehJJc4k6ogS/q6QoCGg9DQNPc3qWOA5YpL0ssKmaZ5qzRYljUdX3WEUVXfNaAAAA=="
   },
   "gastronomie/creation-mijote-cocotte": {
@@ -183,6 +210,7 @@
       1600,
       2048
     ],
+    "hash": "10f12b828dc5e3a03164fd10093e98a95c1e1083",
     "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JQBOmUABsUSYmn/0GxACmxeAA/mDvTnkdok4rspE5DLLg7xdPE9Wd8l1QsOxuAjm/1pmDn9DCuRHQgPAAAA=="
   },
   "gastronomie/creation-salade-fleurs": {
@@ -196,6 +224,7 @@
       1200,
       1600
     ],
+    "hash": "782ab77c995c96ed0a0a2ba05238b5f211946c1b",
     "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQBACdASoUABQAPu1srlIppaQiqAgBMB2JQBdgAiO5Oh0m7H3ovwyvZqiniuAA/tYZJrUviC2/EVic7udEyI6W7KJMpUMUDEgzx22QQt0nNhMgxyeFNSM12NBMXewydwInAOwNu7jvkVRsAAA="
   },
   "gastronomie/croquetas-champignons-truffe": {
@@ -210,6 +239,7 @@
       1600,
       1920
     ],
+    "hash": "3dcc2bfeed4b4e71c1bb135b83e86c6a346fe0bf",
     "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAAsAPu1kqk4ppaQiMAgBMB2JZQCuHBrSluhFuTAbLVkAAP7ta+g0BsN2MzvAOGbdzSg/yTjSWOIPL3jwbWj79EtvSvT9fCUpJhbwAAA="
   },
   "gastronomie/croquetas-ragout-boeuf": {
@@ -224,6 +254,7 @@
       1600,
       1920
     ],
+    "hash": "abd830f903116e1d8a7e5050424c091f3bb753ed",
     "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBQCdASoUABQAPulep02pJSOiN/VYASAdCUATplAANOktRmmiPIF0JAUxaewKY+RKgYAA/u1ZdIPP4nd90J097RRmkbVVtZD60vQtlwdEjS2O0sZisxvjtKqoGz0xitgUkl5YhLgjcjMzFIYkoWmsAAA="
   },
   "gastronomie/jamon-iberico-bellota": {
@@ -237,6 +268,7 @@
       1200,
       1440
     ],
+    "hash": "6dc1e7689117101288222f3e5ef9366906f64611",
     "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASoUABsAPu1orE+ppaQiMBgIATAdiWwAnTMy95wcbcy87vgTr6Sru71HQehc9SqYoAAA/vER5S7xxLF/1ChFlYry3B7s3mzsk52qMG1T3xm5dWsTCmiwGnG45GzittAStPHqd4HanC0erIQtm3niV22HUTKRKBsPPFUxjU/2AAA="
   },
   "gastronomie/paella-joue-de-boeuf-champignons": {
@@ -249,6 +281,7 @@
       800,
       1080
     ],
+    "hash": "94596e5678eca92b61857c6e3c37dab45a5bb194",
     "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASoUABQAPu1kpk4ppaMiMBgMATAdiWYAnTMJwR/dqqCO/hilxseLXKJgAAD+qLW/4y1Kph94Pvi0+TbMhYUmilteFzOxQikTvGCDAMHqK1eFjjp+8i3cGvJEbjKo7ILWg8uLQFmVK/xpRzzCDgAAAA=="
   },
   "gastronomie/paella-noire-calamars": {
@@ -263,6 +296,7 @@
       1600,
       1920
     ],
+    "hash": "8fd8d142a6f3e818cb9a5e659e6dc45646fdccc4",
     "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABwBACdASoUAA8APu1yrU+pp6QiMAgBMB2JZgCdMoADgrS7y9O2XBe950QvAAD97TSPuZLZjON9uyMbduGAEHEfn3ich9mcyz1eg7+vHBI8dre51cAAAA=="
   },
   "gastronomie/poulpe-grille": {
@@ -277,6 +311,7 @@
       1600,
       1912
     ],
+    "hash": "18813a9bcd4840d839d72eb36383938a7296e6a4",
     "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoUABAAPu1iqU2ppaOiMAgBMB2JQBfnAg3J/12Orcm0cmpAAP7jOPWtvSd7gCr1FDyjR/tKN0rHqejU/AsfWzbryGpQL/KUJp+EAAAA"
   },
   "gastronomie/salade-russe": {
@@ -289,6 +324,7 @@
       800,
       1080
     ],
+    "hash": "fa0b5dfb34b641d0d836edfc6016eb37e6719d52",
     "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoUABQAPu1ip04ppaMiMBgMATAdiUAXZmaHZQIVp/vymEDgP9wA/qmZidJH6raS8XqsGAJGnHlFRwFJtsXCWfT5dqnqFKW8WvZPSZVbDxvJISOoBR3oQImqylDBoDfqYWECIPgAAAA="
   },
   "gastronomie/steak-tartare": {
@@ -302,6 +338,7 @@
       1200,
       1548
     ],
+    "hash": "8999f5bde0f85ac6cb05c84dd2d0982d96fdf660",
     "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUABQAPu1ur1IppiQiqAgBMB2JQA8fwEp5qZcsJQGIjBRNNysvQiGJE8AA/ryTRj2SmN3l96Yfe3ZXdwTfzlmpP8IQcER0a0HsHCQe5dQUjZ6lNDGVcdTUs3K+yyF7JXqfNKRQg5j5rKRAAAA="
   },
   "identite/aquarelle-bali": {
@@ -315,6 +352,7 @@
       1200,
       1491
     ],
+    "hash": "c434ec399c03625d4f87b733c0d56a7eb7071f51",
     "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JZACdMoACo8cadjruV1AA/KRLhD1lVNoLrDO32JwutabfqRchxsFt+s3YimYP2RA/AEmUAwKVuAAA"
   },
   "identite/aquarelle-madrid-metropolis": {
@@ -330,6 +368,7 @@
       2200,
       2481
     ],
+    "hash": "a85f69aae817a38d1776c5b33b7a0f4d17f9d154",
     "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAA4APu1iqk4ppaQiMAgBMB2JQBOmUABposlFS5p34FFAAP7gMNqzVGFORD8hPs5yprHj3BQKS7490o35kOb99CbWu+UWWHKAAA=="
   },
   "identite/texture-motif": {
@@ -341,6 +380,7 @@
       480,
       686
     ],
+    "hash": "eb9fc8e2213ca8ddfbdb1878f53780bfada9fc4e",
     "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoUABoAPu1ur1IppiQiqAgBMB2JZQDBzBEcylwNxgAA/n63Nydb2DLbYp8U/q61fk77gAAA"
   },
   "restaurant-exterieur/enseigne-madriz-bistro": {
@@ -356,6 +396,7 @@
       2200,
       4284
     ],
+    "hash": "d4139f38cf7384c0c71cf378c0c94ea038a666fd",
     "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUABsAPu1sq1GppaOiqAqpMB2JQBYdgX3ORZaA7u+Kv0DJZVt/461QAPyHI0WL4vsmIRXPBM/0nx5Z0xKuSt5zQ5sgHxk+QZGQzRj97bfm4KJZBToQBbJVk5RoRmCzgdLQH8rp0Tt7fnPRSBbWPS4KXmMMfsuX8aTP6xUg8mhy07g7kWGAAA=="
   },
   "restaurant-exterieur/jhonny-eva-terrasse-merci": {
@@ -368,6 +409,7 @@
       800,
       1200
     ],
+    "hash": "04338bb6d3e7ea21f57fd76cbb4f08e719132385",
     "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASoUAB0APuFeqE2opSQiMAwBEBwJQBcGBDvsts6tbxlvHUt+sMJbQTUpYAAA/ui5xrstaNDJuowtjxmpiq8zzjQUkKL2oxhhAOE2Ih4xik18ltxJydbic2gjXNuIxMmu4L/4jCyv7kjGAAAA"
   },
   "restaurant-exterieur/terrasse-ete": {
@@ -380,7 +422,34 @@
       800,
       1044
     ],
+    "hash": "c1279e328438703986d92581e0a474b84f4ef74e",
     "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBQCdASoUACQAPu1gqU6ppSOiMBVdUTAdiWMAy2gsIsFQmqO21mJRVDz8L3PkMjpPpyt9Aqz4wAD+sQFCs8sgPzWt9cjirYjHR1qZtJCNx+Bhs7zEy86Cf0JX0AqvLhiKIIilf9QUhyGOxxjWQGCSC6ptW3uk6YUSMu6JfnXwb2QXEvePkAAA"
+  },
+  "restaurant-exterieur/terrasse-facade-paniers-video": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "terrasse-facade-paniers-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "hash": "46a8a23677fd481ad23c1d5ed1c74594bee7b225",
+    "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBgCdASoUACQAPuleqE2pJSOiNVgIASAdCWUAuwASHJcVKOBPN4AJQDRvlpJI7bRjc42ipA8gQHAA/iXkJp+VGybO20dcXD7U380s5uoETMlrEHIUGFumnBq37/gFHiu9YTg2yAP48TorJmpp0QBDD5vmiPbABJIuJ8FlKJ2BAAAA"
+  },
+  "restaurant-exterieur/terrasse-hiver-plaids-video": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "terrasse-hiver-plaids-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "hash": "a7b37c506271185159356bb1f27e91cec7fb9f87",
+    "placeholder": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBQCdASoUACQAPuliqE2pJaQiKq35IB0JYwCw7An/ZRQa26cKG27UP9jS2oSdHyhuwJOKeZGisAD3zM1KEaPRv+41o3UYGpeSQjeSK3y5OYFLTAzXMSz3pHNs7H3GkgnahDS0y0P7I6D0vY9n3Pp5cvxurbyfHbUyVl7oRyT7wZnKCDaXChzcfcKN7CWshVN95gU/dcqTdQL7gJ+AAA=="
   },
   "restaurant-exterieur/terrasse-hiver": {
     "dir": "/images/madriz/restaurant-exterieur",
@@ -393,7 +462,21 @@
       1200,
       1440
     ],
+    "hash": "8268883d3dce1be37c88fb0b504f3dfa8ca28d96",
     "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASoUABsAPu1qq0+ppiOiMBgIATAdiWcAAB9iUy27cHCa8OmX52CX7AA8AADvPbsxFOZOh15efKEaLWdsPOcvtFbGlWJNTk1N7tcM1yf7k903dbMFFXXKS9v1Cej9rQK2f8/Ap0nChBtEY0eUtAAAAA=="
+  },
+  "restaurant-exterieur/terrasse-lanterne-neige-video": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "terrasse-lanterne-neige-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "hash": "9d82e2e250a2b754349eeb5212418cd755c281cf",
+    "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBQCdASoUACQAPuVco02pJSMiNVgMASAciUAAB9FnvxWGFr9Ya4rGEH9Yu+5axzJM9sYsAP7ZWT7IwctRMaoaix7c4vjhNX7+it25O/fQ489oBmtc+FqVmxOUEP3/ldx2M2TWeR3Ik7+GmonZ3gVAwGbEv2bIa4HbEAet0XYMBAeC9liVogAAAAA="
   },
   "restaurant-exterieur/terrasse-paniers-video": {
     "dir": "/images/madriz/restaurant-exterieur",
@@ -405,6 +488,7 @@
       800,
       1080
     ],
+    "hash": "0fcb3e5714cd07cde51c4395727fa8e258c4a4f5",
     "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBgCdASoUACQAPu1sqVCppiOiqrgMATAdiWUAxnwKs6LDlNAXTJVVPi36wJ/IC9HXHh17aPuiKqQ2SQAA3I/jwQTZlHyi8g+4JjKCpjvcnIiyElixmTRKbyRJHfKHW6S2mWg/AZfTCDLUr0YlJ5PwLme9sJZzE9vk3t42DqNvOgcQAAA="
   },
   "restaurant-exterieur/terrasse-soir-video": {
@@ -417,6 +501,7 @@
       800,
       1080
     ],
+    "hash": "696eabc6494261681706eb98f8afc51f2e6aea2d",
     "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBgCdASoUACQAPu1kqk6ppaOiKqwBMB2JYgCdMoNBtCuYlTo796svPCjWCWi/7WkTM0SkfodjNo1UmAAA/IvpToL1Fg+fbAK3sf91kKZ7ad1gRBKwVuusyoIeKD9A4M8J2W2RfR5OFKYrEtkdYYo1TGIs3Efdc30/wlosk5wCwK5un2mRjBj0j7ZqtxPjuHpMDcD4kr0Qxy2Oi+yK33eAAAA="
   },
   "restaurant-interieur/banquette-oeillet": {
@@ -429,6 +514,7 @@
       800,
       1200
     ],
+    "hash": "3569482f092b1bfaa77d2ab555d3787543ee4a53",
     "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBQCdASoUABQAPuFcqU2opSQiMAwBEBwJQBajcBBwf78CYh4YbZh93D3Z02Mv1k/AAP4c0IgSzBAh4p3426wlkvZGK+WkXdf2PuJkDXHF9xm0jmhqL6qVx2uMHjeQ2NG24YIytb9SA3/RgQAAAA=="
   },
   "restaurant-interieur/oeillets-vase-video": {
@@ -441,6 +527,7 @@
       800,
       1080
     ],
+    "hash": "a5d7677672099ac61d7e759cd2e2aab44619adb8",
     "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBgCdASoUACQAPtFaoU2oJaMiOrmYAQAaCWoAsR7//SAlELsk05ORFdhWJqaSSkd14dCCe0RD4iAqIQAA/oRN5ehXCxsjywS4ujO9TcjhpIvEXBdWpf336nfuKZCDt4rmpwUhpdrMrZppK5PfJsuUVWu3e1RLXVt3Ce3kFz/5c5gMt9Y7SW4d42i6t3BcqwAAAA=="
   },
   "restaurant-interieur/roses-table-video": {
@@ -453,6 +540,7 @@
       800,
       1080
     ],
+    "hash": "e9a65c82217285ff1e9ca5401eb07a6da6de5a04",
     "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBgCdASoUACQAPuFcp02opSOiNVgMARAcCWIAnTN2D4W/gGliyA18w9W8wE5eTA3qeYdzfpbCcT31XzAA/TPpZLVoR46v6BB3l63onQ1RBQmvaNFXFSHolYaDw3Ck3wME95F/4PbP46/qKOcapCKdTZZjZjnOOz/d/8fEUmQMI7tx5wgrV+Q885sMB4AA"
   },
   "restaurant-interieur/salle-bar-poutres": {
@@ -467,6 +555,7 @@
       1600,
       2000
     ],
+    "hash": "197817512ccb56a3733d7f765a2c8bfc82c0c84f",
     "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwBACdASoUAA8APu1kqU2ppaQiMAgBMB2JYgCdMoACO88+qSbsqmfvSLIA9mbH9wbbFWVhNoNmcvsiUEDh4t/bJH2pSmKuE9aYbx5wvRh3RaeJr0lyHoAA"
   },
   "restaurant-interieur/salle-cuisine-ouverte-video": {
@@ -479,6 +568,7 @@
       800,
       1080
     ],
+    "hash": "2a436043106fff628524e858bed98f153eb785df",
     "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBgCdASoUACQAPu1mqlIppSOiqrgKATAdiUATpmehPIFf/cKzr1q4+HsT23PlNjJWIFM41jzg9XXLFbQrcAD+MNilBoSzrbodooXxi4U4g/7ZHXTwh8IFw9bWu8Dtw3IGdHyuEiuQ5TI1e75LYDTKdZN52j6En25tV8CJQr60WDvUnxM30jITXWnz9Kih/tIlgHiurzBf7t7aGpkYGyFRjUnxNoAA"
   },
   "restaurant-interieur/salle-soir-panoramique": {
@@ -492,6 +582,7 @@
       1200,
       1448
     ],
+    "hash": "313fdc94c2a51b8012ac8b9bff4a2ac1d520089c",
     "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JZACw7CB0E9lpkx0+oIQcAP7Zmv5XgKaa2iiXhurztrcY3qPvctEkbZQNk1QkZ7+hL6MTVSPCvxs1U10AAA=="
   },
   "restaurant-interieur/salle-soir-verticale": {
@@ -504,6 +595,7 @@
       800,
       1086
     ],
+    "hash": "2b878a7a7e9c9b016be24c0431b2f5fdecc909d5",
     "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBACdASoUABsAPu1mqE2ppiOiMBgMATAdiWIAnTKEfOgQrhZPPlT+ZMZV+CEAAP6G9i/xIEAPconO9Rl9szO44H/2FcVel1MI8zS60xOJuf2dpMzBgeT2CPgC5FBeZMWmjZ6QeKA3Tv5E86FLlI09FGhVbyC7PQIwjZYgAAA="
   },
   "restaurant-interieur/salle-table-tournesols": {
@@ -516,6 +608,7 @@
       800,
       1200
     ],
+    "hash": "65c9f5bbba78289d07dee4c01c04d0ab568ef9e8",
     "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBQCdASoUABoAPu1iqE2ppaOiMAgBMB2JZACdL7CT+gV63q/3LWHJVzr5xvolELFWbhQ0cvAA/p+6tyk2luBpaE/3vujsGSKLXqk999shAHqSXyHW660Z1rWJ87PdzloJzUCnC4praty5ZrVO167Q4cizRvGXNUdAiEhl2T74LFQA"
   },
   "restaurant-interieur/table-bois-sculpte": {
@@ -529,6 +622,7 @@
       1200,
       1440
     ],
+    "hash": "40f39da87a31b1227ea0072eb5c9324a66bc5758",
     "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwBACdASoUABsAPu1qrVCppaQiqAqpMB2JQBdgAZ9g2xhifgtl9IRviXtabYgAAP7NdqsogBtCaJPumYbwcbfGdCzJ09JdC19V+z7ddDCFK34y757HDSlbqj7uMRqpumkGHXbsTXtaVq5opYkADc2jfcAllVzAAAA="
   },
   "vins-et-champagnes/vega-sicilia-unico-2009-service": {
@@ -541,6 +635,7 @@
       800,
       1024
     ],
+    "hash": "8ba302458d70acf33a381f4e6d2610e81bb1350f",
     "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwBACdASoUAB4APu1qrE8ppiQiMBgIATAdiUATpygqiACrql8jIOMBHIo37QjOJQAA/krd8TOj121vV1+sgd5XM3Tfl8iaFhmI9kLRESv6xBDa4cSuyAn2kRi/gAW8+bg0ayArpOA0aEB9Yz7GMPHz7kZGyZq1ElqjUmACO/Sq6IFumiWJ6S6jqAAAAA=="
   }
 }

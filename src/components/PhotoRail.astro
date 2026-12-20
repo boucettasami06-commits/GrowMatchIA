@@ -1,0 +1,40 @@
+---
+// Carrousel de photos déroulant (glisser, flèches, agrandissement au clic).
+// Réutilise le comportement [data-rail] de main.js et la Lightbox de la page.
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { meta as photoMeta, imgUrl } from '../lib/img';
+
+interface Props { keys: string[]; title?: string; dark?: boolean; label?: string }
+const { keys, title, dark = false, label } = Astro.props;
+const lang = getLang(Astro.url);
+const u = ui(lang);
+const meta = (k: string) => photoMeta(k, lang);
+const L = {
+  fr: { prev: 'Photos précédentes', next: 'Photos suivantes', rail: 'Photos — faire défiler' },
+  en: { prev: 'Previous photos', next: 'Next photos', rail: 'Photos — scroll' },
+  es: { prev: 'Fotos anteriores', next: 'Fotos siguientes', rail: 'Fotos — desplazar' },
+}[lang];
+---
+<div class={`rail photo-rail${dark ? ' photo-rail--dark' : ''}`} data-rail>
+  <div class="wrap rail-head">
+    {title ? <h3 class="title-m" data-reveal set:html={title} /> : <span />}
+    <div class="rail-controls">
+      <button class="rail-btn" type="button" aria-label={L.prev} data-rail-prev><Icon name="arrow-left" /></button>
+      <button class="rail-btn" type="button" aria-label={L.next} data-rail-next><Icon name="arrow-right" /></button>
+    </div>
+  </div>
+  <div class="rail-track" data-rail-track data-gallery tabindex="0" aria-label={label ?? L.rail}>
+    {keys.map((k, i) => (
+      <figure class="rail-item">
+        <a href={imgUrl(k, 1600)} data-lb-item data-full={imgUrl(k, 1600)} data-caption={meta(k).caption} data-alt={meta(k).alt} aria-label={`${u.enlarge} : ${meta(k).caption}`}>
+          <div class="ratio"><Img src={k} sizes="(max-width: 760px) 70vw, 27vw" /></div>
+        </a>
+        <figcaption class="caption"><span class="n">{String(i + 1).padStart(2, '0')}</span>{meta(k).caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="rail-progress"><i data-rail-progress></i></div>
+</div>

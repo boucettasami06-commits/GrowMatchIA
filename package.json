@@ -6,7 +6,7 @@
   "description": "Site officiel de Madriz Bistro — Crans-Montana",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/optimize-images.mjs && astro build",
     "preview": "astro preview",
     "images": "node scripts/optimize-images.mjs"
   },

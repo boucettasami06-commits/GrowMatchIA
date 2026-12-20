@@ -93,6 +93,10 @@ Dernière mise à jour : 20 décembre 2026.
 |---|---|---|---|---|---|
 | `etang-grenon-crans-montana-{480,800,1200}.avif/.webp` (1320×1306) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2025/04/madriz-bistro-12.webp | Madriz Bistro (photographe non crédité) | L’étang Grenon à l’heure bleue, lettres CRANS MONTANA | Accueil §08, Le restaurant, Contact, Galerie | **Autorisé — à confirmer par écrit** |
 | `etang-grenon-alpes-video-{480,800,1080}.avif/.webp` (1080×1920) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2025/05/clip-madriz-bistro-espaces.mov | Madriz Bistro (photographe non crédité) | Plan fixe extrait (t=4 s) : étang Grenon et Alpes | Galerie | **Autorisé — à confirmer par écrit** |
+| `etang-grenon-crepuscule-video-{480,800,1080}.avif/.webp` (1080×1040) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2025/05/clip-madriz-bistro-espaces.mov | Madriz Bistro (photographe non crédité) | Plan fixe extrait (t=0,6 s), recadré sous le titre incrusté « Un paseo por Madriz » : étang Grenon au crépuscule, lettres lumineuses Crans Montana | Actualité « deuxième terrasse », Le restaurant (carrousel), Galerie | **Autorisé — à confirmer par écrit** |
+| `terrasse-facade-paniers-video-{480,800,1080}.avif/.webp` (1080×1920) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2025/05/clip-madriz-bistro-espaces.mov | Madriz Bistro (photographe non crédité) | Plan fixe extrait (t=9,8 s) : terrasse au soleil, façade, enseigne et paniers | Actualité « deuxième terrasse », Le restaurant (carrousel), Galerie | **Autorisé — à confirmer par écrit** |
+| `terrasse-hiver-plaids-video-{480,800,1080}.avif/.webp` (1080×1920) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2026/01/clip-restaurant-madriz-crans-montana.mov | Madriz Bistro (photographe non crédité) | Plan fixe extrait (t=5,8 s) : table de terrasse en hiver, peaux et plaids | Actualité « deuxième terrasse », Le restaurant (carrousel), Galerie | **Autorisé — à confirmer par écrit** |
+| `terrasse-lanterne-neige-video-{480,800,1080}.avif/.webp` (1080×1920) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2026/01/clip-restaurant-madriz-crans-montana.mov | Madriz Bistro (photographe non crédité) | Plan fixe extrait (t=12,2 s) : lanterne allumée dans la neige, le soir | Actualité « deuxième terrasse », Le restaurant (carrousel), Galerie | **Autorisé — à confirmer par écrit** |
 
 ## Identité visuelle (illustrations, motifs) — `/identite/`
 
@@ -141,3 +145,11 @@ Les emplacements sont prêts : déposer le fichier dans `photos-originals/<caté
 |---|---|---|---|
 | Vidéo https://www.instagram.com/tv/Ce_JqOgIZWY/ | Lien transmis par le client | **Lecteur officiel d’Instagram** (iframe `/embed/`), chargé uniquement au clic du visiteur. Le fichier vidéo n’a **pas** été téléchargé : Instagram ne le permet pas et le brief interdit de contourner ses protections. La couverture affichée avant le clic est la photo `jhonny-setjo-piece-maturee`. | Si le client dispose du fichier original, il peut le fournir : il sera alors intégré directement au site (meilleure qualité, sans dépendre d’Instagram). |
 
+
+
+## Recherche complémentaire — terrasse et étang Grenon (décembre 2026)
+
+- Médiathèque du site officiel : les 66 images étaient déjà inventoriées ; aucune photo de terrasse supplémentaire.
+- Vidéos officielles (5 fichiers, dont 3 montages identiques) : 4 nouveaux plans fixes retenus (ci-dessus). Les plans portant un titre incrusté ont été écartés ou recadrés hors du texte.
+- Wikimedia Commons (photos sous licence libre de l’étang Grenon) : consultation impossible depuis l’environnement de travail (limite de requêtes de l’API). À refaire si l’on souhaite des vues supplémentaires du lac, avec crédit de l’auteur et de la licence, et légendées comme vues de l’étang (jamais comme Madriz).
+- Instagram : non consulté (accès bloqué, et le brief interdit de contourner ses protections). Le restaurant peut fournir directement ses originaux.

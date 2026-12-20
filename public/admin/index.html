@@ -4,10 +4,49 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Administration — Madriz Bistro</title>
+    <title>Gérer les photos — Madriz Bistro</title>
+    <style>
+      body { margin: 0; font: 17px/1.6 system-ui, -apple-system, sans-serif; background: #f5efe4; color: #231c17; }
+      main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+      h1 { font-family: Georgia, serif; font-weight: 400; font-size: 2.2rem; margin: 0 0 .5rem; color: #5a1820; }
+      h2 { font-family: Georgia, serif; font-weight: 400; font-size: 1.4rem; margin: 2.2rem 0 .6rem; }
+      a.btn { display: inline-block; margin: 1rem 0; padding: .9rem 1.4rem; background: #5a1820; color: #efe6d6; text-decoration: none; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+      code { background: #e4d7c1; padding: .1rem .35rem; border-radius: 3px; font-size: .92em; }
+      li { margin: .35rem 0; }
+      .note { background: #fff8ec; border-left: 3px solid #b38f5a; padding: .8rem 1rem; margin-top: 2rem; font-size: .95rem; }
+    </style>
   </head>
   <body>
-    <!-- Decap CMS : édition des horaires, de la carte, des textes et des actualités -->
-    <script src="https://unpkg.com/decap-cms@^3.1.2/dist/decap-cms.js"></script>
+    <main>
+      <h1>Gérer les photos du site</h1>
+      <p>Les photos se gèrent depuis <strong>Pages CMS</strong>, un outil gratuit relié au compte GitHub du site.</p>
+      <a class="btn" href="https://app.pagescms.org" target="_blank" rel="noopener">Ouvrir Pages CMS</a>
+
+      <h2>Première connexion (une seule fois)</h2>
+      <ol>
+        <li>Cliquez sur « Sign in with GitHub » et acceptez.</li>
+        <li>Autorisez l’accès au dépôt <code>GrowMatchIA</code>.</li>
+        <li>Choisissez le dépôt <code>GrowMatchIA</code>, puis la branche <code>madriz-site</code>.</li>
+      </ol>
+
+      <h2>Ajouter des photos à la galerie</h2>
+      <p>Dans « Media », ouvrez le dossier qui correspond et envoyez vos photos (JPG, PNG ou WebP) :</p>
+      <ul>
+        <li><code>galerie-terrasse</code> : galerie + carrousels de la terrasse</li>
+        <li><code>galerie-cuisine</code>, <code>galerie-salle</code>, <code>galerie-vins</code>, <code>galerie-crans-montana</code> : galerie</li>
+      </ul>
+      <p>Le nom du fichier devient la légende : nommez-le par exemple <code>terrasse-coucher-de-soleil.jpg</code>.</p>
+
+      <h2>Remplacer une photo existante</h2>
+      <ol>
+        <li>Repérez la photo dans son dossier (ex. <code>restaurant-exterieur/terrasse-ete.webp</code>).</li>
+        <li>Supprimez-la, puis envoyez la nouvelle photo avec <strong>exactement le même nom</strong> (l’extension peut changer).</li>
+      </ol>
+
+      <h2>Retirer une photo de la galerie</h2>
+      <p>Supprimez-la de son dossier <code>galerie-…</code>. Pour les autres photos, demandez-nous : elles sont utilisées dans la mise en page.</p>
+
+      <p class="note">Chaque enregistrement met le site à jour en 1 à 2 minutes. Évitez les photos de plus de 10 Mo. Ne publiez que des photos dont le restaurant détient les droits.</p>
+    </main>
   </body>
 </html>

@@ -167,6 +167,16 @@ Le domaine est déclaré dans `astro.config.mjs` (`site`) et `src/data/site.json
 
 ---
 
+## Gérer les photos soi-même (Pages CMS)
+
+Les photos se gèrent sans code depuis **Pages CMS** (https://app.pagescms.org), relié au dépôt GitHub (`.pages.yml`, rubrique « Media » = dossier `photos-originals/`). Mode d’emploi illustré : `/admin/` sur le site.
+
+- **Ajouter à la galerie** : déposer la photo dans `photos-originals/galerie-<catégorie>/` (`terrasse`, `cuisine`, `salle`, `vins`, `crans-montana`). Elle apparaît automatiquement dans la galerie ; celles de `galerie-terrasse` s’ajoutent aussi aux carrousels de la terrasse (page Le restaurant, actualité « deuxième terrasse »). Légende = nom du fichier (ou entrée dans `photos.json` pour une légende traduite).
+- **Remplacer une photo** : envoyer un fichier portant exactement le même nom dans le même dossier (l’extension peut changer ; en cas de doublon, le fichier nouveau est retenu).
+- **Préparation automatique** : `npm run build` lance `scripts/optimize-images.mjs` avant Astro. Une image n’est réencodée que si son contenu a changé (empreinte SHA-1 stockée dans `src/data/images.json`).
+- **Prérequis pour la mise à jour automatique** : le projet Vercel doit être connecté au dépôt GitHub (Settings → Git → dépôt `GrowMatchIA`), branche de production `madriz-site`.
+- L’ancien back-office Decap (`public/admin/config.yml`) n’est plus utilisé : son backend Git Gateway nécessite Netlify.
+
 ## Points à confirmer par le restaurant
 
 Ces éléments n'ont pas pu être vérifiés par une source publique et ont été **laissés de côté ou signalés** plutôt qu'inventés :

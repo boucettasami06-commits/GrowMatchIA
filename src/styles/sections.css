@@ -455,3 +455,24 @@
 .ig-band-cta { margin-top: auto; padding-top: 1rem; font-size: var(--fs-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--laiton-2); display: inline-flex; align-items: center; gap: 0.6rem; }
 @media (max-width: 900px) { .ig-band { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .ig-band-list { grid-template-columns: 1fr; } }
+
+/* Carrousel photos (PhotoRail) */
+.photo-rail { margin-top: clamp(3rem, 6vw, 5rem); }
+.photo-rail .title-m em { color: var(--laiton-2); }
+.photo-rail--dark .rail-btn { border-color: var(--line-dark); color: var(--creme); }
+.photo-rail--dark .rail-btn:hover:not(:disabled) { background: var(--creme); color: var(--encre); border-color: var(--creme); }
+.photo-rail--dark .rail-progress { background: var(--line-dark); }
+.photo-rail--dark .rail-progress i { background: var(--laiton); }
+.dish .allergens-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted-on-light); margin-right: -0.5rem; border-bottom: 1px dotted var(--line-light); }
+.dish .allergens-label:hover { color: var(--bordeaux-2); }
+
+/* Appel « Découvrir la carte » dans la section cuisine */
+.menu-cta { margin-top: clamp(3rem, 6vw, 4.5rem); padding: clamp(1.8rem, 3.5vw, 2.8rem) clamp(1.5rem, 3.5vw, 3rem); background: var(--bordeaux); color: var(--creme); display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.menu-cta .eyebrow { color: var(--laiton-2); }
+.menu-cta-title { font-family: var(--serif); font-weight: 300; font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.15; margin-top: 0.7rem; max-width: 30ch; color: var(--creme); }
+.menu-cta-title em { color: var(--laiton-2); }
+.theme-cream .menu-cta .btn:not(.btn--bordeaux) { --btn-fg: var(--creme); --btn-bd: rgba(239, 230, 214, 0.45); }
+.theme-cream .menu-cta .btn:not(.btn--bordeaux)::before { background: var(--creme); }
+.theme-cream .menu-cta .btn:not(.btn--bordeaux):hover { color: var(--bordeaux); border-color: var(--creme); }
+.menu-cta .btn--bordeaux { --btn-bg: var(--creme); --btn-fg: var(--bordeaux); --btn-bd: var(--creme); }
+.menu-cta .btn .ico { width: 18px; height: 18px; }

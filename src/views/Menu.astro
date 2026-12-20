@@ -106,6 +106,7 @@ const menuLd = {
                 <span class="price"><span class="sr-only">{u.price} : </span>{item.price}</span>
                 <p class="en" lang={item.subLang}>{item.sub}</p>
                 <div class="meta">
+                  <a class="allergens-label" href="#allergenes">{T.allergensNav}</a>
                   <span class="allergens" aria-label={T.allergensSymbols}>
                     {item.allergens.split(' ').map((code) => <abbr title={A[code] ?? code}>{code}</abbr>)}
                   </span>

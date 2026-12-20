@@ -27,7 +27,7 @@ const T = {
     chefEyebrow: 'Le chef', chefTimeline: 'Parcours du chef', chefMore: 'Découvrir son parcours',
     cuisineTitle: 'Fusion <em>panasiatique</em>.', plates: 'Quelques assiettes <em>signées Jhonny</em>',
     prevDishes: 'Plats précédents', nextDishes: 'Plats suivants', rail: 'Galerie de plats (faire défiler horizontalement)',
-    discoverMenu: 'Découvrir la carte', pdf: 'Carte en PDF',
+    discoverMenu: 'Découvrir la carte', pdf: 'Carte en PDF', chefMenu: 'Goûter sa cuisine : la carte', menuCtaTitle: 'Toute la carte, <em>plat par plat</em> : prix, allergènes et origines.',
     restoEyebrow: 'Le restaurant', restoTitle: 'L’esprit de Madrid, <em>au cœur des Alpes.</em>',
     restoText: 'Poutres anciennes, banquettes de fourrure, terre cuite et bois massif : le chalet a été pensé comme une maison où l’on prend le temps de recevoir. La convivialité des bars à tapas madrilènes, l’élégance d’une table contemporaine.',
     restoCaption: 'La salle, poutres et comptoir', noteTitle: 'Une maison, pas un décor.',
@@ -50,7 +50,7 @@ const T = {
     chefEyebrow: 'The chef', chefTimeline: 'The chef’s career', chefMore: 'Discover his career',
     cuisineTitle: '<em>Pan-Asian</em> fusion.', plates: 'A few plates <em>signed by Jhonny</em>',
     prevDishes: 'Previous dishes', nextDishes: 'Next dishes', rail: 'Dish gallery (scroll horizontally)',
-    discoverMenu: 'Discover the menu', pdf: 'Menu (PDF)',
+    discoverMenu: 'Discover the menu', pdf: 'Menu (PDF)', chefMenu: 'Taste his cooking: the menu', menuCtaTitle: 'The full menu, <em>dish by dish</em>: prices, allergens and origins.',
     restoEyebrow: 'The restaurant', restoTitle: 'The spirit of Madrid, <em>in the heart of the Alps.</em>',
     restoText: 'Old beams, fur-covered banquettes, terracotta and solid wood: the chalet was designed as a home where we take the time to welcome you. The conviviality of Madrid’s tapas bars, the elegance of a contemporary table.',
     restoCaption: 'The dining room, beams and counter', noteTitle: 'A home, not a set.',
@@ -73,7 +73,7 @@ const T = {
     chefEyebrow: 'El chef', chefTimeline: 'Trayectoria del chef', chefMore: 'Descubrir su trayectoria',
     cuisineTitle: 'Fusión <em>panasiática</em>.', plates: 'Algunos platos <em>firmados por Jhonny</em>',
     prevDishes: 'Platos anteriores', nextDishes: 'Platos siguientes', rail: 'Galería de platos (desplazar horizontalmente)',
-    discoverMenu: 'Descubrir la carta', pdf: 'Carta en PDF',
+    discoverMenu: 'Descubrir la carta', pdf: 'Carta en PDF', chefMenu: 'Probar su cocina: la carta', menuCtaTitle: 'Toda la carta, <em>plato a plato</em>: precios, alérgenos y orígenes.',
     restoEyebrow: 'El restaurante', restoTitle: 'El espíritu de Madrid, <em>en el corazón de los Alpes.</em>',
     restoText: 'Vigas antiguas, bancos tapizados de piel, barro cocido y madera maciza: el chalet se ha pensado como una casa en la que nos tomamos el tiempo de recibir. La convivencia de los bares de tapas madrileños, la elegancia de una mesa contemporánea.',
     restoCaption: 'El comedor, vigas y barra', noteTitle: 'Una casa, no un decorado.',
@@ -133,8 +133,8 @@ const mosaic = [
       <p class="hero-sign" data-reveal style="--d:.35s">{site.signature.split(/(?<=\.)\s+/).map((part) => <span>{part} </span>)}</p>
       <p class="hero-sub" data-reveal style="--d:.5s">{site.intro}</p>
       <div class="btn-row" data-reveal style="--d:.65s">
-        <a class="btn" href="#univers">{T.discover} <span class="btn-arrow"></span></a>
-        <button class="btn btn--brass" type="button" data-reserve>{u.reserveTable}</button>
+        <a class="btn btn--brass" href={r('menu', lang)}>{T.discoverMenu} <span class="btn-arrow"></span></a>
+        <button class="btn" type="button" data-reserve>{u.reserveTable}</button>
       </div>
     </div>
     <div class="hero-bar">
@@ -199,7 +199,7 @@ const mosaic = [
             <p>{lang === 'en' ? `“${chef.pressQuote.text}”` : `« ${chef.pressQuote.text} »`}</p>
             <cite><a href={chef.pressQuote.url} target="_blank" rel="noopener">{chef.pressQuote.source}</a> — {chef.pressQuote.date}</cite>
           </blockquote>
-          <p data-reveal style="margin-top:2.5rem"><a class="link-line" href={`${r('about', lang)}#parcours`}>{T.chefMore}</a></p>
+          <p class="btn-row" data-reveal style="margin-top:2.5rem; align-items:center"><a class="btn btn--brass" href={r('menu', lang)}>{T.chefMenu} <span class="btn-arrow"></span></a><a class="link-line" href={`${r('about', lang)}#parcours`}>{T.chefMore}</a></p>
         </div>
       </div>
     </div>
@@ -241,6 +241,16 @@ const mosaic = [
         ))}
       </div>
       <CuisineReading />
+      <div class="menu-cta" data-reveal>
+        <div>
+          <span class="eyebrow eyebrow--plain">{site.menuPdf.label}</span>
+          <p class="menu-cta-title" set:html={T.menuCtaTitle} />
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--bordeaux" href={r('menu', lang)}>{T.discoverMenu} <span class="btn-arrow"></span></a>
+          <a class="btn" href={site.menuPdf.url} target="_blank" rel="noopener"><Icon name="download" class="ico" />{T.pdf}</a>
+        </div>
+      </div>
     </div>
 
     <div class="rail" data-rail>

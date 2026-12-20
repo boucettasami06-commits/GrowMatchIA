@@ -17,6 +17,7 @@ import photosFr from '../data/photos.json';
 import photosEn from '../data/en/photos.json';
 import photosEs from '../data/es/photos.json';
 import menuData from '../data/menu.json';
+import imagesManifest from '../data/images.json';
 
 type Site = typeof siteFr;
 const siteTr = { en: siteEn, es: siteEs } as const;
@@ -49,13 +50,31 @@ type PhotoMeta = { alt: string; caption: string; gallery: string | null };
 const photosBase = photosFr as unknown as Record<string, PhotoMeta>;
 const photosTr = { en: photosEn, es: photosEs } as unknown as Record<'en' | 'es', Record<string, { alt: string; caption: string }>>;
 
+/**
+ * Photos déposées par le restaurant dans photos-originals/galerie-<catégorie>/ :
+ * elles apparaissent toutes seules dans la galerie (et la terrasse dans les
+ * carrousels de la terrasse). Légende tirée du nom de fichier, sauf si une
+ * entrée existe dans photos.json.
+ */
+const AUTO = /^galerie-(cuisine|salle|terrasse|vins|crans-montana)\//;
+const autoKeys = Object.keys(imagesManifest).filter((k) => AUTO.test(k) && !photosBase[k]).sort().reverse();
+function autoMeta(key: string): PhotoMeta | null {
+  const m = key.match(AUTO);
+  if (!m) return null;
+  const n = key.split('/').pop()!.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const caption = n.charAt(0).toUpperCase() + n.slice(1);
+  return { alt: caption, caption, gallery: m[1] };
+}
+/** Photos ajoutées par le restaurant pour une catégorie (les plus récentes d'abord par nom) */
+export const addedPhotos = (cat: string) => autoKeys.filter((k) => k.startsWith(`galerie-${cat}/`));
+
 export function getPhoto(key: string, lang: Lang): PhotoMeta {
-  const b = photosBase[key] ?? { alt: '', caption: '', gallery: null };
+  const b = photosBase[key] ?? autoMeta(key) ?? { alt: '', caption: '', gallery: null };
   if (lang === 'fr') return b;
   const t = photosTr[lang][key];
   return t ? { ...b, alt: t.alt, caption: t.caption } : b;
 }
-export const galleryKeys = () => Object.keys(photosBase).filter((k) => !k.startsWith('_') && photosBase[k].gallery);
+export const galleryKeys = () => [...autoKeys, ...Object.keys(photosBase).filter((k) => !k.startsWith('_') && photosBase[k].gallery)];
 
 /** Carte : intitulé principal et sous-titre selon la langue */
 type Item = (typeof menuData.sections)[number]['items'][number] & { es?: string; noteEn?: string; noteEs?: string };

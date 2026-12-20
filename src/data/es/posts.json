@@ -51,7 +51,21 @@
         "Les anunciamos la apertura de una segunda terraza frente al lago Grenon. La apertura está prevista para la primera semana de junio.",
         "Tenemos previsto empezar el montaje en mayo de 2025 y permaneceremos abiertos, si el tiempo lo permite, hasta septiembre de 2025.",
         "En las próximas semanas les informaremos del horario, del menú y de los eventos previstos para el verano."
-      ]
+      ],
+      "gallery": [
+        "crans-montana/etang-grenon-crepuscule-video",
+        "restaurant-exterieur/terrasse-facade-paniers-video",
+        "crans-montana/etang-grenon-alpes-video",
+        "restaurant-exterieur/terrasse-paniers-video",
+        "restaurant-exterieur/jhonny-eva-terrasse-merci",
+        "restaurant-exterieur/terrasse-soir-video",
+        "crans-montana/etang-grenon-crans-montana",
+        "restaurant-exterieur/terrasse-hiver-plaids-video",
+        "restaurant-exterieur/terrasse-hiver",
+        "restaurant-exterieur/terrasse-lanterne-neige-video"
+      ],
+      "galleryTitle": "La terraza y el lago Grenon <em>en imágenes</em>",
+      "galleryAuto": "terrasse"
     }
   ]
 }

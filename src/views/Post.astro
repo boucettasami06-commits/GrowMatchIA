@@ -3,8 +3,10 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Img from '../components/Img.astro';
+import PhotoRail from '../components/PhotoRail.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { getLang, r, fmtDate } from '../i18n';
-import { getSite, getPosts } from '../i18n/data';
+import { getSite, getPosts, addedPhotos } from '../i18n/data';
 import { imgUrl } from '../lib/img';
 
 interface Props { slug: string }
@@ -29,5 +31,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
       </div>
       <div class="ratio" style="aspect-ratio:4/5"><Img src={p.image} sizes="(max-width: 900px) 100vw, 45vw" reveal /></div>
     </div>
+    {p.gallery?.length > 0 && <PhotoRail keys={[...(p.galleryAuto ? addedPhotos(p.galleryAuto) : []), ...p.gallery]} title={p.galleryTitle} dark />}
   </article>
+  {p.gallery?.length > 0 && <Lightbox />}
 </Base>

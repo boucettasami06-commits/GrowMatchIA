@@ -1,0 +1,8 @@
+# Pages CMS (https://app.pagescms.org) — gestion des photos du site Madriz
+# Connexion avec le compte GitHub, dépôt « GrowMatchIA », branche « madriz-site ».
+# Les photos sont déposées dans photos-originals/ ; le site les prépare
+# automatiquement (tailles, formats) à chaque mise en ligne.
+media:
+  input: photos-originals
+  output: /photos-originals
+  extensions: [jpg, jpeg, png, webp]

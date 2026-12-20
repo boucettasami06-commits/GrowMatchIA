@@ -5,8 +5,9 @@ import PageHero from '../components/PageHero.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
 import Lightbox from '../components/Lightbox.astro';
+import PhotoRail from '../components/PhotoRail.astro';
 import { getLang, r } from '../i18n';
-import { getSite } from '../i18n/data';
+import { getSite, addedPhotos } from '../i18n/data';
 import { ui } from '../i18n/ui';
 import { imgUrl, meta as photoMeta } from '../lib/img';
 
@@ -15,6 +16,17 @@ const site = getSite(lang);
 const u = ui(lang);
 const meta = (k: string) => photoMeta(k, lang);
 const c = site.contact;
+const terraceRail = [
+  'restaurant-exterieur/terrasse-hiver',
+  'restaurant-exterieur/terrasse-paniers-video',
+  'crans-montana/etang-grenon-crepuscule-video',
+  'restaurant-exterieur/terrasse-soir-video',
+  'restaurant-exterieur/terrasse-facade-paniers-video',
+  'crans-montana/etang-grenon-alpes-video',
+  'restaurant-exterieur/terrasse-hiver-plaids-video',
+  'restaurant-exterieur/jhonny-eva-terrasse-merci',
+  'restaurant-exterieur/terrasse-lanterne-neige-video',
+];
 const salle = [
   'restaurant-interieur/salle-soir-verticale',
   'restaurant-interieur/salle-table-tournesols',
@@ -38,7 +50,7 @@ const T = {
     ambiance: 'Ambiance', ambianceTitle: 'Le temps <em>de recevoir.</em>',
     ambP1: 'Au comptoir, près de la cuisine, ou autour d’une grande table : Madriz se vit comme une maison où l’on partage les assiettes, où l’on débouche une belle bouteille et où l’on prend le temps.',
     ambP2: 'Une cuisine 100 % faite maison, préparée sur place, et un accueil chaleureux, spontané et attentif, orchestré par Eva.',
-    menu: 'La carte', terrace: 'La terrasse', terraceTitle: 'Face à l’étang Grenon.',
+    menu: 'La carte', terrace: 'La terrasse', terraceTitle: 'Face à l’étang Grenon.', terraceRail: 'La terrasse <em>au fil des saisons</em>',
     terraceText: 'Profitez de notre terrasse avec une vue imprenable sur l’étang Grenon. L’été, à l’ombre des paniers tressés ; l’hiver, au chaud sous les plaids et les fourrures, face aux sommets enneigés.',
     cmTitle: 'Les Alpes <em>en horizon.</em>',
     cmText: 'Lors d’un séjour à Crans-Montana, Eva et Jhonny tombent sous le charme : la beauté des Alpes valaisannes, la lumière, l’atmosphère unique de la station. Madriz s’est installé au bord de l’étang Grenon, à deux pas des grandes lettres de la station.',
@@ -57,7 +69,7 @@ const T = {
     ambiance: 'Atmosphere', ambianceTitle: 'Time <em>to welcome.</em>',
     ambP1: 'At the counter near the kitchen, or around a large table: Madriz is a home where plates are shared, a fine bottle is opened and time slows down.',
     ambP2: '100% homemade cooking, prepared on site, and a warm, spontaneous and attentive welcome, led by Eva.',
-    menu: 'The menu', terrace: 'The terrace', terraceTitle: 'Facing the Étang Grenon.',
+    menu: 'The menu', terrace: 'The terrace', terraceTitle: 'Facing the Étang Grenon.', terraceRail: 'The terrace <em>through the seasons</em>',
     terraceText: 'Enjoy our terrace with a stunning view of the Étang Grenon. In summer, in the shade of woven baskets; in winter, warm under throws and furs, facing the snowy peaks.',
     cmTitle: 'The Alps <em>on the horizon.</em>',
     cmText: 'During a stay in Crans-Montana, Eva and Jhonny fell under its spell: the beauty of the Valais Alps, the light, the resort’s unique atmosphere. Madriz settled beside the Étang Grenon, a stone’s throw from the resort’s giant letters.',
@@ -76,7 +88,7 @@ const T = {
     ambiance: 'Ambiente', ambianceTitle: 'El tiempo <em>de recibir.</em>',
     ambP1: 'En la barra, junto a la cocina, o alrededor de una gran mesa: Madriz se vive como una casa donde se comparten los platos, se descorcha una buena botella y uno se toma su tiempo.',
     ambP2: 'Una cocina 100 % casera, elaborada aquí mismo, y una acogida cálida, espontánea y atenta, dirigida por Eva.',
-    menu: 'La carta', terrace: 'La terraza', terraceTitle: 'Frente al lago Grenon.',
+    menu: 'La carta', terrace: 'La terraza', terraceTitle: 'Frente al lago Grenon.', terraceRail: 'La terraza <em>en cada estación</em>',
     terraceText: 'Disfrute de nuestra terraza con unas vistas inmejorables al lago Grenon. En verano, a la sombra de las cestas trenzadas; en invierno, al calor de mantas y pieles, frente a las cumbres nevadas.',
     cmTitle: 'Los Alpes <em>en el horizonte.</em>',
     cmText: 'Durante una estancia en Crans-Montana, Eva y Jhonny se enamoran del lugar: la belleza de los Alpes del Valais, la luz, el ambiente único de la estación. Madriz se instaló a orillas del lago Grenon, a dos pasos de las grandes letras de la estación.',
@@ -157,12 +169,8 @@ const T = {
         </div>
         <div class="ratio"><Img src="restaurant-exterieur/terrasse-ete" sizes="(max-width: 900px) 100vw, 55vw" reveal position="50% 60%" /></div>
       </div>
-      <div class="grid-12" style="margin-top:clamp(2rem,4vw,3rem); row-gap:1.5rem">
-        <figure style="grid-column:span 4; margin:0" data-reveal><div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/terrasse-hiver" sizes="(max-width: 900px) 50vw, 30vw" /></div><figcaption class="caption"><span class="n">i.</span>{meta('restaurant-exterieur/terrasse-hiver').caption}</figcaption></figure>
-        <figure style="grid-column:span 4; margin:0; padding-top:4rem" data-reveal><div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/terrasse-paniers-video" sizes="(max-width: 900px) 50vw, 30vw" /></div><figcaption class="caption"><span class="n">ii.</span>{meta('restaurant-exterieur/terrasse-paniers-video').caption}</figcaption></figure>
-        <figure style="grid-column:span 4; margin:0" data-reveal><div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/terrasse-soir-video" sizes="(max-width: 900px) 50vw, 30vw" /></div><figcaption class="caption"><span class="n">iii.</span>{meta('restaurant-exterieur/terrasse-soir-video').caption}</figcaption></figure>
-      </div>
     </div>
+    <PhotoRail keys={[...addedPhotos('terrasse'), ...terraceRail]} title={T.terraceRail} dark />
   </section>
 
   <!-- Crans-Montana -->

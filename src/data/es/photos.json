@@ -171,5 +171,21 @@
   "restaurant-exterieur/jhonny-eva-terrasse-merci": {
     "alt": "Eva Morella y Jhonny Setjo, con gafas de sol, hacen un corazón con los dedos desde la terraza de Madriz, sobre las flores; mensaje en francés: «Muchas gracias a todas y todos los que vienen a compartir buenos momentos y a disfrutar en Madriz, Jhonny & Eva»",
     "caption": "Jhonny y Eva: «Muchas gracias…» — verano 2025"
+  },
+  "restaurant-exterieur/terrasse-facade-paniers-video": {
+    "alt": "Terraza soleada de Madriz: fachada blanca, rótulo Madriz Bistro, cestas trenzadas y mesas",
+    "caption": "La terraza al sol, bajo las cestas"
+  },
+  "restaurant-exterieur/terrasse-hiver-plaids-video": {
+    "alt": "Mesa puesta en la terraza de Madriz en invierno, sillas cubiertas con pieles y mantas grises",
+    "caption": "La terraza en invierno: pieles y mantas"
+  },
+  "restaurant-exterieur/terrasse-lanterne-neige-video": {
+    "alt": "Farol encendido sobre la nieve, una noche de invierno en Madriz",
+    "caption": "Una noche de nieve en la terraza"
+  },
+  "crans-montana/etang-grenon-crepuscule-video": {
+    "alt": "El lago Grenon al caer la tarde: las letras luminosas Crans Montana se reflejan en el agua, montañas al fondo",
+    "caption": "El lago Grenon al atardecer"
   }
 }
