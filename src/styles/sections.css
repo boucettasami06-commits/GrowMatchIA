@@ -49,15 +49,13 @@
 .univers .u-text { grid-column: 8 / span 4; margin-top: clamp(4rem, 12vw, 12rem); }
 .univers .u-text p { color: var(--muted-on-light); }
 .univers .u-text p:first-child { color: var(--encre); font-size: 1.12rem; }
-.oeillet { position: absolute; width: clamp(70px, 8vw, 120px); pointer-events: none; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.18)); }
-.univers .oeillet { left: 44%; top: clamp(12rem, 26vw, 24rem); transform: rotate(-18deg); }
 .dropcap::first-letter { font-family: var(--serif); float: left; font-size: 4.6em; line-height: 0.82; padding: 0.06em 0.12em 0 0; color: var(--bordeaux-2); font-weight: 300; }
 @media (max-width: 900px) {
   .univers .u-title, .univers .u-lead, .univers .u-media, .univers .u-text { grid-column: 1 / -1; }
   .univers .u-lead { margin-top: 2rem; }
   .univers .u-media { width: 78%; }
   .univers .u-text { margin-top: 6rem; }
-  .univers .oeillet { display: none; }
+
 }
 
 /* ---------- 02 · CHEF ---------- */
