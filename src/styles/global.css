@@ -48,7 +48,7 @@
 
   /* Espacements */
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --section: clamp(6rem, 13vw, 12rem);
+  --section: clamp(3rem, 6vw, 5.5rem);
   --max: 1440px;
   --measure: 34rem;
 
