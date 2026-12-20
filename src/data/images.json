@@ -1,15 +1,4 @@
 {
-  "chef-jhonny/jhonny-setjo-bras-croises": {
-    "dir": "/images/madriz/chef-jhonny",
-    "name": "jhonny-setjo-bras-croises",
-    "width": 452,
-    "height": 679,
-    "widths": [
-      452
-    ],
-    "hash": "40d17a450a8afde7b7abe94354c5a29872dfed0d",
-    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwBACdASoUAB4APuVgpE2pJaOiMAwBIByJZwAAW+/+TcTwQgiRIC90Gz31fmaI9HgA/u6PxMRg34/RMANV/I7uxoMDZSGMEj0Cb033B1dNV8sEwrTvloNax3GH70dN46qAwptsf9U1wAAA"
-  },
   "chef-jhonny/jhonny-setjo-piece-maturee": {
     "dir": "/images/madriz/chef-jhonny",
     "name": "jhonny-setjo-piece-maturee",

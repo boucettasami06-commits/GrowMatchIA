@@ -170,19 +170,6 @@ const people = {
     </div>
   </section>
 
-  <!-- Philosophie -->
-  <section class="section theme-bordeaux philo" aria-labelledby="philo-h">
-    <div class="motif" aria-hidden="true"></div>
-    <div class="wrap" style="position:relative">
-      <span class="eyebrow eyebrow--plain" data-reveal>{philosophy.eyebrow}</span>
-      <h2 id="philo-h" class="bigquote" style="font-style:normal" data-split data-reveal="fade">{philosophy.title}</h2>
-      <p class="philo-text" data-reveal>{philosophy.text}</p>
-      <ul class="values">
-        {philosophy.values.map((v, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{v.word}</strong><span>{v.text}</span></li>)}
-      </ul>
-    </div>
-  </section>
-
   <!-- Eva Morella -->
   <section class="section theme-walnut vins" id="eva" aria-labelledby="eva-h">
     <div class="motif" aria-hidden="true"></div>
@@ -215,5 +202,19 @@ const people = {
       </div>
     </div>
   </section>
+
+  <!-- Philosophie -->
+  <section class="section theme-bordeaux philo" aria-labelledby="philo-h">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow eyebrow--plain" data-reveal>{philosophy.eyebrow}</span>
+      <h2 id="philo-h" class="bigquote" style="font-style:normal" data-split data-reveal="fade">{philosophy.title}</h2>
+      <p class="philo-text" data-reveal>{philosophy.text}</p>
+      <ul class="values">
+        {philosophy.values.map((v, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{v.word}</strong><span>{v.text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
   <Lightbox />
 </Base>

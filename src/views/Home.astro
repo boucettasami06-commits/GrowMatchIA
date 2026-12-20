@@ -209,11 +209,40 @@ const mosaic = [
     </div>
   </section>
 
-  <!-- ================= 03 · PHILOSOPHIE ================= -->
+  <!-- ================= 03 · EVA MORELLA ================= -->
+  <section class="section theme-walnut vins" id="vins" aria-labelledby="vins-title">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <div class="section-index"><span class="eyebrow">{T.evaEyebrow}</span><span class="num">03</span></div>
+      <div class="vins-layout">
+        <div class="vins-media">
+          <div class="ratio"><Img src="vins-et-champagnes/vega-sicilia-unico-2009-service" sizes="(max-width: 900px) 72vw, 36vw" reveal /></div>
+        </div>
+        <div class="vins-copy">
+          <h2 class="chef-name eva-name" id="vins-title" data-split data-reveal="fade"><span>Eva</span> <span>Morella</span></h2>
+          <p class="eva-role" data-reveal>{T.evaRole}</p>
+          <h3 class="title-m eva-title" data-reveal set:html={T.winesTitle} />
+          <p class="lead" data-reveal>{eva.lead}</p>
+          <p data-reveal>{eva.paragraphs[0]}</p>
+          <ul class="milestones">
+            {eva.milestones.map((m, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{m.label}</strong><span>{m.text}</span></li>)}
+          </ul>
+          <p data-reveal style="margin-top:2.5rem"><a class="link-line" href={r('eva', lang)}>{T.meetEva}</a></p>
+        </div>
+      </div>
+      <div class="regions">
+        {eva.wine.regions.map((r, i) => (
+          <div data-reveal style={`--d:${i * 0.1}s`}><span class="r-n">0{i + 1}</span><h3>{r.name}</h3><p>{r.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 · PHILOSOPHIE ================= -->
   <section class="section theme-bordeaux philo" aria-labelledby="philo-title">
     <div class="motif" aria-hidden="true"></div>
     <div class="wrap" style="position:relative">
-      <span class="eyebrow eyebrow--plain" data-reveal>03 — {philosophy.eyebrow}</span>
+      <span class="eyebrow eyebrow--plain" data-reveal>04 — {philosophy.eyebrow}</span>
       <h2 class="sr-only" id="philo-title">{philosophy.title}</h2>
       <blockquote style="margin:0">
         <p class="bigquote" data-split data-reveal="fade">{chef.ownQuote.text}</p>
@@ -226,10 +255,10 @@ const mosaic = [
     </div>
   </section>
 
-  <!-- ================= 04 · CUISINE ================= -->
+  <!-- ================= 05 · CUISINE ================= -->
   <section class="section theme-cream cuisine" id="cuisine" aria-labelledby="cuisine-title">
     <div class="wrap">
-      <div class="section-index"><span class="eyebrow">{cuisine.eyebrow}</span><span class="num">04</span></div>
+      <div class="section-index"><span class="eyebrow">{cuisine.eyebrow}</span><span class="num">05</span></div>
       <div class="cuisine-head">
         <h2 id="cuisine-title" data-split data-reveal="fade" set:html={T.cuisineTitle} />
         <div>
@@ -244,7 +273,7 @@ const mosaic = [
           </figure>
         ))}
       </div>
-      <CuisineReading show={['text', 'horizons']} photo="chef-jhonny/jhonny-setjo-bras-croises" />
+      <CuisineReading show={['text', 'horizons']} photo="gastronomie/creation-assiette-noire" />
       <div class="menu-cta" data-reveal>
         <div>
           <span class="eyebrow eyebrow--plain">{site.menuPdf.label}</span>
@@ -279,35 +308,6 @@ const mosaic = [
       <div class="wrap btn-row" style="margin-top:3rem">
         <a class="btn btn--bordeaux" href={r('menu', lang)}>{T.discoverMenu} <span class="btn-arrow"></span></a>
         <a class="btn" href={site.menuPdf.url} target="_blank" rel="noopener"><Icon name="download" class="ico" />{T.pdf}</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 05 · EVA MORELLA ================= -->
-  <section class="section theme-walnut vins" id="vins" aria-labelledby="vins-title">
-    <div class="motif" aria-hidden="true"></div>
-    <div class="wrap" style="position:relative">
-      <div class="section-index"><span class="eyebrow">{T.evaEyebrow}</span><span class="num">05</span></div>
-      <div class="vins-layout">
-        <div class="vins-media">
-          <div class="ratio"><Img src="vins-et-champagnes/vega-sicilia-unico-2009-service" sizes="(max-width: 900px) 72vw, 36vw" reveal /></div>
-        </div>
-        <div class="vins-copy">
-          <h2 class="chef-name eva-name" id="vins-title" data-split data-reveal="fade"><span>Eva</span> <span>Morella</span></h2>
-          <p class="eva-role" data-reveal>{T.evaRole}</p>
-          <h3 class="title-m eva-title" data-reveal set:html={T.winesTitle} />
-          <p class="lead" data-reveal>{eva.lead}</p>
-          <p data-reveal>{eva.paragraphs[0]}</p>
-          <ul class="milestones">
-            {eva.milestones.map((m, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{m.label}</strong><span>{m.text}</span></li>)}
-          </ul>
-          <p data-reveal style="margin-top:2.5rem"><a class="link-line" href={r('eva', lang)}>{T.meetEva}</a></p>
-        </div>
-      </div>
-      <div class="regions">
-        {eva.wine.regions.map((r, i) => (
-          <div data-reveal style={`--d:${i * 0.1}s`}><span class="r-n">0{i + 1}</span><h3>{r.name}</h3><p>{r.text}</p></div>
-        ))}
       </div>
     </div>
   </section>
