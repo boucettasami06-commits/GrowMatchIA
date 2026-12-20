@@ -208,6 +208,110 @@ $$('[data-filter-group]').forEach((group) => {
   );
 });
 
+/* ---------- Grand carrousel de la galerie ---------- */
+$$('[data-showcase]').forEach((sc) => {
+  const slides = $$('[data-sc-slide]', sc);
+  const thumbs = $$('[data-sc-thumb]', sc);
+  const cur = $('[data-sc-current]', sc);
+  const tot = $('[data-sc-total]', sc);
+  const cap = $('[data-sc-caption]', sc);
+  const cat = $('[data-sc-cat]', sc);
+  const bar = $('[data-sc-progress]', sc);
+  const playBtn = $('[data-sc-play]', sc);
+  const thumbsBox = $('[data-sc-thumbs]', sc);
+  const DURATION = 6000;
+  const pad = (n) => String(n).padStart(2, '0');
+  let list = slides.map((_, i) => i); // indices visibles (selon le filtre)
+  let pos = 0; // position dans list
+  let playing = motionOK;
+  let hold = false; // survol / focus
+  let t0 = 0, elapsed = 0, raf = 0;
+
+  const load = (i) => {
+    const s = slides[i];
+    if (!s || s.dataset.loaded) return;
+    $$('source', s).forEach((src) => { if (src.dataset.srcset) src.srcset = src.dataset.srcset; });
+    const img = $('img', s);
+    if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src;
+    s.dataset.loaded = '1';
+  };
+  const go = (p, user = false) => {
+    if (!list.length) return;
+    pos = (p + list.length) % list.length;
+    const i = list[pos];
+    slides.forEach((s, k) => {
+      const on = k === i;
+      s.classList.toggle('is-active', on);
+      s.setAttribute('aria-hidden', String(!on));
+      $('a', s).tabIndex = on ? 0 : -1;
+    });
+    thumbs.forEach((t, k) => { t.classList.toggle('is-active', k === i); if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+    load(i); load(list[(pos + 1) % list.length]); load(list[(pos - 1 + list.length) % list.length]);
+    cur.textContent = pad(pos + 1);
+    tot.textContent = pad(list.length);
+    cap.textContent = slides[i].dataset.caption || '';
+    cat.textContent = slides[i].dataset.catlabel || '';
+    const th = thumbs[i];
+    if (th) thumbsBox.scrollTo({ left: th.offsetLeft - thumbsBox.clientWidth / 2 + th.clientWidth / 2, behavior: motionOK ? 'smooth' : 'auto' });
+    elapsed = 0; t0 = performance.now();
+    if (user) bar.style.transform = 'scaleX(0)';
+  };
+  const tick = (now) => {
+    if (playing && !hold && !document.hidden) {
+      elapsed += now - t0;
+      if (elapsed >= DURATION) go(pos + 1);
+    }
+    t0 = now;
+    bar.style.transform = `scaleX(${Math.min(elapsed / DURATION, 1)})`;
+    raf = requestAnimationFrame(tick);
+  };
+  const setPlaying = (v) => {
+    playing = v;
+    sc.classList.toggle('is-paused', !v);
+    playBtn.setAttribute('aria-label', v ? playBtn.dataset.labelPause : playBtn.dataset.labelPlay);
+  };
+
+  $('[data-sc-prev]', sc).addEventListener('click', () => go(pos - 1, true));
+  $('[data-sc-next]', sc).addEventListener('click', () => go(pos + 1, true));
+  thumbs.forEach((t, k) => t.addEventListener('click', () => { const p = list.indexOf(k); if (p > -1) go(p, true); }));
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+  $('[data-sc-full]', sc).addEventListener('click', () => $('.sc-slide.is-active a', sc)?.click());
+  sc.addEventListener('mouseenter', () => (hold = true));
+  sc.addEventListener('mouseleave', () => (hold = false));
+  sc.addEventListener('focusin', () => (hold = true));
+  sc.addEventListener('focusout', () => (hold = false));
+  sc.addEventListener('keydown', (e) => {
+    if (document.querySelector('[data-lightbox].is-open')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(pos - 1, true); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(pos + 1, true); }
+  });
+  let sx = 0, sy = 0;
+  const stage = $('.sc-stage', sc);
+  stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(pos + (dx < 0 ? 1 : -1), true);
+  });
+
+  // suit les filtres de la galerie
+  const group = sc.dataset.filterSource && document.querySelector(`[data-filter-group="${sc.dataset.filterSource}"]`);
+  if (group) $$('[data-filter]', group).forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    list = slides.map((s, i) => (f === 'all' || s.dataset.cat === f ? i : -1)).filter((i) => i > -1);
+    slides.forEach((s, i) => (s.hidden = !list.includes(i)));
+    thumbs.forEach((t, i) => (t.hidden = !list.includes(i)));
+    go(0, true);
+  }));
+
+  // ne tourne que lorsque le carrousel est à l'écran
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting) { if (!raf) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }
+    else { cancelAnimationFrame(raf); raf = 0; }
+  }).observe(sc);
+  setPlaying(playing);
+  go(0);
+});
+
 /* ---------- Vidéo d'ambiance : lecture seulement à l'écran ---------- */
 $$('[data-ambient]').forEach((video) => {
   const btn = video.parentElement.querySelector('[data-video-toggle]');

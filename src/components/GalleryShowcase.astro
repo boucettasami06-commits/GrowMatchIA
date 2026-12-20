@@ -1,0 +1,72 @@
+---
+/**
+ * Grand carrousel de la galerie « Instants Madriz ».
+ * - une photo à la fois, entière (jamais recadrée), sur un fond flouté de la même photo ;
+ * - défilement automatique (pause au survol, désactivé si l'on préfère réduire les animations) ;
+ * - flèches, clavier, glisser du doigt, vignettes cliquables ;
+ * - clic sur la photo : plein écran (Lightbox de la page) ;
+ * - suit les filtres de la galerie (boutons [data-filter] du groupe indiqué).
+ * Les images ne se chargent qu'au moment où elles approchent de l'écran.
+ */
+import Icon from './Icon.astro';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { meta as photoMeta, imgUrl, srcset, entry } from '../lib/img';
+
+interface Props { keys: string[]; cats: Record<string, string>; filterGroup?: string }
+const { keys, cats, filterGroup } = Astro.props;
+const lang = getLang(Astro.url);
+const u = ui(lang);
+const meta = (k: string) => photoMeta(k, lang);
+const L = {
+  fr: { label: 'Carrousel des photos de Madriz', prev: 'Photo précédente', next: 'Photo suivante', play: 'Lecture automatique', pause: 'Mettre en pause', full: 'Plein écran', thumbs: 'Choisir une photo', photo: 'Photo' },
+  en: { label: 'Madriz photo carousel', prev: 'Previous photo', next: 'Next photo', play: 'Autoplay', pause: 'Pause', full: 'Full screen', thumbs: 'Choose a photo', photo: 'Photo' },
+  es: { label: 'Carrusel de fotos de Madriz', prev: 'Foto anterior', next: 'Foto siguiente', play: 'Reproducción automática', pause: 'Pausa', full: 'Pantalla completa', thumbs: 'Elegir una foto', photo: 'Foto' },
+}[lang];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div class="showcase" data-showcase data-filter-source={filterGroup} role="region" aria-roledescription="carousel" aria-label={L.label}>
+  <div class="sc-stage" data-gallery>
+    {keys.map((k, i) => {
+      const e = entry(k);
+      const m = meta(k);
+      return (
+        <figure class={`sc-slide${i === 0 ? ' is-active' : ''}`} data-sc-slide data-cat={m.gallery} data-caption={m.caption} data-catlabel={cats[m.gallery ?? ''] ?? ''} aria-hidden={i === 0 ? 'false' : 'true'} aria-roledescription="slide">
+          <div class="sc-backdrop" style={`background-image:url(${e.placeholder})`} aria-hidden="true"></div>
+          <a class="sc-link" href={imgUrl(k, 1600)} data-lb-item data-full={imgUrl(k, 1600)} data-caption={m.caption} data-alt={m.alt} aria-label={`${u.enlarge} : ${m.caption}`} tabindex={i === 0 ? 0 : -1}>
+            <picture>
+              <source type="image/avif" data-srcset={srcset(k, 'avif')} srcset={i === 0 ? srcset(k, 'avif') : undefined} sizes="(max-width: 760px) 100vw, 80vw" />
+              <source type="image/webp" data-srcset={srcset(k, 'webp')} srcset={i === 0 ? srcset(k, 'webp') : undefined} sizes="(max-width: 760px) 100vw, 80vw" />
+              <img data-src={imgUrl(k, 1200)} src={i === 0 ? imgUrl(k, 1200) : undefined} alt={m.alt ?? ''} width={e.width} height={e.height} decoding="async" fetchpriority={i === 0 ? 'high' : undefined} />
+            </picture>
+          </a>
+        </figure>
+      );
+    })}
+    <button class="sc-nav sc-prev" type="button" aria-label={L.prev} data-sc-prev><Icon name="arrow-left" /></button>
+    <button class="sc-nav sc-next" type="button" aria-label={L.next} data-sc-next><Icon name="arrow-right" /></button>
+  </div>
+
+  <div class="wrap sc-bar">
+    <p class="sc-count" aria-hidden="true"><b data-sc-current>01</b><span>/</span><span data-sc-total>{pad(keys.length)}</span></p>
+    <div class="sc-text" aria-live="polite">
+      <span class="sc-cat" data-sc-cat>{cats[meta(keys[0]).gallery ?? ''] ?? ''}</span>
+      <p class="sc-caption" data-sc-caption>{meta(keys[0]).caption}</p>
+    </div>
+    <div class="sc-actions">
+      <button class="sc-btn" type="button" data-sc-play aria-label={L.pause} data-label-play={L.play} data-label-pause={L.pause}>
+        <Icon name="pause" class="sc-ico-pause" /><Icon name="play" class="sc-ico-play" />
+      </button>
+      <button class="sc-btn" type="button" data-sc-full aria-label={L.full}><Icon name="expand" /></button>
+    </div>
+    <div class="sc-progress" aria-hidden="true"><i data-sc-progress></i></div>
+  </div>
+
+  <div class="sc-thumbs" data-sc-thumbs role="group" aria-label={L.thumbs}>
+    {keys.map((k, i) => (
+      <button class={`sc-thumb${i === 0 ? ' is-active' : ''}`} type="button" data-sc-thumb data-cat={meta(k).gallery} aria-label={`${L.photo} ${i + 1} : ${meta(k).caption}`} aria-current={i === 0 ? 'true' : undefined}>
+        <img src={imgUrl(k, 480)} alt="" width="120" height="90" loading="lazy" decoding="async" />
+      </button>
+    ))}
+  </div>
+</div>

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
+import ChefStack from '../components/ChefStack.astro';
 import InstagramBand from '../components/InstagramBand.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { getLang, r } from '../i18n';
@@ -20,7 +21,7 @@ const meta = (k: string) => photoMeta(k, lang);
 // Vidéo Instagram : lecteur officiel d'Instagram, chargé uniquement au clic (aucun téléchargement du fichier)
 const IG_URL = 'https://www.instagram.com/tv/Ce_JqOgIZWY/';
 const IG_EMBED = 'https://www.instagram.com/p/Ce_JqOgIZWY/embed/';
-const chefPhotos = ['chef-jhonny/jhonny-setjo-thon-rouge-madriz', 'chef-jhonny/jhonny-setjo-streetxo-londres', 'chef-jhonny/jhonny-setjo-portrait-salle'];
+const chefPhotos = ['chef-jhonny/jhonny-setjo-portrait-salle', 'gastronomie/creation-crabe-curry', 'gastronomie/paella-joue-de-boeuf-champignons'];
 const q = (s: string) => (lang === 'en' ? `“${s}”` : `« ${s} »`);
 
 const T = {
@@ -94,10 +95,14 @@ const people = {
     <div class="wrap">
       <div class="section-index"><span class="eyebrow">{T.chef}</span><span class="num">{T.portrait}</span></div>
       <div class="chef-layout">
-        <div class="chef-portrait">
-          <div class="ratio"><Img src="chef-jhonny/jhonny-setjo-portrait" sizes="(max-width: 900px) 88vw, 46vw" reveal position="50% 20%" /></div>
-          <span class="tag">{chef.role}</span>
-        </div>
+        <ChefStack tag={chef.role} items={[
+          { key: 'chef-jhonny/jhonny-setjo-piece-maturee' },
+          { key: 'chef-jhonny/jhonny-setjo-streetxo-londres' },
+          { key: 'chef-jhonny/jhonny-setjo-thon-rouge-madriz', pair: true },
+          { key: 'chef-jhonny/jhonny-setjo-portrait', pair: true },
+          { key: 'restaurant-interieur/salle-bar-poutres' },
+          { key: 'crans-montana/etang-grenon-crans-montana' },
+        ]} />
         <div class="chef-copy">
           <h2 class="chef-name" id="chef-h" data-split data-reveal="fade"><span>Jhonny</span> <span>Setjo</span></h2>
           <p class="chef-handle" data-reveal><a href={site.social.chefInstagram} target="_blank" rel="noopener"><Icon name="instagram" class="ico" />@jhonnysetjo</a></p>
@@ -149,7 +154,7 @@ const people = {
         <div class="cm-video" data-reveal="image">
           <div class="ig-box" data-ig={IG_EMBED} data-ig-title={T.videoTitle}>
             <div class="ig-cover">
-              <Img src="chef-jhonny/jhonny-setjo-piece-maturee" sizes="(max-width: 900px) 100vw, 58vw" position="50% 40%" />
+              <Img src="chef-jhonny/jhonny-setjo-portrait" sizes="(max-width: 900px) 100vw, 58vw" position="50% 25%" />
               <button class="ig-play" type="button" data-ig-load><span class="ig-play-ico" aria-hidden="true"><Icon name="play" /></span><span>{T.video}</span></button>
             </div>
           </div>

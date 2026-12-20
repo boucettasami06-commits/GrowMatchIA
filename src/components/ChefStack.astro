@@ -1,0 +1,43 @@
+---
+/**
+ * Colonne de photos du chef, à côté de son parcours.
+ * La première photo sert de portrait (avec l'étiquette du rôle) ;
+ * les suivantes remplissent la hauteur de la colonne.
+ * Chaque photo garde ses proportions d'origine : pas de recadrage ni de zoom.
+ */
+import Img from './Img.astro';
+import manifest from '../data/images.json';
+import { getPhoto } from '../i18n/data';
+import { getLang } from '../i18n';
+
+interface Item { key: string; position?: string; pair?: boolean }
+interface Props { items: Item[]; tag?: string }
+const { items, tag } = Astro.props;
+const lang = getLang(Astro.url);
+const ratio = (k: string) => {
+  const m = (manifest as Record<string, any>)[k];
+  return m?.width && m?.height ? `${m.width} / ${m.height}` : '4 / 5';
+};
+// regroupe les photos marquées « pair » deux par deux
+const rows: Item[][] = [];
+for (const it of items) {
+  const last = rows[rows.length - 1];
+  if (it.pair && last && last.length === 1 && last[0].pair) last.push(it);
+  else rows.push([it]);
+}
+---
+<div class="chef-portrait chef-stack">
+  {rows.map((row, r) => (
+    <div class={row.length > 1 ? 'cs-row cs-pair' : 'cs-row'}>
+      {row.map((it) => (
+        <figure class={r === 0 ? 'cs-main' : undefined}>
+          <div class="ratio" style={`aspect-ratio:${ratio(it.key)}`}>
+            <Img src={it.key} sizes={row.length > 1 ? '(max-width: 900px) 44vw, 22vw' : '(max-width: 900px) 92vw, 46vw'} reveal position={it.position ?? '50% 50%'} />
+          </div>
+          {r === 0 && tag ? <span class="tag">{tag}</span> : null}
+          {r > 0 && <figcaption class="caption">{getPhoto(it.key, lang).caption}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  ))}
+</div>

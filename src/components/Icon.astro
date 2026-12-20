@@ -1,5 +1,5 @@
 ---
-interface Props { name: 'whatsapp' | 'phone' | 'mail' | 'pin' | 'instagram' | 'facebook' | 'close' | 'arrow-left' | 'arrow-right' | 'clock' | 'google' | 'download' | 'play' | 'pause'; class?: string }
+interface Props { name: 'whatsapp' | 'phone' | 'mail' | 'pin' | 'instagram' | 'facebook' | 'close' | 'expand' | 'arrow-left' | 'arrow-right' | 'clock' | 'google' | 'download' | 'play' | 'pause'; class?: string }
 const { name, class: cls = '' } = Astro.props;
 ---
 <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -16,5 +16,6 @@ const { name, class: cls = '' } = Astro.props;
   {name === 'clock' && <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>}
   {name === 'download' && <path d="M12 4v11m-5-5l5 5 5-5M5 20h14" />}
   {name === 'play' && <path d="M8 5.5v13l10-6.5z" />}
+  {name === 'expand' && <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}
   {name === 'pause' && <path d="M9 5.5v13M15 5.5v13" />}
 </svg>

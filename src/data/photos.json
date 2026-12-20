@@ -3,7 +3,7 @@
   "chef-jhonny/jhonny-setjo-portrait": {
     "alt": "Portrait du chef Jhonny Setjo en veste noire, crête rouge, souriant",
     "caption": "Jhonny Setjo, chef et co-fondateur",
-    "gallery": null
+    "gallery": "chef"
   },
   "eva-morella/eva-morella-portrait": {
     "alt": "Portrait d’Eva Morella, sommelière et responsable de salle de Madriz Bistro",
@@ -193,22 +193,22 @@
   "chef-jhonny/jhonny-setjo-piece-maturee": {
     "alt": "Le chef Jhonny Setjo, crête noire et rouge, tient à bout de bras une grande pièce de viande maturée",
     "caption": "Jhonny Setjo, la générosité du produit",
-    "gallery": null
+    "gallery": "chef"
   },
   "chef-jhonny/jhonny-setjo-portrait-salle": {
     "alt": "Jhonny Setjo en veste de chef blanche, crête rouge, assis sur une banquette devant des plantes et une panthère sculptée",
     "caption": "Jhonny Setjo, portrait",
-    "gallery": null
+    "gallery": "chef"
   },
   "chef-jhonny/jhonny-setjo-streetxo-londres": {
     "alt": "Jhonny Setjo, bandeau et crête, en plein service dans la cuisine ouverte de StreetXO à Londres, au milieu de la brigade",
     "caption": "En cuisine chez StreetXO, à Londres",
-    "gallery": null
+    "gallery": "chef"
   },
   "chef-jhonny/jhonny-setjo-thon-rouge-madriz": {
     "alt": "Jhonny Setjo, en veste noire brodée à son nom, présente une longe de thon sur un plateau d’argent dans la salle de Madriz",
     "caption": "« Ne cuisine jamais en petit » : une longe de thon à Madriz",
-    "gallery": "cuisine"
+    "gallery": "chef"
   },
   "restaurant-exterieur/jhonny-eva-terrasse-merci": {
     "alt": "Eva Morella et Jhonny Setjo, lunettes de soleil, font un cœur avec les doigts depuis la terrasse de Madriz, au-dessus des fleurs ; message : « Un grand merci à toutes celles et ceux qui viennent partager de bons moments et se régaler chez Madriz, Jhonny & Eva »",
