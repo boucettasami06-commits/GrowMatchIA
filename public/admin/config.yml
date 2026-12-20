@@ -195,6 +195,8 @@ collections:
                   - { name: place, label: Lieu, widget: string }
                   - { name: title, label: Titre, widget: string }
                   - { name: text, label: Texte, widget: text }
+                  - { name: about, label: "Description du restaurant (facultatif)", widget: text, required: false }
+                  - { name: aboutSources, label: Sources de la description (interne), widget: list, required: false }
                   - { name: sources, label: Sources (interne), widget: list, required: false }
                   - { name: _todo, label: À faire (interne), widget: string, required: false }
               - { name: pressQuote, label: Citation presse, widget: object, fields: [ { name: text, label: Citation, widget: text }, { name: source, label: Source, widget: string }, { name: date, label: Date, widget: string }, { name: url, label: Lien, widget: string } ] }

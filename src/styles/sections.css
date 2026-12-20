@@ -83,6 +83,9 @@
 .timeline .t-place { font-size: var(--fs-label); letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted-on-dark); }
 .timeline h4 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); font-weight: 400; margin: 0.25rem 0 0.6rem; }
 .timeline p { color: var(--muted-on-dark); margin: 0; font-size: 0.98rem; }
+.timeline .t-about { margin-top: 1.1rem; padding: 0.9rem 0 0.2rem 1.1rem; border-left: 1px solid var(--laiton); }
+.timeline .t-about-label { display: block; font-size: var(--fs-label); letter-spacing: 0.26em; text-transform: uppercase; color: var(--laiton-2); margin-bottom: 0.45rem; }
+.timeline .t-about p { font-family: var(--serif); font-size: 1.12rem; line-height: 1.5; color: var(--text-on-dark); }
 .timeline--compact li { padding: 1.1rem 0; }
 .timeline--compact h4 { font-size: 1.5rem; margin-bottom: 0.2rem; }
 

@@ -42,22 +42,33 @@
         "publish": true,
         "place": "Madrid",
         "title": "DiverXO",
-        "text": "Vive los comienzos de DiverXO, la casa del chef Dabiz Muñoz, hoy con tres estrellas Michelin.",
+        "text": "Vive los comienzos de DiverXO, junto al chef Dabiz Muñoz.",
         "sources": [
           "restaurantmadriz.com — Notre histoire",
           "que.es, 30/11/2021 : « ha sido testigo de los comienzos de DiverXO »",
           "Gault&Millau, 14/09/2024"
+        ],
+        "about": "El restaurante de Dabiz Muñoz, abierto en Madrid en 2007: una cocina de vanguardia, libre e irreverente, nutrida de viajes. Logró su primera estrella Michelin tres años después de abrir; hoy tiene tres y es una de las mesas más célebres de España.",
+        "aboutSources": [
+          "esMadrid — DiverXO (abierto en 2007, primera estrella en tres años, tres estrellas Michelin)",
+          "Guide Michelin — DiverXO"
         ]
       },
       {
         "publish": true,
         "place": "Madrid · Londres",
         "title": "StreetXO",
-        "text": "Participa en la apertura y el desarrollo del concepto StreetXO, primero en Madrid y después en Londres; en 2015 es su jefe de cocina, encargado del crecimiento de StreetXO en el mundo. Junto a DiverXO, una aventura de once años que marca profundamente su visión de la cocina.",
+        "text": "Participa en la apertura y el desarrollo del concepto StreetXO, en Madrid y después en Londres. Desde 2015 es jefe de cocina de StreetXO, encargado de su crecimiento en el mundo. Junto con DiverXO, una aventura de once años que marca profundamente su visión de la cocina.",
         "sources": [
           "restaurantmadriz.com — Notre histoire",
           "Gastroeconomy, janvier 2015 : « jefe de cocina de StreetXO para el crecimiento en el mundo »",
           "que.es, 30/11/2021"
+        ],
+        "about": "El concepto «street food» de Dabiz Muñoz, la versión libre y accesible de DiverXO: una cocina abierta en el centro de la sala, donde los cocineros sirven cara a cara platos para compartir inspirados en la comida callejera de todo el mundo. Nacido en Madrid, dentro de El Corte Inglés, llegó a Londres, al barrio de Mayfair, a finales de 2016.",
+        "aboutSources": [
+          "El Corte Inglés — StreetXO, premier projet du chef dans le grand magasin",
+          "The Drinks Business, 09/2016 : ouverture de StreetXO à Mayfair en novembre 2016",
+          "Wallpaper — StreetXO London (cuisine ouverte centrale)"
         ]
       },
       {
@@ -69,15 +80,27 @@
           "que.es, 30/11/2021 : « su Head Chef, Jhonny Setjo »",
           "restaurantmadriz.com — Notre histoire",
           "Te veo en Madrid, 2022"
+        ],
+        "about": "El primer Four Seasons de España, abierto en septiembre de 2020 entre la Puerta del Sol y el Barrio de las Letras, en siete edificios históricos restaurados. ISA, su gastrobar, abre en diciembre de 2021: tapas de inspiración asiática con acentos mediterráneos, acompañadas de cócteles de autor. En 2022 figura entre los diez nominados a «Best New International Cocktail Bar – Europe» de los Spirited Awards.",
+        "aboutSources": [
+          "Four Seasons Press Room — Madrid, hotel facts (ouverture septembre 2020, sept bâtiments historiques)",
+          "que.es, 30/11/2021 — ouverture d’ISA le 9 décembre 2021",
+          "Four Seasons Press Room, 2022 — ISA nommé aux XVI Spirited Awards"
         ]
       },
       {
         "publish": true,
         "place": "Crans-Montana",
-        "title": "Primer capítulo en el Valais",
-        "text": "Instalado en Crans-Montana, lanza primero el Makan en la estación, antes de dedicarse a su propio proyecto.",
+        "title": "Makan Panasian Food",
+        "text": "En enero de 2023 abre Makan Panasian Food en la estación, y lo deja aproximadamente un año después para dedicarse a su propio proyecto.",
         "sources": [
-          "Gault&Millau : « qui avait lancé le Makan dans la station »"
+          "Information fournie par le restaurant (ouverture en janvier 2023)",
+          "Gault&Millau, 14/09/2024 : « c’est lui qui a ouvert le Makan […] avant de s’en retirer une petite année après »"
+        ],
+        "about": "Un restaurante panasiático en el centro de Montana, en la calle Théodore-Stéphani: un viaje por las cocinas de China, Japón, Vietnam, Tailandia e Indonesia, unidas a la gastronomía mediterránea.",
+        "aboutSources": [
+          "Tripadvisor — Makan Panasian Food (description du concept, adresse)",
+          "Gault&Millau, 14/09/2024 — ouvert par Jhonny Setjo au centre de Montana"
         ]
       },
       {

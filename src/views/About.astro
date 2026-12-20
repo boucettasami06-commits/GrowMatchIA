@@ -29,6 +29,7 @@ const T = {
     eyebrow: 'Notre histoire', heroTitle: 'Un rêve partagé, <em>entre Madrid et les Alpes.</em>',
     maisonSuffix: '— ou l’accent madrilène.', discoverMenu: 'Découvrez la carte du chef',
     chef: 'Le chef', portrait: 'Portrait', timeline: 'Parcours de Jhonny Setjo',
+    aboutLabel: 'Le restaurant',
     mediaEyebrow: 'En cuisine', mediaTitle: 'Le chef <em>en images.</em>', mediaLead: 'Des cuisines de StreetXO à la salle de Madriz : Jhonny Setjo ne cuisine jamais en petit.', video: 'Voir la vidéo', videoTitle: 'Vidéo Instagram de Jhonny Setjo', videoNote: 'Vidéo hébergée par Instagram : elle ne se charge qu’à votre demande.', onInstagram: 'Voir sur Instagram',
     followJhonny: 'Suivre Jhonny sur Instagram', followEva: 'Suivre Eva sur Instagram',
   },
@@ -38,6 +39,7 @@ const T = {
     eyebrow: 'Our story', heroTitle: 'A shared dream, <em>between Madrid and the Alps.</em>',
     maisonSuffix: '— or the Madrid accent.', discoverMenu: 'Discover the chef’s menu',
     chef: 'The chef', portrait: 'Portrait', timeline: 'Jhonny Setjo’s career',
+    aboutLabel: 'The restaurant',
     mediaEyebrow: 'In the kitchen', mediaTitle: 'The chef <em>in pictures.</em>', mediaLead: 'From the kitchens of StreetXO to the Madriz dining room: Jhonny Setjo never cooks small.', video: 'Watch the video', videoTitle: 'Instagram video of Jhonny Setjo', videoNote: 'Video hosted by Instagram: it only loads when you ask for it.', onInstagram: 'View on Instagram',
     followJhonny: 'Follow Jhonny on Instagram', followEva: 'Follow Eva on Instagram',
   },
@@ -47,6 +49,7 @@ const T = {
     eyebrow: 'Nuestra historia', heroTitle: 'Un sueño compartido, <em>entre Madrid y los Alpes.</em>',
     maisonSuffix: '— o el acento madrileño.', discoverMenu: 'Descubra la carta del chef',
     chef: 'El chef', portrait: 'Retrato', timeline: 'Trayectoria de Jhonny Setjo',
+    aboutLabel: 'El restaurante',
     mediaEyebrow: 'En la cocina', mediaTitle: 'El chef <em>en imágenes.</em>', mediaLead: 'De las cocinas de StreetXO al comedor de Madriz: Jhonny Setjo nunca cocina en pequeño.', video: 'Ver el vídeo', videoTitle: 'Vídeo de Instagram de Jhonny Setjo', videoNote: 'Vídeo alojado en Instagram: solo se carga si usted lo solicita.', onInstagram: 'Ver en Instagram',
     followJhonny: 'Seguir a Jhonny en Instagram', followEva: 'Seguir a Eva en Instagram',
   },
@@ -104,6 +107,9 @@ const people = {
                   <span class="t-place">{t.place}</span>
                   <h4>{t.title}</h4>
                   <p>{t.text}</p>
+                  {'about' in t && t.about && (
+                    <div class="t-about"><span class="t-about-label">{T.aboutLabel}</span><p>{t.about}</p></div>
+                  )}
                 </div>
               </li>
             ))}

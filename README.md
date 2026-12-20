@@ -171,7 +171,7 @@ Le domaine est déclaré dans `astro.config.mjs` (`site`) et `src/data/site.json
 Ces éléments n'ont pas pu être vérifiés par une source publique et ont été **laissés de côté ou signalés** plutôt qu'inventés :
 
 1. **Formation à la Luis Irízar Eskola** (Saint-Sébastien) : mentionnée dans le brief, mais aucune source publique trouvée. Étape présente dans `story.json` avec `"publish": false` ; passer à `true` une fois confirmée.
-2. **Intitulés exacts et dates** des postes chez DiverXO, StreetXO et au Four Seasons Madrid : le site reprend uniquement les formulations des sources (que.es 2021, Gastroeconomy 2015, Gault&Millau 2024). Aucune date précise n'est affichée faute de source.
+2. **Intitulés exacts et dates** des postes chez DiverXO, StreetXO et au Four Seasons Madrid : le site reprend uniquement les formulations des sources (que.es 2021, Gastroeconomy 2015, Gault&Millau 2024). Seules les dates sourcées sont affichées : ouverture de Makan Panasian Food en janvier 2023 (information donnée par le restaurant) et de Madriz en août 2024 (Gault&Millau). Les descriptions des restaurants du parcours (`about` dans `story.json`) sont tirées de sources publiques listées dans `aboutSources`.
 3. **Horaires** : ceux de l'ancien site (lundi-mardi soir, mercredi fermé, jeudi-dimanche midi et soir). À ajuster selon la saison.
 4. **Droits photo** : voir les lignes « À confirmer » de `PHOTO_SOURCES.md` (photographes à créditer, images retouchées, aquarelles).
 5. **Allergènes** : trois mentions étaient annotées « à vérifier » dans le PDF officiel de la carte ; elles ont été omises du site en attendant confirmation.

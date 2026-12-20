@@ -1,6 +1,5 @@
 {
   "_note": "Textes éditoriaux. Chaque fait biographique est sourcé (voir 'sources'). Ne publier une étape que si 'publish' vaut true.",
-
   "maison": {
     "eyebrow": "La maison",
     "title": "Madriz, avec un Z.",
@@ -11,7 +10,6 @@
       "Plus qu’un restaurant, Madriz est un lieu de partage, de découvertes et de convivialité. Un clin d’œil à leurs racines, à l’esprit madrilène et à une façon bien à eux de vivre la cuisine : avec caractère, générosité et un brin de malice."
     ]
   },
-
   "chef": {
     "name": "Jhonny Setjo",
     "role": "Chef & co-fondateur",
@@ -28,7 +26,9 @@
         "place": "Espagne",
         "title": "La formation",
         "text": "Jhonny Setjo se forme en Espagne, dans l’exigence des grandes cuisines espagnoles.",
-        "sources": ["restaurantmadriz.com — Notre histoire"]
+        "sources": [
+          "restaurantmadriz.com — Notre histoire"
+        ]
       },
       {
         "publish": false,
@@ -42,36 +42,76 @@
         "publish": true,
         "place": "Madrid",
         "title": "DiverXO",
-        "text": "Il participe aux débuts de DiverXO, la maison du chef Dabiz Muñoz, aujourd’hui triplement étoilée par le Guide Michelin.",
-        "sources": ["restaurantmadriz.com — Notre histoire", "que.es, 30/11/2021 : « ha sido testigo de los comienzos de DiverXO »", "Gault&Millau, 14/09/2024"]
+        "text": "Il participe aux débuts de DiverXO, aux côtés du chef Dabiz Muñoz.",
+        "sources": [
+          "restaurantmadriz.com — Notre histoire",
+          "que.es, 30/11/2021 : « ha sido testigo de los comienzos de DiverXO »",
+          "Gault&Millau, 14/09/2024"
+        ],
+        "about": "Le restaurant de Dabiz Muñoz, ouvert à Madrid en 2007 : une cuisine d’avant-garde, libre et irrévérencieuse, nourrie de voyages. Première étoile Michelin trois ans après son ouverture, il est aujourd’hui triplement étoilé et compte parmi les tables les plus célèbres d’Espagne.",
+        "aboutSources": [
+          "esMadrid — DiverXO (abierto en 2007, primera estrella en tres años, tres estrellas Michelin)",
+          "Guide Michelin — DiverXO"
+        ]
       },
       {
         "publish": true,
         "place": "Madrid · Londres",
         "title": "StreetXO",
-        "text": "Il prend part à l’ouverture et au développement du concept StreetXO, à Madrid puis à Londres — en 2015, il y est chef de cuisine, chargé de la croissance de StreetXO dans le monde. Avec DiverXO, une aventure de onze années qui marque profondément sa vision de la cuisine.",
-        "sources": ["restaurantmadriz.com — Notre histoire", "Gastroeconomy, janvier 2015 : « jefe de cocina de StreetXO para el crecimiento en el mundo »", "que.es, 30/11/2021"]
+        "text": "Il prend part à l’ouverture et au développement du concept StreetXO, à Madrid puis à Londres. Dès 2015, il est chef de cuisine de StreetXO, chargé de sa croissance dans le monde. Avec DiverXO, une aventure de onze années qui marque profondément sa vision de la cuisine.",
+        "sources": [
+          "restaurantmadriz.com — Notre histoire",
+          "Gastroeconomy, janvier 2015 : « jefe de cocina de StreetXO para el crecimiento en el mundo »",
+          "que.es, 30/11/2021"
+        ],
+        "about": "Le concept « street food » de Dabiz Muñoz, version libre et accessible de DiverXO : une cuisine ouverte au centre de la salle, où les cuisiniers servent face aux clients des assiettes à partager inspirées des cuisines de rue du monde entier. Né à Madrid, au sein d’El Corte Inglés, il s’installe à Londres, dans le quartier de Mayfair, fin 2016.",
+        "aboutSources": [
+          "El Corte Inglés — StreetXO, premier projet du chef dans le grand magasin",
+          "The Drinks Business, 09/2016 : ouverture de StreetXO à Mayfair en novembre 2016",
+          "Wallpaper — StreetXO London (cuisine ouverte centrale)"
+        ]
       },
       {
         "publish": true,
         "place": "Madrid",
         "title": "Four Seasons Hotel Madrid — ISA",
         "text": "Head Chef d’ISA, le gastrobar du Four Seasons Hotel Madrid, il y développe une cuisine audacieuse où se croisent influences méditerranéennes, asiatiques et péruviennes.",
-        "sources": ["que.es, 30/11/2021 : « su Head Chef, Jhonny Setjo »", "restaurantmadriz.com — Notre histoire", "Te veo en Madrid, 2022"]
+        "sources": [
+          "que.es, 30/11/2021 : « su Head Chef, Jhonny Setjo »",
+          "restaurantmadriz.com — Notre histoire",
+          "Te veo en Madrid, 2022"
+        ],
+        "about": "Le premier Four Seasons d’Espagne, ouvert en septembre 2020 entre la Puerta del Sol et le Barrio de las Letras, dans sept bâtiments historiques restaurés. ISA, son gastrobar, ouvre en décembre 2021 : des tapas d’inspiration asiatique aux accents méditerranéens, servies avec des cocktails de création. Il figure en 2022 parmi les dix nommés « Best New International Cocktail Bar – Europe » des Spirited Awards.",
+        "aboutSources": [
+          "Four Seasons Press Room — Madrid, hotel facts (ouverture septembre 2020, sept bâtiments historiques)",
+          "que.es, 30/11/2021 — ouverture d’ISA le 9 décembre 2021",
+          "Four Seasons Press Room, 2022 — ISA nommé aux XVI Spirited Awards"
+        ]
       },
       {
         "publish": true,
         "place": "Crans-Montana",
-        "title": "Premier chapitre valaisan",
-        "text": "Installé à Crans-Montana, il lance d’abord le Makan dans la station, avant de se consacrer à son propre projet.",
-        "sources": ["Gault&Millau : « qui avait lancé le Makan dans la station »"]
+        "title": "Makan Panasian Food",
+        "text": "En janvier 2023, il ouvre Makan Panasian Food dans la station, avant de s’en retirer environ un an plus tard pour se consacrer à son propre projet.",
+        "sources": [
+          "Information fournie par le restaurant (ouverture en janvier 2023)",
+          "Gault&Millau, 14/09/2024 : « c’est lui qui a ouvert le Makan […] avant de s’en retirer une petite année après »"
+        ],
+        "about": "Un restaurant panasiatique au centre de Montana, rue Théodore-Stéphani : un voyage à travers les cuisines de Chine, du Japon, du Vietnam, de Thaïlande et d’Indonésie, mariées à la gastronomie méditerranéenne.",
+        "aboutSources": [
+          "Tripadvisor — Makan Panasian Food (description du concept, adresse)",
+          "Gault&Millau, 14/09/2024 — ouvert par Jhonny Setjo au centre de Montana"
+        ]
       },
       {
         "publish": true,
         "place": "Crans-Montana",
         "title": "Madriz Bistro",
         "text": "En août 2024, il ouvre Madriz Bistro avec Eva Morella, au bord de l’étang Grenon. Une maison où il exprime pleinement sa personnalité.",
-        "sources": ["Gault&Millau, 14/09/2024", "restaurantmadriz.com"]
+        "sources": [
+          "Gault&Millau, 14/09/2024",
+          "restaurantmadriz.com"
+        ]
       }
     ],
     "pressQuote": {
@@ -86,31 +126,49 @@
       "url": "https://www.gaultmillau.ch/fr/les-news/nouveau-resto-espagnol-a-crans-montana-745014"
     }
   },
-
   "philosophy": {
     "eyebrow": "Philosophie",
     "title": "Le produit, la précision, le plaisir de partager.",
     "text": "Des produits soigneusement sélectionnés, travaillés avec précision pour révéler l’équilibre des saveurs et l’élégance des textures. Des recettes traditionnelles revisitées avec audace, des associations surprenantes, une cuisine 100 % faite maison. Chaque plat est pensé comme une expérience à partager.",
     "values": [
-      { "word": "Créative", "text": "Des classiques revisités avec sensibilité, des associations inattendues." },
-      { "word": "Généreuse", "text": "Des assiettes pleines de caractère, pensées pour être partagées." },
-      { "word": "Précise", "text": "L’équilibre des saveurs et l’élégance des textures." },
-      { "word": "Ancrée", "text": "Des produits choisis avec soin, tout est préparé sur place." },
-      { "word": "Libre", "text": "Respectueuse des traditions, sans frontières dans son expression." }
+      {
+        "word": "Créative",
+        "text": "Des classiques revisités avec sensibilité, des associations inattendues."
+      },
+      {
+        "word": "Généreuse",
+        "text": "Des assiettes pleines de caractère, pensées pour être partagées."
+      },
+      {
+        "word": "Précise",
+        "text": "L’équilibre des saveurs et l’élégance des textures."
+      },
+      {
+        "word": "Ancrée",
+        "text": "Des produits choisis avec soin, tout est préparé sur place."
+      },
+      {
+        "word": "Libre",
+        "text": "Respectueuse des traditions, sans frontières dans son expression."
+      }
     ]
   },
-
   "cuisine": {
     "eyebrow": "La cuisine",
     "title": "Entre Méditerranée et Asie.",
     "lead": "D’origines espagnole et balinaise, le chef Jhonny Setjo développe une cuisine personnelle où les influences méditerranéennes et asiatiques s’entrelacent avec subtilité.",
     "text": "Jamón ibérico de bellota, croquetas, tortilla truffée et paellas côtoient le rendang indonésien, le tom yum ou le curry jaune au safran. Des entrées gourmandes aux plats signatures, chaque création reflète la personnalité du chef : une cuisine sincère, pleine de caractère et sans frontières.",
     "origins": [
-      { "place": "Madrid", "text": "L’énergie des bars à tapas, la générosité des riz, la tradition espagnole." },
-      { "place": "Bali", "text": "Les épices, les currys, la fraîcheur des herbes et des agrumes." }
+      {
+        "place": "Madrid",
+        "text": "L’énergie des bars à tapas, la générosité des riz, la tradition espagnole."
+      },
+      {
+        "place": "Bali",
+        "text": "Les épices, les currys, la fraîcheur des herbes et des agrumes."
+      }
     ]
   },
-
   "eva": {
     "name": "Eva Morella",
     "role": "Salle & sommelière · co-fondatrice",
@@ -123,19 +181,40 @@
       "En salle, elle cultive un accueil chaleureux, spontané et attentif, où chacun doit se sentir comme chez soi, aux côtés de son « partner in crime », le chef Jhonny Setjo."
     ],
     "milestones": [
-      { "label": "Champagne", "text": "Image et communication de la Maison Bollinger en Espagne" },
-      { "label": "Guide Repsol", "text": "Inspectrice gastronomique, Barcelone & Catalogne" },
-      { "label": "Madriz", "text": "Sélection des vins et accueil en salle" }
+      {
+        "label": "Champagne",
+        "text": "Image et communication de la Maison Bollinger en Espagne"
+      },
+      {
+        "label": "Guide Repsol",
+        "text": "Inspectrice gastronomique, Barcelone & Catalogne"
+      },
+      {
+        "label": "Madriz",
+        "text": "Sélection des vins et accueil en salle"
+      }
     ],
     "wine": {
       "title": "Une carte des vins qui nous ressemble",
       "text": "De l’Espagne au Valais, en passant par la France, la carte des vins accompagne la cuisine de Jhonny avec caractère et personnalité. Des vignerons que nous aimons, des appellations emblématiques, de belles découvertes et une sélection de grands formats, choisis avec soin par Eva.",
       "regions": [
-        { "name": "Espagne", "text": "Les grands terroirs espagnols, des appellations emblématiques aux belles découvertes." },
-        { "name": "Valais", "text": "Les vignobles du canton, au plus près de la maison." },
-        { "name": "France", "text": "Des grands crus et de belles références, choisis pour la table." }
+        {
+          "name": "Espagne",
+          "text": "Les grands terroirs espagnols, des appellations emblématiques aux belles découvertes."
+        },
+        {
+          "name": "Valais",
+          "text": "Les vignobles du canton, au plus près de la maison."
+        },
+        {
+          "name": "France",
+          "text": "Des grands crus et de belles références, choisis pour la table."
+        }
       ]
     },
-    "sources": ["restaurantmadriz.com — Notre histoire", "Profil LinkedIn public d’Eva Morella (Marketing Manager Champagne Bollinger, Espagne)"]
+    "sources": [
+      "restaurantmadriz.com — Notre histoire",
+      "Profil LinkedIn public d’Eva Morella (Marketing Manager Champagne Bollinger, Espagne)"
+    ]
   }
 }
