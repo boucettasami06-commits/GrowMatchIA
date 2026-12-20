@@ -1,4 +1,5 @@
 ---
+import CuisineReading from '../components/CuisineReading.astro';
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
@@ -233,7 +234,7 @@ const mosaic = [
           </figure>
         ))}
       </div>
-      <p class="measure" data-reveal style="margin-top:clamp(3rem,6vw,5rem); font-size:1.08rem">{cuisine.text}</p>
+      <CuisineReading />
     </div>
 
     <div class="rail" data-rail>

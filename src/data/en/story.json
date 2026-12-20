@@ -157,7 +157,7 @@
     "eyebrow": "The cuisine",
     "title": "Between the Mediterranean and Asia.",
     "lead": "Of Spanish and Balinese descent, chef Jhonny Setjo has developed a personal cuisine in which Mediterranean and Asian influences subtly intertwine.",
-    "text": "Jamón ibérico de bellota, croquetas, truffled tortilla and paellas sit alongside Indonesian rendang, tom yum and saffron yellow curry. From indulgent starters to signature dishes, each creation reflects the chef’s personality: sincere cooking, full of character and without borders.",
+    "text": "On the menu, Spain sets the tone — acorn-fed Iberian ham, croquetas, truffled tortilla, three paellas — and Asia answers: Indonesian rendang, tom yum, saffron yellow curry, karaage chicken, gyozas. The Alps even find their way into the desserts. Every plate is an encounter: honest cooking, full of character and without borders.",
     "origins": [
       {
         "place": "Madrid",
@@ -166,6 +166,77 @@
       {
         "place": "Bali",
         "text": "Spices, curries, the freshness of herbs and citrus."
+      }
+    ],
+    "facts": [
+      {
+        "value": "20",
+        "label": "savoury dishes"
+      },
+      {
+        "value": "3",
+        "label": "paellas"
+      },
+      {
+        "value": "6",
+        "label": "desserts"
+      },
+      {
+        "value": "CH · ES",
+        "label": "Swiss beef and chicken, Spanish pork"
+      }
+    ],
+    "horizonsTitle": "One menu, <em>four horizons</em>",
+    "horizons": [
+      {
+        "place": "Spain",
+        "text": "Acorn-fed Iberian ham, cecina, croquetas, truffled tortilla, Russian salad, octopus with paprika, three paellas, churros."
+      },
+      {
+        "place": "Asia",
+        "text": "Indonesian rendang, tom yum, saffron yellow curry, papaya salad, karaage chicken, dim sum, gyozas, teriyaki, mochi."
+      },
+      {
+        "place": "The Alps & Europe",
+        "text": "Swiss beef and chicken, pot-au-feu, foie gras, dill tagliatelle, strudel, Ovomaltine, speculoos."
+      },
+      {
+        "place": "And beyond",
+        "text": "Tandoori, chimichurri, guacamole: the menu also travels to India and the Americas."
+      }
+    ],
+    "crossingsTitle": "Encounters <em>on the plate</em>",
+    "crossingsLead": "The chef’s signature move: bringing two worlds together in a single dish. Six plates from the menu to show how.",
+    "crossings": [
+      {
+        "dish": "Roasted aubergine, teriyaki sauce, Mallorca PGI sobrasada, Manchego cheese",
+        "tags": "Japan · Mallorca · La Mancha",
+        "text": "The sweet-savoury glaze of teriyaki, the character of Mallorcan sobrasada and Manchego: three terroirs on one roasted aubergine."
+      },
+      {
+        "dish": "Crispy toast, tuna tartare, Japanese guacamole, nori",
+        "tags": "Spain · Japan · Mexico",
+        "text": "The tapa format, tartare and nori from Japan, avocado from Mexico: one bite that sums up the spirit of the house."
+      },
+      {
+        "dish": "Slow-cooked beef cheek rice, mushrooms",
+        "tags": "Spain",
+        "text": "Rice, a pillar of the house, comes in three paellas — including this one, with slow-cooked beef cheek."
+      },
+      {
+        "dish": "Rendang, Indonesian beef curry, jasmine rice",
+        "tags": "Indonesia",
+        "text": "A great Indonesian classic, a nod to the chef’s Balinese roots, served with jasmine rice."
+      },
+      {
+        "dish": "Churros, Ovomaltine sauce with almonds",
+        "tags": "Madrid · Switzerland",
+        "text": "The Madrid churro dipped in Ovomaltine, a Swiss icon: Madrid meets the Alps, right down to dessert."
+      },
+      {
+        "dish": "Jhonny’s Apple Strudel, roasted apple gyozas",
+        "tags": "The Alps · Japan",
+        "text": "Alpine apple strudel folded like a gyoza, with vanilla ice cream and cinnamon."
       }
     ]
   },

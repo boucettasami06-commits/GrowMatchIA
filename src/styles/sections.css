@@ -380,3 +380,49 @@
   .values--3 { grid-template-columns: 1fr; }
   .values--3 li:last-child { grid-column: auto; }
 }
+
+/* --------------------------------------------------------------------------
+   Lecture de la carte (CuisineReading)
+   -------------------------------------------------------------------------- */
+.cr-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; margin-top: clamp(3.5rem, 7vw, 6rem); }
+.cr-text { font-family: var(--serif); font-weight: 300; font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.35; color: var(--encre); max-width: 38rem; }
+.cr-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1px solid var(--line-light); }
+.cr-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; padding: 1.25rem 1rem 1.25rem 0; border-bottom: 1px solid var(--line-light); }
+.cr-facts > div:nth-child(odd) { border-right: 1px solid var(--line-light); }
+.cr-facts > div:nth-child(even) { padding-left: 1.25rem; }
+.cr-facts dd { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1; color: var(--bordeaux); }
+.cr-facts dt { font-size: 0.85rem; color: var(--muted-on-light); }
+.cr-block { margin-top: clamp(4rem, 8vw, 7rem); }
+.cr-title { font-family: var(--serif); font-weight: 300; font-size: var(--fs-h3); line-height: 1.1; color: var(--encre); }
+.cr-title em { color: var(--bordeaux); }
+.cr-horizons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 0; margin: 2rem 0 0; border-top: 1px solid var(--line-light); }
+.cr-horizons li { list-style: none; padding: 1.8rem 1.4rem 0.5rem; border-left: 1px solid var(--line-light); }
+.cr-horizons li:first-child { border-left: 0; padding-left: 0; }
+.cr-horizons .cr-num { display: block; font-size: var(--fs-label); letter-spacing: 0.18em; color: var(--laiton); margin-bottom: 0.8rem; }
+.cr-horizons strong { display: block; font-family: var(--serif); font-weight: 300; font-style: italic; font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.05; color: var(--encre); margin-bottom: 0.7rem; }
+.cr-horizons p { font-size: 0.95rem; color: var(--muted-on-light); }
+.cr-cross-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+.cr-cross-head p { color: var(--muted-on-light); max-width: 30rem; }
+.cr-crossings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.75rem); padding: 0; margin: 2.2rem 0 0; counter-reset: cross; }
+.cr-crossings li { list-style: none; position: relative; padding: 1.9rem 1.6rem 1.7rem; background: var(--papier); border: 1px solid var(--line-light); counter-increment: cross; }
+.cr-crossings li::before { content: counter(cross, decimal-leading-zero); position: absolute; top: 1.4rem; right: 1.5rem; font-family: var(--serif); font-size: 1.5rem; color: var(--laiton); opacity: 0.8; }
+.cr-tags { display: block; font-size: var(--fs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--bordeaux-2); padding-right: 2.5rem; }
+.cr-crossings h4 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.3rem, 1.6vw, 1.5rem); line-height: 1.2; color: var(--encre); margin: 0.9rem 0 0.8rem; }
+.cr-crossings p { font-size: 0.95rem; color: var(--muted-on-light); }
+.menu-reading { padding-top: clamp(3.5rem, 7vw, 6rem); }
+.menu-reading .cr-intro { margin-top: 1.5rem; }
+.menu-reading .cr-block { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.menu-reading-more { margin-top: 2rem; }
+@media (max-width: 1000px) {
+  .cr-horizons { grid-template-columns: 1fr 1fr; }
+  .cr-horizons li:nth-child(3) { border-left: 0; padding-left: 0; }
+  .cr-crossings { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .cr-intro, .cr-cross-head { grid-template-columns: 1fr; }
+  .cr-crossings { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .cr-horizons { grid-template-columns: 1fr; }
+  .cr-horizons li { border-left: 0; padding-left: 0; }
+}

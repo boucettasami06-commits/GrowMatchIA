@@ -157,7 +157,7 @@
     "eyebrow": "La cuisine",
     "title": "Entre Méditerranée et Asie.",
     "lead": "D’origines espagnole et balinaise, le chef Jhonny Setjo développe une cuisine personnelle où les influences méditerranéennes et asiatiques s’entrelacent avec subtilité.",
-    "text": "Jamón ibérico de bellota, croquetas, tortilla truffée et paellas côtoient le rendang indonésien, le tom yum ou le curry jaune au safran. Des entrées gourmandes aux plats signatures, chaque création reflète la personnalité du chef : une cuisine sincère, pleine de caractère et sans frontières.",
+    "text": "Sur la carte, l’Espagne donne le ton — jamón ibérico de bellota, croquetas, tortilla truffée, trois paellas — et l’Asie lui répond : rendang indonésien, tom yum, curry jaune au safran, poulet karaage, gyozas. Les Alpes s’invitent jusque dans les desserts. Chaque assiette est une rencontre : une cuisine sincère, pleine de caractère et sans frontières.",
     "origins": [
       {
         "place": "Madrid",
@@ -166,6 +166,77 @@
       {
         "place": "Bali",
         "text": "Les épices, les currys, la fraîcheur des herbes et des agrumes."
+      }
+    ],
+    "facts": [
+      {
+        "value": "20",
+        "label": "plats salés"
+      },
+      {
+        "value": "3",
+        "label": "paellas"
+      },
+      {
+        "value": "6",
+        "label": "desserts"
+      },
+      {
+        "value": "CH · ES",
+        "label": "bœuf et poulet suisses, porc d’Espagne"
+      }
+    ],
+    "horizonsTitle": "Une carte, <em>quatre horizons</em>",
+    "horizons": [
+      {
+        "place": "Espagne",
+        "text": "Jamón ibérico de bellota, cecina, croquetas, tortilla truffée, salade russe, poulpe au paprika, trois paellas, churros."
+      },
+      {
+        "place": "Asie",
+        "text": "Rendang indonésien, tom yum, curry jaune au safran, salade de papaye, poulet karaage, dim sum, gyozas, teriyaki, mochi."
+      },
+      {
+        "place": "Alpes & Europe",
+        "text": "Bœuf et poulet suisses, pot-au-feu, foie gras, tagliatelles à l’aneth, strudel, Ovomaltine, spéculoos."
+      },
+      {
+        "place": "Et au-delà",
+        "text": "Tandoori, chimichurri, guacamole : la carte voyage aussi vers l’Inde et les Amériques."
+      }
+    ],
+    "crossingsTitle": "Rencontres <em>dans l’assiette</em>",
+    "crossingsLead": "Le geste du chef : réunir deux mondes dans un même plat. Six assiettes de la carte pour le comprendre.",
+    "crossings": [
+      {
+        "dish": "Aubergine rôtie, sauce teriyaki, sobrasada de Mallorca IGP, manchego",
+        "tags": "Japon · Majorque · La Manche",
+        "text": "La laque sucrée-salée du teriyaki, le caractère de la sobrasada majorquine et le manchego : trois terroirs réunis sur une aubergine rôtie."
+      },
+      {
+        "dish": "Tartine croustillante, tartare de thon, guacamole japonais, nori",
+        "tags": "Espagne · Japon · Mexique",
+        "text": "Le format de la tapa, le tartare et la nori venus du Japon, l’avocat du Mexique : une bouchée qui résume l’esprit de la maison."
+      },
+      {
+        "dish": "Paella à la joue de bœuf, champignons",
+        "tags": "Espagne",
+        "text": "Le riz, pilier de la maison, se décline en trois paellas — dont celle-ci, à la joue de bœuf mijotée longuement."
+      },
+      {
+        "dish": "Rendang, bœuf au curry indonésien, riz jasmin",
+        "tags": "Indonésie",
+        "text": "Un grand classique indonésien, clin d’œil aux racines balinaises du chef, servi avec un riz jasmin."
+      },
+      {
+        "dish": "Churros, sauce à l’Ovomaltine et aux amandes",
+        "tags": "Madrid · Suisse",
+        "text": "Le churro madrilène trempé dans l’Ovomaltine, une icône suisse : Madrid rencontre les Alpes jusque dans le dessert."
+      },
+      {
+        "dish": "Jhonny’s Apple Strudel, gyozas aux pommes rôties",
+        "tags": "Alpes · Japon",
+        "text": "Le strudel aux pommes des Alpes, replié à la manière d’un gyoza, avec glace vanille et cannelle."
       }
     ]
   },

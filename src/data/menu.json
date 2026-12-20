@@ -31,7 +31,7 @@
           "noteEs": "Sin pan ni almendras bajo petición"
         },
         {
-          "name": "Tartine croustillante, tartare de thon, guacamole japonais, nori",
+          "name": "Tartine croustillante, tartare de thon, guacamole japonais, nori (1 pièce)",
           "en": "Crispy toast, tuna tartare, Japanese guacamole, nori — 1 piece",
           "price": "14.00",
           "allergens": "P G S SE",
@@ -68,14 +68,14 @@
           "noteEs": "Versión con tofu bajo petición"
         },
         {
-          "name": "Croquettes de calamars, aïoli citron vert",
+          "name": "Croquettes de calamars, aïoli citron vert (5 pièces)",
           "en": "Squid croquettes, lime aioli — 5 pieces",
           "price": "20.00",
           "allergens": "M G C E P L",
           "es": "Croquetas de calamar, alioli de lima — 5 unidades"
         },
         {
-          "name": "Croquettes de pot-au-feu, tomate, poitrine ibérique",
+          "name": "Croquettes de pot-au-feu, tomate, poitrine ibérique (4 pièces)",
           "en": "Beef stew croquettes, tomato, Iberian pork belly — 4 pieces",
           "price": "22.00",
           "allergens": "V G E L",
@@ -208,7 +208,7 @@
           "es": "Tarta de queso de avellana y speculoos"
         },
         {
-          "name": "Churros, sauce à l’Ovomaltine et aux amandes",
+          "name": "Churros, sauce à l’Ovomaltine et aux amandes (2 pièces)",
           "en": "Churros, Ovomaltine sauce with almonds — 2 pieces",
           "price": "12.00",
           "allergens": "G L N",
@@ -229,14 +229,14 @@
           "es": "Jhonny’s Apple Strudel, gyozas de manzana asada, helado de vainilla, canela"
         },
         {
-          "name": "Glace",
+          "name": "Glace (1 boule)",
           "en": "Ice cream — 1 scoop",
           "price": "7.00",
           "allergens": "L SE",
           "es": "Helado — 1 bola"
         },
         {
-          "name": "Mochi glacé",
+          "name": "Mochi glacé (1 pièce)",
           "en": "Ice cream mochi — 1 piece",
           "price": "5.00",
           "allergens": "SG",

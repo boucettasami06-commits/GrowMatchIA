@@ -157,7 +157,7 @@
     "eyebrow": "La cocina",
     "title": "Entre el Mediterráneo y Asia.",
     "lead": "De orígenes español y balinés, el chef Jhonny Setjo desarrolla una cocina personal en la que las influencias mediterráneas y asiáticas se entrelazan con sutileza.",
-    "text": "Jamón ibérico de bellota, croquetas, tortilla trufada y paellas conviven con el rendang indonesio, el tom yum o el curry amarillo al azafrán. De los entrantes golosos a los platos insignia, cada creación refleja la personalidad del chef: una cocina sincera, llena de carácter y sin fronteras.",
+    "text": "En la carta, España marca el tono — jamón ibérico de bellota, croquetas, tortilla trufada, tres paellas — y Asia le responde: rendang indonesio, tom yum, curry amarillo al azafrán, pollo karaage, gyozas. Los Alpes se cuelan incluso en los postres. Cada plato es un encuentro: una cocina sincera, llena de carácter y sin fronteras.",
     "origins": [
       {
         "place": "Madrid",
@@ -166,6 +166,77 @@
       {
         "place": "Bali",
         "text": "Las especias, los currys, la frescura de las hierbas y los cítricos."
+      }
+    ],
+    "facts": [
+      {
+        "value": "20",
+        "label": "platos salados"
+      },
+      {
+        "value": "3",
+        "label": "paellas"
+      },
+      {
+        "value": "6",
+        "label": "postres"
+      },
+      {
+        "value": "CH · ES",
+        "label": "ternera y pollo suizos, cerdo de España"
+      }
+    ],
+    "horizonsTitle": "Una carta, <em>cuatro horizontes</em>",
+    "horizons": [
+      {
+        "place": "España",
+        "text": "Jamón ibérico de bellota, cecina, croquetas, tortilla trufada, ensaladilla rusa, pulpo al pimentón, tres paellas, churros."
+      },
+      {
+        "place": "Asia",
+        "text": "Rendang indonesio, tom yum, curry amarillo al azafrán, ensalada de papaya, pollo karaage, dim sum, gyozas, teriyaki, mochi."
+      },
+      {
+        "place": "Alpes y Europa",
+        "text": "Ternera y pollo suizos, pot-au-feu, foie gras, tagliatelle al eneldo, strudel, Ovomaltina, speculoos."
+      },
+      {
+        "place": "Y más allá",
+        "text": "Tandoori, chimichurri, guacamole: la carta viaja también a la India y a las Américas."
+      }
+    ],
+    "crossingsTitle": "Encuentros <em>en el plato</em>",
+    "crossingsLead": "El gesto del chef: reunir dos mundos en un mismo plato. Seis platos de la carta para entenderlo.",
+    "crossings": [
+      {
+        "dish": "Berenjena asada, salsa teriyaki, sobrasada de Mallorca IGP, queso manchego",
+        "tags": "Japón · Mallorca · La Mancha",
+        "text": "El lacado agridulce del teriyaki, el carácter de la sobrasada mallorquina y el manchego: tres terruños sobre una berenjena asada."
+      },
+      {
+        "dish": "Tosta crujiente, tartar de atún, guacamole japonés, nori",
+        "tags": "España · Japón · México",
+        "text": "El formato de la tapa, el tartar y el nori de Japón, el aguacate de México: un bocado que resume el espíritu de la casa."
+      },
+      {
+        "dish": "Paella de carrillera de ternera y setas",
+        "tags": "España",
+        "text": "El arroz, pilar de la casa, se declina en tres paellas — entre ellas esta, con carrillera de ternera guisada a fuego lento."
+      },
+      {
+        "dish": "Rendang, curry indonesio de ternera, arroz jazmín",
+        "tags": "Indonesia",
+        "text": "Un gran clásico indonesio, guiño a las raíces balinesas del chef, servido con arroz jazmín."
+      },
+      {
+        "dish": "Churros, salsa de Ovomaltina y almendras",
+        "tags": "Madrid · Suiza",
+        "text": "El churro madrileño mojado en Ovomaltina, un icono suizo: Madrid se encuentra con los Alpes hasta en el postre."
+      },
+      {
+        "dish": "Jhonny’s Apple Strudel, gyozas de manzana asada",
+        "tags": "Alpes · Japón",
+        "text": "El strudel de manzana de los Alpes, plegado como un gyoza, con helado de vainilla y canela."
       }
     ]
   },

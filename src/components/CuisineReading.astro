@@ -1,0 +1,64 @@
+---
+// Lecture de la carte du chef : chiffres clés, horizons et « rencontres dans l'assiette ».
+// Tous les contenus viennent de story.json > cuisine (éditables dans l'admin) et
+// reprennent uniquement les intitulés de la carte officielle.
+import { getLang } from '../i18n';
+import { getStory } from '../i18n/data';
+
+interface Props {
+  show?: Array<'text' | 'facts' | 'horizons' | 'crossings'>;
+}
+const { show = ['text', 'facts', 'horizons', 'crossings'] } = Astro.props;
+const lang = getLang(Astro.url);
+const c = getStory(lang).cuisine as any;
+const L = {
+  fr: { facts: 'La carte en chiffres', menu: 'Sur la carte' },
+  en: { facts: 'The menu in figures', menu: 'On the menu' },
+  es: { facts: 'La carta en cifras', menu: 'En la carta' },
+}[lang];
+---
+{(show.includes('text') || show.includes('facts')) && (
+  <div class="cr-intro">
+    {show.includes('text') && <p class="cr-text" data-reveal>{c.text}</p>}
+    {show.includes('facts') && c.facts?.length > 0 && (
+      <dl class="cr-facts" aria-label={L.facts} data-reveal>
+        {c.facts.map((f: any) => (
+          <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+        ))}
+      </dl>
+    )}
+  </div>
+)}
+
+{show.includes('horizons') && c.horizons?.length > 0 && (
+  <div class="cr-block">
+    <h3 class="cr-title" data-reveal set:html={c.horizonsTitle} />
+    <ul class="cr-horizons">
+      {c.horizons.map((h: any, i: number) => (
+        <li data-reveal style={`--d:${i * 0.08}s`}>
+          <span class="cr-num">{String(i + 1).padStart(2, '0')}</span>
+          <strong>{h.place}</strong>
+          <p>{h.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+{show.includes('crossings') && c.crossings?.length > 0 && (
+  <div class="cr-block">
+    <div class="cr-cross-head">
+      <h3 class="cr-title" data-reveal set:html={c.crossingsTitle} />
+      {c.crossingsLead && <p data-reveal>{c.crossingsLead}</p>}
+    </div>
+    <ol class="cr-crossings">
+      {c.crossings.map((x: any, i: number) => (
+        <li data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+          <span class="cr-tags">{x.tags}</span>
+          <h4>{x.dish}</h4>
+          <p>{x.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}

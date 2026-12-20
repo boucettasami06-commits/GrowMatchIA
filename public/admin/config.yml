@@ -218,6 +218,12 @@ collections:
               - { name: lead, label: Chapeau, widget: text }
               - { name: text, label: Texte, widget: text }
               - { name: origins, label: Origines, widget: list, fields: [ { name: place, label: Lieu, widget: string }, { name: text, label: Texte, widget: string } ] }
+              - { name: facts, label: "La carte en chiffres", widget: list, required: false, fields: [ { name: value, label: Chiffre, widget: string }, { name: label, label: Légende, widget: string } ] }
+              - { name: horizonsTitle, label: "Titre « horizons » (<em> pour l'italique)", widget: string, required: false }
+              - { name: horizons, label: Horizons de la carte, widget: list, required: false, fields: [ { name: place, label: Horizon, widget: string }, { name: text, label: Plats, widget: text } ] }
+              - { name: crossingsTitle, label: "Titre « rencontres »", widget: string, required: false }
+              - { name: crossingsLead, label: "Chapeau « rencontres »", widget: text, required: false }
+              - { name: crossings, label: "Rencontres dans l'assiette (plats de la carte)", widget: list, required: false, fields: [ { name: dish, label: "Plat (intitulé de la carte)", widget: string }, { name: tags, label: "Origines (ex. Japon · Majorque)", widget: string }, { name: text, label: Texte, widget: text } ] }
           - name: eva
             label: Eva Morella & les vins
             widget: object

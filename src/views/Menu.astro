@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Img from '../components/Img.astro';
+import CuisineReading from '../components/CuisineReading.astro';
 import Icon from '../components/Icon.astro';
 import { getLang, r } from '../i18n';
 import { getSite, getStory, getMenu } from '../i18n/data';
@@ -26,6 +27,7 @@ const T = {
     allergensTitle: 'Allergènes & origines', pricesIn: 'Prix en', aside: 'Illustrations et informations',
     wines: 'Les vins', evaSelection: 'La sélection d’Eva', download: 'Télécharger',
     pdfNote: '',
+    reading: 'Lire la carte', crossings: 'Les rencontres dans l’assiette',
   },
   en: {
     title: 'Menu — Mediterranean & Asia | Madriz Bistro, Crans-Montana',
@@ -36,6 +38,7 @@ const T = {
     allergensTitle: 'Allergens & origins', pricesIn: 'Prices in', aside: 'Pictures and information',
     wines: 'Wines', evaSelection: 'Eva’s selection', download: 'Download',
     pdfNote: 'The PDF menu is in French and English.',
+    reading: 'Reading the menu', crossings: 'Encounters on the plate',
   },
   es: {
     title: 'La carta — Mediterráneo y Asia | Madriz Bistro, Crans-Montana',
@@ -46,6 +49,7 @@ const T = {
     allergensTitle: 'Alérgenos y orígenes', pricesIn: 'Precios en', aside: 'Imágenes e información',
     wines: 'Los vinos', evaSelection: 'La selección de Eva', download: 'Descargar',
     pdfNote: 'La carta en PDF está en francés e inglés.',
+    reading: 'Leer la carta', crossings: 'Los encuentros en el plato',
   },
 }[lang];
 
@@ -81,6 +85,12 @@ const menuLd = {
         <a href="#allergenes">{T.allergensNav}</a>
       </div>
     </nav>
+
+    <section class="wrap menu-reading" aria-labelledby="menu-reading-title">
+      <span class="eyebrow" id="menu-reading-title">{T.reading}</span>
+      <CuisineReading show={['text', 'facts', 'horizons']} />
+      <p class="menu-reading-more" data-reveal><a class="link-line" href={`${r('home', lang)}#cuisine`}>{T.crossings}</a></p>
+    </section>
 
     <div class="wrap menu-cols" style="padding-bottom:var(--section)">
       <div>
