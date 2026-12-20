@@ -35,7 +35,7 @@ const T = {
     noteText: 'L’œillet rouge, emblème de Madrid, fleurit sur les tables. Les lumières sont basses, le bois omniprésent, la table toujours généreuse.',
     terraceEyebrow: 'La terrasse', terraceTitle: 'Face à l’étang Grenon.',
     terraceText: 'L’été au soleil, l’hiver sous les plaids et les fourrures : la terrasse de Madriz offre une vue imprenable sur l’étang Grenon et les lettres de Crans-Montana.',
-    visit: 'Visiter le restaurant', wines: 'Les vins', winesTitle: 'Le vin, <em>une autre façon</em> de raconter une histoire.', meetEva: 'Rencontrer Eva',
+    visit: 'Visiter le restaurant', wines: 'Les vins', winesTitle: 'Le vin, <em>une autre façon</em> de raconter une histoire.', meetEva: 'Rencontrer Eva', evaEyebrow: 'Eva Morella · Les vins', evaRole: 'Épouse du chef Jhonny Setjo et co-fondatrice de Madriz · salle & vins',
     gallery: 'Galerie', galleryTitle: 'Instants <em>Madriz</em>', allGallery: 'Toute la galerie',
     lieuTitle: 'Au bord de <em>l’étang Grenon.</em>',
     lieuText: 'Au cœur de Crans-Montana, tout près de l’étang Grenon et des grandes lettres de la station, face aux sommets des Alpes valaisannes.',
@@ -58,7 +58,7 @@ const T = {
     noteText: 'The red carnation, emblem of Madrid, blooms on every table. The lights are low, wood is everywhere, and the table is always generous.',
     terraceEyebrow: 'The terrace', terraceTitle: 'Facing the Étang Grenon.',
     terraceText: 'In the sun in summer, under throws and furs in winter: the Madriz terrace offers a stunning view of the Étang Grenon and the Crans-Montana letters.',
-    visit: 'Visit the restaurant', wines: 'Wines', winesTitle: 'Wine, <em>another way</em> of telling a story.', meetEva: 'Meet Eva',
+    visit: 'Visit the restaurant', wines: 'Wines', winesTitle: 'Wine, <em>another way</em> of telling a story.', meetEva: 'Meet Eva', evaEyebrow: 'Eva Morella · Wines', evaRole: 'Wife of chef Jhonny Setjo and co-founder of Madriz · dining room & wines',
     gallery: 'Gallery', galleryTitle: 'Madriz <em>moments</em>', allGallery: 'Full gallery',
     lieuTitle: 'Beside <em>the Étang Grenon.</em>',
     lieuText: 'In the heart of Crans-Montana, close to the Étang Grenon and the resort’s giant letters, facing the peaks of the Valais Alps.',
@@ -81,7 +81,7 @@ const T = {
     noteText: 'El clavel rojo, emblema de Madrid, florece en las mesas. Las luces son tenues, la madera lo llena todo y la mesa siempre es generosa.',
     terraceEyebrow: 'La terraza', terraceTitle: 'Frente al lago Grenon.',
     terraceText: 'Al sol en verano, bajo mantas y pieles en invierno: la terraza de Madriz ofrece unas vistas inmejorables al lago Grenon y a las letras de Crans-Montana.',
-    visit: 'Visitar el restaurante', wines: 'Los vinos', winesTitle: 'El vino, <em>otra manera</em> de contar una historia.', meetEva: 'Conocer a Eva',
+    visit: 'Visitar el restaurante', wines: 'Los vinos', winesTitle: 'El vino, <em>otra manera</em> de contar una historia.', meetEva: 'Conocer a Eva', evaEyebrow: 'Eva Morella · Los vinos', evaRole: 'Esposa del chef Jhonny Setjo y cofundadora de Madriz · sala y vinos',
     gallery: 'Galería', galleryTitle: 'Instantes <em>Madriz</em>', allGallery: 'Toda la galería',
     lieuTitle: 'A orillas <em>del lago Grenon.</em>',
     lieuText: 'En el corazón de Crans-Montana, muy cerca del lago Grenon y de las grandes letras de la estación, frente a las cumbres de los Alpes del Valais.',
@@ -282,59 +282,19 @@ const mosaic = [
     </div>
   </section>
 
-  <!-- ================= 05 · LE RESTAURANT ================= -->
-  <section class="section resto" id="restaurant" aria-labelledby="resto-title">
-    <div class="wrap">
-      <div class="section-index"><span class="eyebrow">{T.restoEyebrow}</span><span class="num">05</span></div>
-      <div class="resto-head">
-        <h2 id="resto-title" data-split data-reveal="fade" set:html={T.restoTitle} />
-        <p data-reveal>{T.restoText}</p>
-      </div>
-      <div class="resto-grid">
-        <div class="resto-video" data-reveal="image">
-          <video data-ambient muted loop playsinline preload="none" poster="/video/madriz-espaces-poster.webp" aria-label={u.video.label}>
-            <source src="/video/madriz-espaces-720.mp4" type="video/mp4" />
-          </video>
-          <button class="video-toggle" type="button" aria-label={u.video.toggle} aria-pressed="false" data-video-toggle>
-            <Icon name="pause" class="i-pause" /><Icon name="play" class="i-play" />
-          </button>
-        </div>
-        <div class="resto-main">
-          <div class="ratio" style="overflow:hidden"><Img src="restaurant-interieur/salle-bar-poutres" sizes="(max-width: 900px) 100vw, 62vw" reveal delay={0.1} /></div>
-          <p class="caption"><span class="n">i.</span>{T.restoCaption}</p>
-        </div>
-        <div class="resto-details">
-          <div><div class="ratio"><Img src="restaurant-interieur/oeillets-vase-video" sizes="(max-width: 900px) 48vw, 20vw" reveal /></div></div>
-          <div class="d2"><div class="ratio"><Img src="restaurant-interieur/table-bois-sculpte" sizes="(max-width: 900px) 48vw, 20vw" reveal delay={0.15} /></div></div>
-          <div class="resto-note" data-reveal>
-            <h3>{T.noteTitle}</h3>
-            <p>{T.noteText}</p>
-          </div>
-        </div>
-      </div>
-      <div class="resto-terrace">
-        <div data-reveal>
-          <span class="eyebrow">{T.terraceEyebrow}</span>
-          <h3>{T.terraceTitle}</h3>
-          <p>{T.terraceText}</p>
-          <p style="margin-top:2rem"><a class="link-line" href={r('restaurant', lang)}>{T.visit}</a></p>
-        </div>
-        <div class="ratio"><Img src="restaurant-exterieur/terrasse-ete" sizes="(max-width: 900px) 100vw, 55vw" reveal position="50% 60%" /></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 06 · VINS ================= -->
+  <!-- ================= 05 · EVA MORELLA ================= -->
   <section class="section theme-walnut vins" id="vins" aria-labelledby="vins-title">
     <div class="motif" aria-hidden="true"></div>
     <div class="wrap" style="position:relative">
-      <div class="section-index"><span class="eyebrow">{eva.name} · {T.wines}</span><span class="num">06</span></div>
+      <div class="section-index"><span class="eyebrow">{T.evaEyebrow}</span><span class="num">05</span></div>
       <div class="vins-layout">
         <div class="vins-media">
           <div class="ratio"><Img src="vins-et-champagnes/vega-sicilia-unico-2009-service" sizes="(max-width: 900px) 72vw, 36vw" reveal /></div>
         </div>
         <div class="vins-copy">
-          <h2 id="vins-title" data-split data-reveal="fade" set:html={T.winesTitle} />
+          <h2 class="chef-name eva-name" id="vins-title" data-split data-reveal="fade"><span>Eva</span> <span>Morella</span></h2>
+          <p class="eva-role" data-reveal>{T.evaRole}</p>
+          <h3 class="title-m eva-title" data-reveal set:html={T.winesTitle} />
           <p class="lead" data-reveal>{eva.lead}</p>
           <p data-reveal>{eva.paragraphs[0]}</p>
           <ul class="milestones">
@@ -347,6 +307,22 @@ const mosaic = [
         {eva.wine.regions.map((r, i) => (
           <div data-reveal style={`--d:${i * 0.1}s`}><span class="r-n">0{i + 1}</span><h3>{r.name}</h3><p>{r.text}</p></div>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 · LE RESTAURANT ================= -->
+  <section class="section resto" id="restaurant" aria-labelledby="resto-title">
+    <div class="wrap">
+      <div class="section-index"><span class="eyebrow">{T.restoEyebrow}</span><span class="num">06</span></div>
+      <div class="resto-terrace">
+        <div data-reveal>
+          <span class="eyebrow">{T.terraceEyebrow}</span>
+          <h3>{T.terraceTitle}</h3>
+          <p>{T.terraceText}</p>
+          <p style="margin-top:2rem"><a class="link-line" href={r('restaurant', lang)}>{T.visit}</a></p>
+        </div>
+        <div class="ratio"><Img src="restaurant-exterieur/terrasse-ete" sizes="(max-width: 900px) 100vw, 55vw" reveal position="50% 60%" /></div>
       </div>
     </div>
   </section>

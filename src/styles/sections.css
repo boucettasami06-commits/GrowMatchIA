@@ -544,3 +544,9 @@
   .sc-thumb { width: 64px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .sc-slide, .sc-link img { transition: none; } }
+
+/* Accueil : Eva Morella (à la place de l'ancien bloc « salle ») */
+.vins .eva-name { font-size: clamp(3.6rem, 8vw, 8rem); margin: 0.6rem 0 1.2rem; }
+.vins .eva-role { font-size: var(--fs-label); letter-spacing: 0.24em; text-transform: uppercase; color: var(--laiton-2); margin: 0 0 2rem; max-width: 34rem; line-height: 1.8; }
+.vins .eva-title { margin: 0 0 1.4rem; }
+.resto .section-index + .resto-terrace { margin-top: 0; }
