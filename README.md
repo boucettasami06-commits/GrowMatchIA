@@ -29,6 +29,7 @@ Le site existe en **trois langues** : le français reste à la racine (adresses 
 |---|---|---|---|---|
 | Accueil | `/` | `/en/` | `/es/` | `src/views/Home.astro` |
 | Notre histoire (maison, chef, Eva) | `/about-us/` | `/en/about-us/` | `/es/sobre-nosotros/` | `src/views/About.astro` |
+| Portrait d’Eva Morella (nouvelle page) | `/eva-morella/` | `/en/eva-morella/` | `/es/eva-morella/` | `src/views/Eva.astro` |
 | Le restaurant | `/restaurant-crans-montana/` | `/en/restaurant-crans-montana/` | `/es/restaurante-crans-montana/` | `src/views/Restaurant.astro` |
 | La carte + PDF | `/menu/` | `/en/menu/` | `/es/carta/` | `src/views/Menu.astro` |
 | Galerie (nouvelle page) | `/galerie/` | `/en/gallery/` | `/es/galeria/` | `src/views/Gallery.astro` |
@@ -176,4 +177,5 @@ Ces éléments n'ont pas pu être vérifiés par une source publique et ont ét�
 4. **Droits photo** : voir les lignes « À confirmer » de `PHOTO_SOURCES.md` (photographes à créditer, images retouchées, aquarelles).
 5. **Allergènes** : trois mentions étaient annotées « à vérifier » dans le PDF officiel de la carte ; elles ont été omises du site en attendant confirmation.
 6. **Traductions** : les textes anglais et espagnols ont été rédigés à partir des textes français validés ; à faire relire par l'équipe (Eva et Jhonny sont hispanophones). Les citations de presse traduites sont signalées comme telles. Le PDF de la carte reste en français et en anglais.
-7. **Lien téléphone de l'ancien site** : il appelait `+41 77 22 69 98 65` (un chiffre en trop). Le nouveau site utilise `+41 77 269 98 65`.
+7. **Portrait d’Eva** : dates et intitulés du parcours (cave à Sant Celoni 2002–2008, Bollinger 2010–2015, Best Beverage à partir de 2015) repris de son profil LinkedIn public ; à faire relire par Eva. La mention « épouse du chef » vient du restaurant.
+8. **Lien téléphone de l'ancien site** : il appelait `+41 77 22 69 98 65` (un chiffre en trop). Le nouveau site utilise `+41 77 269 98 65`.

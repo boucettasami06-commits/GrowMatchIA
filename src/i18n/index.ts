@@ -20,6 +20,7 @@ export function getLang(url: URL | string): Lang {
 export const ROUTES = {
   home: { fr: '/', en: '/en/', es: '/es/' },
   about: { fr: '/about-us/', en: '/en/about-us/', es: '/es/sobre-nosotros/' },
+  eva: { fr: '/eva-morella/', en: '/en/eva-morella/', es: '/es/eva-morella/' },
   restaurant: { fr: '/restaurant-crans-montana/', en: '/en/restaurant-crans-montana/', es: '/es/restaurante-crans-montana/' },
   menu: { fr: '/menu/', en: '/en/menu/', es: '/es/carta/' },
   gallery: { fr: '/galerie/', en: '/en/gallery/', es: '/es/galeria/' },
@@ -47,6 +48,7 @@ export function isSection(pathname: string, key: RouteKey): boolean {
   const alt = alternates(pathname);
   if (!alt) return false;
   if (alt === ROUTES[key]) return true;
+  if (key === 'about' && alt === ROUTES.eva) return true;
   return key === 'press' && /post-\d+\/$/.test(pathname);
 }
 

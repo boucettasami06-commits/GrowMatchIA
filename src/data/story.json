@@ -178,7 +178,7 @@
       "Passionnée par le vin, la gastronomie et l’art de recevoir, Eva Morella a construit son parcours autour du goût, des rencontres et du partage.",
       "Après plusieurs années dans le marketing et la communication, elle évolue dans l’univers du champagne, notamment auprès de la prestigieuse Maison Bollinger, dont elle accompagne l’image et la communication en Espagne.",
       "Son expérience l’amène également à collaborer avec le Guide Repsol en tant qu’inspectrice gastronomique à Barcelone et en Catalogne — une aventure qui affine son regard sur la cuisine, les produits et l’expérience à table.",
-      "En salle, elle cultive un accueil chaleureux, spontané et attentif, où chacun doit se sentir comme chez soi, aux côtés de son « partner in crime », le chef Jhonny Setjo."
+      "En salle, elle cultive un accueil chaleureux, spontané et attentif, où chacun doit se sentir comme chez soi, aux côtés de son mari et « partner in crime », le chef Jhonny Setjo."
     ],
     "milestones": [
       {
@@ -214,7 +214,93 @@
     },
     "sources": [
       "restaurantmadriz.com — Notre histoire",
-      "Profil LinkedIn public d’Eva Morella (Marketing Manager Champagne Bollinger, Espagne)"
-    ]
+      "Profil LinkedIn public d’Eva Morella (Marketing Manager Champagne Bollinger, Espagne)",
+      "Profil LinkedIn public d’Eva Morella",
+      "Épouse du chef : information fournie par le restaurant"
+    ],
+    "profile": {
+      "eyebrow": "Portrait",
+      "heroTitle": "Eva <em>Morella</em>",
+      "lead": "Sommelière, co-fondatrice de Madriz et épouse du chef Jhonny Setjo. Une vie consacrée au vin, aux champagnes et à l’art de recevoir, de la Catalogne aux Alpes.",
+      "intro": [
+        "Le vin, sa passion ; la gastronomie, sa dévotion. Eva Morella a construit son parcours autour du goût, des rencontres et du partage : derrière le comptoir d’une cave, dans l’univers des grandes maisons de Champagne, puis à table, comme inspectrice gastronomique.",
+        "Grande connaisseuse des vins espagnols, elle compose aujourd’hui la carte des vins de Madriz, la maison qu’elle a fondée à Crans-Montana avec son mari, le chef Jhonny Setjo — son « partner in crime ».",
+        "En salle, elle cultive un accueil chaleureux, spontané et attentif, où chacun doit se sentir comme chez soi."
+      ],
+      "career": [
+        {
+          "place": "Sant Celoni · Catalogne",
+          "period": "2002 – 2008",
+          "title": "Cave & épicerie fine",
+          "text": "Copropriétaire d’une cave et épicerie fine, elle y défend des domaines d’exception et organise des dégustations privées, en petit comité.",
+          "sources": [
+            "Profil LinkedIn public d’Eva Morella (informations déclarées par elle-même)"
+          ]
+        },
+        {
+          "place": "Espagne",
+          "period": "2010 – 2015",
+          "title": "Champagne Bollinger",
+          "text": "Responsable marketing de Champagne Bollinger en Espagne, auprès de l’importateur de la maison, elle accompagne l’image et la communication de l’une des plus prestigieuses maisons de Champagne.",
+          "about": "Fondée en 1829 à Aÿ, Bollinger est l’une des rares grandes maisons de Champagne restées indépendantes et familiales. Ses cuvées, à dominante de pinot noir, sont réputées pour leur ampleur et leur profondeur.",
+          "sources": [
+            "Profil LinkedIn public d’Eva Morella (informations déclarées par elle-même)",
+            "Ancien site restaurantmadriz.com — Notre histoire",
+            "champagne-bollinger.com — The House (fondation le 6 février 1829)"
+          ]
+        },
+        {
+          "place": "Espagne",
+          "period": "À partir de 2015",
+          "title": "Charles Heidsieck & Biondi Santi",
+          "text": "Copropriétaire et responsable marketing de Best Beverage, importateur en Espagne des champagnes Charles Heidsieck et des vins toscans de Biondi Santi.",
+          "about": "Charles Heidsieck est une maison de Champagne fondée à Reims en 1851. Biondi Santi, domaine de la Tenuta Greppo à Montalcino, est la famille à l’origine du Brunello di Montalcino.",
+          "sources": [
+            "Profil LinkedIn public d’Eva Morella (informations déclarées par elle-même)",
+            "proveedores.com — Best Beverage, Granollers : importateur de Charles Heidsieck et Biondi Santi (Tenuta Greppo)"
+          ]
+        },
+        {
+          "place": "Barcelone · Catalogne",
+          "period": "",
+          "title": "Guide Repsol",
+          "text": "Inspectrice gastronomique pour le Guide Repsol à Barcelone et en Catalogne : une expérience qui affine son regard sur la cuisine, les produits et l’expérience à table.",
+          "about": "Le Guide Repsol est le grand guide gastronomique espagnol ; ses « Soles » distinguent les meilleures tables du pays.",
+          "sources": [
+            "Ancien site restaurantmadriz.com — Notre histoire"
+          ]
+        },
+        {
+          "place": "Crans-Montana",
+          "period": "Août 2024",
+          "title": "Madriz Bistro",
+          "text": "Avec Jhonny Setjo, elle ouvre Madriz au bord de l’étang Grenon. Elle y dirige la salle et compose la carte des vins.",
+          "sources": [
+            "Gault&Millau, 14/09/2024",
+            "Information fournie par le restaurant"
+          ]
+        }
+      ],
+      "spain": {
+        "eyebrow": "Sa spécialité",
+        "title": "Les vins <em>d’Espagne.</em>",
+        "text": "Grande connaisseuse des vins espagnols, Eva fait voyager la table de Madriz à travers les terroirs de la péninsule : des appellations historiques aux vignerons à découvrir, jusqu’aux grands formats. Une sélection qu’elle aime raconter à table, verre en main.",
+        "pointsTitle": "Trois regards sur le vin",
+        "points": [
+          {
+            "word": "Le terrain",
+            "text": "Des années de cave et de dégustations, au plus près des domaines et des clients."
+          },
+          {
+            "word": "Les grandes maisons",
+            "text": "Bollinger, Charles Heidsieck, Biondi Santi : l’exigence des plus beaux noms du vin."
+          },
+          {
+            "word": "Le regard critique",
+            "text": "L’œil de l’inspectrice gastronomique, attentif à chaque détail de l’expérience à table."
+          }
+        ]
+      }
+    }
   }
 }

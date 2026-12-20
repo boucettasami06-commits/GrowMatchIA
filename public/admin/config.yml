@@ -230,6 +230,34 @@ collections:
               - { name: milestones, label: Repères, widget: list, fields: [ { name: label, label: Intitulé, widget: string }, { name: text, label: Texte, widget: string } ] }
               - { name: wine, label: La carte des vins, widget: object, fields: [ { name: title, label: Titre, widget: string }, { name: text, label: Texte, widget: text }, { name: regions, label: Régions, widget: list, fields: [ { name: name, label: Région, widget: string }, { name: text, label: Texte, widget: string } ] } ] }
               - { name: sources, label: Sources (interne), widget: list, required: false }
+              - name: profile
+                label: "Page « Portrait d’Eva » (/eva-morella/)"
+                widget: object
+                fields:
+                  - { name: eyebrow, label: Surtitre, widget: string }
+                  - { name: heroTitle, label: "Titre (HTML simple, ex. Eva <em>Morella</em>)", widget: string }
+                  - { name: lead, label: Chapeau, widget: text }
+                  - { name: intro, label: Présentation, widget: list, field: { name: p, label: Paragraphe, widget: text } }
+                  - name: career
+                    label: Parcours
+                    widget: list
+                    summary: "{{fields.period}} — {{fields.title}}"
+                    fields:
+                      - { name: place, label: Lieu, widget: string }
+                      - { name: period, label: "Période (laisser vide si inconnue)", widget: string, required: false }
+                      - { name: title, label: Titre, widget: string }
+                      - { name: text, label: Texte, widget: text }
+                      - { name: about, label: "Description de la maison (facultatif)", widget: text, required: false }
+                      - { name: sources, label: Sources (interne), widget: list, required: false }
+                  - name: spain
+                    label: Les vins d’Espagne
+                    widget: object
+                    fields:
+                      - { name: eyebrow, label: Surtitre, widget: string }
+                      - { name: title, label: "Titre (HTML simple)", widget: string }
+                      - { name: text, label: Texte, widget: text }
+                      - { name: pointsTitle, label: Titre des points, widget: string }
+                      - { name: points, label: Points, widget: list, fields: [ { name: word, label: Mot, widget: string }, { name: text, label: Texte, widget: string } ] }
 
       - name: story_en
         label: "🇬🇧 English — Maison, chef, philosophie, cuisine, Eva"

@@ -178,7 +178,7 @@
       "Passionate about wine, food and the art of hospitality, Eva Morella has built her career around taste, encounters and sharing.",
       "After several years in marketing and communications, she moved into the world of champagne, notably with the prestigious house of Bollinger, whose image and communications she supported in Spain.",
       "Her experience also led her to work with the Guía Repsol as a restaurant inspector in Barcelona and Catalonia — an adventure that sharpened her eye for cooking, produce and the dining experience.",
-      "In the dining room she cultivates a warm, spontaneous and attentive welcome, where everyone should feel at home, alongside her “partner in crime”, chef Jhonny Setjo."
+      "In the dining room she cultivates a warm, spontaneous and attentive welcome, where everyone should feel at home, alongside her husband and “partner in crime”, chef Jhonny Setjo."
     ],
     "milestones": [
       {
@@ -214,7 +214,93 @@
     },
     "sources": [
       "restaurantmadriz.com — Notre histoire",
-      "Profil LinkedIn public d’Eva Morella (Marketing Manager Champagne Bollinger, Espagne)"
-    ]
+      "Profil LinkedIn public d’Eva Morella (Marketing Manager Champagne Bollinger, Espagne)",
+      "Profil LinkedIn public d’Eva Morella",
+      "Épouse du chef : information fournie par le restaurant"
+    ],
+    "profile": {
+      "eyebrow": "Portrait",
+      "heroTitle": "Eva <em>Morella</em>",
+      "lead": "Sommelier, co-founder of Madriz and wife of chef Jhonny Setjo. A life devoted to wine, champagne and the art of hospitality, from Catalonia to the Alps.",
+      "intro": [
+        "Wine is her passion; gastronomy, her devotion. Eva Morella has built her career around taste, encounters and sharing: behind the counter of a wine shop, in the world of the great Champagne houses, then at the table as a restaurant inspector.",
+        "A true connoisseur of Spanish wines, she now curates the wine list at Madriz, the house she founded in Crans-Montana with her husband, chef Jhonny Setjo — her “partner in crime”.",
+        "In the dining room she offers a warm, spontaneous and attentive welcome, where everyone should feel at home."
+      ],
+      "career": [
+        {
+          "place": "Sant Celoni · Catalonia",
+          "period": "2002 – 2008",
+          "title": "Wine shop & delicatessen",
+          "text": "As co-owner of a wine shop and delicatessen, she championed exceptional estates and hosted private tastings for small groups.",
+          "sources": [
+            "Profil LinkedIn public d’Eva Morella (informations déclarées par elle-même)"
+          ]
+        },
+        {
+          "place": "Spain",
+          "period": "2010 – 2015",
+          "title": "Champagne Bollinger",
+          "text": "As marketing manager for Champagne Bollinger in Spain, working with the house’s importer, she looked after the image and communication of one of the most prestigious Champagne houses.",
+          "about": "Founded in Aÿ in 1829, Bollinger is one of the few great Champagne houses still independent and family-run. Its pinot noir–led cuvées are renowned for their richness and depth.",
+          "sources": [
+            "Profil LinkedIn public d’Eva Morella (informations déclarées par elle-même)",
+            "Ancien site restaurantmadriz.com — Notre histoire",
+            "champagne-bollinger.com — The House (fondation le 6 février 1829)"
+          ]
+        },
+        {
+          "place": "Spain",
+          "period": "From 2015",
+          "title": "Charles Heidsieck & Biondi Santi",
+          "text": "Co-owner and marketing manager of Best Beverage, the Spanish importer of Charles Heidsieck champagnes and the Tuscan wines of Biondi Santi.",
+          "about": "Charles Heidsieck is a Champagne house founded in Reims in 1851. Biondi Santi, of the Tenuta Greppo estate in Montalcino, is the family behind the creation of Brunello di Montalcino.",
+          "sources": [
+            "Profil LinkedIn public d’Eva Morella (informations déclarées par elle-même)",
+            "proveedores.com — Best Beverage, Granollers : importateur de Charles Heidsieck et Biondi Santi (Tenuta Greppo)"
+          ]
+        },
+        {
+          "place": "Barcelona · Catalonia",
+          "period": "",
+          "title": "Repsol Guide",
+          "text": "Restaurant inspector for the Repsol Guide in Barcelona and Catalonia: an experience that sharpened her eye for cooking, produce and the whole dining experience.",
+          "about": "The Repsol Guide is Spain’s leading restaurant guide; its “Soles” (suns) single out the country’s finest tables.",
+          "sources": [
+            "Ancien site restaurantmadriz.com — Notre histoire"
+          ]
+        },
+        {
+          "place": "Crans-Montana",
+          "period": "August 2024",
+          "title": "Madriz Bistro",
+          "text": "With Jhonny Setjo, she opened Madriz beside the Étang Grenon, where she runs the dining room and curates the wine list.",
+          "sources": [
+            "Gault&Millau, 14/09/2024",
+            "Information fournie par le restaurant"
+          ]
+        }
+      ],
+      "spain": {
+        "eyebrow": "Her speciality",
+        "title": "The wines <em>of Spain.</em>",
+        "text": "A true connoisseur of Spanish wines, Eva takes the Madriz table on a journey through the terroirs of the peninsula: from historic appellations to winemakers worth discovering, all the way to large formats. A selection she loves to share at the table, glass in hand.",
+        "pointsTitle": "Three perspectives on wine",
+        "points": [
+          {
+            "word": "The ground",
+            "text": "Years in a wine shop and at tastings, close to the estates and to customers."
+          },
+          {
+            "word": "The great houses",
+            "text": "Bollinger, Charles Heidsieck, Biondi Santi: the standards of the finest names in wine."
+          },
+          {
+            "word": "The critic’s eye",
+            "text": "The eye of a restaurant inspector, attentive to every detail of the dining experience."
+          }
+        ]
+      }
+    }
   }
 }

@@ -12,6 +12,7 @@ const fr = {
   langSwitch: 'Choisir la langue',
   nav: {
     about: 'Notre histoire',
+    eva: 'Eva Morella',
     restaurant: 'Le restaurant',
     menu: 'La carte',
     gallery: 'Galerie',
@@ -70,6 +71,7 @@ const en: Dict = {
   langSwitch: 'Choose language',
   nav: {
     about: 'Our story',
+    eva: 'Eva Morella',
     restaurant: 'The restaurant',
     menu: 'Menu',
     gallery: 'Gallery',
@@ -126,6 +128,7 @@ const es: Dict = {
   langSwitch: 'Elegir idioma',
   nav: {
     about: 'Nuestra historia',
+    eva: 'Eva Morella',
     restaurant: 'El restaurante',
     menu: 'La carta',
     gallery: 'Galería',

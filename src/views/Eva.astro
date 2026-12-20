@@ -1,0 +1,135 @@
+---
+// Portrait d'Eva Morella : /eva-morella/ (EN /en/eva-morella/, ES /es/eva-morella/)
+// Contenu : src/data/story.json → eva.profile (et ses traductions dans src/data/en, src/data/es)
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import { getLang, r } from '../i18n';
+import { getSite, getStory } from '../i18n/data';
+import { ui } from '../i18n/ui';
+import { imgUrl, meta as photoMeta } from '../lib/img';
+
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const u = ui(lang);
+const meta = (k: string) => photoMeta(k, lang);
+const { eva } = getStory(lang);
+const p = eva.profile;
+
+const T = {
+  fr: {
+    title: 'Eva Morella — Sommelière et co-fondatrice | Madriz Bistro, Crans-Montana',
+    description: 'Portrait d’Eva Morella, sommelière et co-fondatrice de Madriz Bistro à Crans-Montana : Champagne Bollinger, Charles Heidsieck, Guide Repsol, et une grande connaissance des vins espagnols.',
+    career: 'Parcours', careerTitle: 'Du comptoir <em>aux grandes maisons.</em>', careerAria: 'Parcours d’Eva Morella',
+    house: 'La maison', follow: 'Suivre Eva sur Instagram', menu: 'Découvrir la carte', story: 'Notre histoire',
+    together: 'Jhonny & Eva',
+  },
+  en: {
+    title: 'Eva Morella — Sommelier and co-founder | Madriz Bistro, Crans-Montana',
+    description: 'Portrait of Eva Morella, sommelier and co-founder of Madriz Bistro in Crans-Montana: Champagne Bollinger, Charles Heidsieck, the Repsol Guide, and deep knowledge of Spanish wines.',
+    career: 'Career', careerTitle: 'From the wine shop <em>to the great houses.</em>', careerAria: 'Eva Morella’s career',
+    house: 'The house', follow: 'Follow Eva on Instagram', menu: 'Discover the menu', story: 'Our story',
+    together: 'Jhonny & Eva',
+  },
+  es: {
+    title: 'Eva Morella — Sumiller y cofundadora | Madriz Bistro, Crans-Montana',
+    description: 'Retrato de Eva Morella, sumiller y cofundadora de Madriz Bistro en Crans-Montana: Champagne Bollinger, Charles Heidsieck, la Guía Repsol y un gran conocimiento de los vinos españoles.',
+    career: 'Trayectoria', careerTitle: 'De la vinoteca <em>a las grandes casas.</em>', careerAria: 'Trayectoria de Eva Morella',
+    house: 'La casa', follow: 'Seguir a Eva en Instagram', menu: 'Descubrir la carta', story: 'Nuestra historia',
+    together: 'Jhonny y Eva',
+  },
+}[lang];
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Eva Morella',
+  jobTitle: u.founderEva,
+  worksFor: { '@id': `${site.url}/#restaurant` },
+  image: new URL(imgUrl('eva-morella/eva-morella-portrait', 1200), site.url).href,
+  sameAs: [site.social.evaInstagram],
+  knowsAbout: ['Wine', 'Champagne', 'Spanish wine'],
+};
+const wineImg = 'vins-et-champagnes/vega-sicilia-unico-2009-service';
+const duoImg = 'restaurant-exterieur/jhonny-eva-terrasse-merci';
+---
+<Base title={T.title} description={T.description} image={imgUrl('eva-morella/eva-morella-portrait', 1200)} jsonLd={[person]}>
+  <PageHero eyebrow={p.eyebrow} crumb="Eva Morella" title={p.heroTitle} lead={p.lead} />
+
+  <!-- Présentation -->
+  <section class="section theme-light">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow" data-reveal>{eva.role}</span>
+        <h2 data-split data-reveal="fade">{eva.title}</h2>
+        {p.intro.map((t, i) => <p class={i === 0 ? 'lead' : undefined} data-reveal>{t}</p>)}
+        <p data-reveal style="margin-top:2rem"><a class="link-line" href={site.social.evaInstagram} target="_blank" rel="noopener">{T.follow}</a></p>
+      </div>
+      <figure class="eva-duo" data-reveal="image">
+        <div class="ratio" style="aspect-ratio:4/5"><Img src="eva-morella/eva-morella-portrait" priority sizes="(max-width: 900px) 100vw, 45vw" position="50% 30%" /></div>
+        <figcaption class="caption"><span class="n">i.</span>{meta('eva-morella/eva-morella-portrait').caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Parcours -->
+  <section class="section chef eva-career" aria-labelledby="career-h">
+    <div class="wrap eva-career-layout">
+      <div class="eva-career-head">
+        <span class="eyebrow" data-reveal>{T.career}</span>
+        <h2 id="career-h" class="title-l" data-split data-reveal="fade" set:html={T.careerTitle} />
+        <figure class="eva-duo eva-duo--side" data-reveal="image">
+          <div class="ratio" style="aspect-ratio:3/4"><Img src={duoImg} sizes="(max-width: 900px) 100vw, 32vw" position="50% 45%" /></div>
+          <figcaption class="caption"><span class="n">ii.</span>{meta(duoImg).caption}</figcaption>
+        </figure>
+      </div>
+      <ol class="timeline" aria-label={T.careerAria}>
+        {p.career.map((c, i) => (
+          <li data-reveal style={`--d:${(i % 3) * 0.06}s`}>
+            <div>
+              <span class="t-place">{c.place}{c.period && <> · {c.period}</>}</span>
+              <h3 class="t-title">{c.title}</h3>
+              <p>{c.text}</p>
+              {'about' in c && c.about && (
+                <div class="t-about"><span class="t-about-label">{T.house}</span><p>{c.about}</p></div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Les vins d'Espagne -->
+  <section class="section theme-walnut vins" aria-labelledby="spain-h">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="wrap split" style="position:relative">
+      <figure style="margin:0" data-reveal="image">
+        <div class="ratio" style="aspect-ratio:4/5"><Img src={wineImg} sizes="(max-width: 900px) 100vw, 45vw" /></div>
+        <figcaption class="caption"><span class="n">iii.</span>{meta(wineImg).caption}</figcaption>
+      </figure>
+      <div>
+        <span class="eyebrow" data-reveal>{p.spain.eyebrow}</span>
+        <h2 id="spain-h" data-split data-reveal="fade" set:html={p.spain.title} />
+        <p class="lead" data-reveal>{p.spain.text}</p>
+        <p class="muted" data-reveal style="margin-top:1.5rem">{eva.wine.text}</p>
+      </div>
+    </div>
+    <div class="wrap" style="position:relative">
+      <h3 class="eyebrow eyebrow--plain" style="margin-top:clamp(4rem,8vw,6rem)" data-reveal>{p.spain.pointsTitle}</h3>
+      <ul class="values values--3">
+        {p.spain.points.map((v, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{v.word}</strong><span>{v.text}</span></li>)}
+      </ul>
+      <div class="btn-row" data-reveal style="margin-top:clamp(3rem,6vw,4.5rem)">
+        <button class="btn btn--brass" type="button" data-reserve>{u.reserveTable}</button>
+        <a class="btn" href={r('menu', lang)}>{T.menu}</a>
+        <a class="btn" href={site.social.evaInstagram} target="_blank" rel="noopener"><Icon name="instagram" class="ico" /> @byevix</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .btn .ico { width: 18px; height: 18px; }
+</style>
