@@ -234,5 +234,15 @@
     "alt": "L’étang Grenon à la tombée du jour : les lettres lumineuses Crans Montana se reflètent dans l’eau, montagnes en arrière-plan",
     "caption": "L’étang Grenon au crépuscule",
     "gallery": "crans-montana"
+  },
+  "restaurant-exterieur/biniam-jhonny-eva-terrasse": {
+    "alt": "Biniam, Jhonny Setjo et Eva Morella, souriants, côte à côte sur la terrasse en bois de Madriz, devant les géraniums et les sapins, par une journée ensoleillée",
+    "caption": "Biniam, Jhonny et Eva sur la terrasse",
+    "gallery": "terrasse"
+  },
+  "restaurant-exterieur/terrasse-vue-etang-grenon": {
+    "alt": "Une table dressée sur la terrasse de Madriz, avec vue sur l’étang Grenon, les saules, les géraniums rouges et les Alpes sous un ciel bleu",
+    "caption": "La vue sur l’étang Grenon depuis la terrasse",
+    "gallery": "terrasse"
   }
 }

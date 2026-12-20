@@ -383,6 +383,19 @@
     "hash": "eb9fc8e2213ca8ddfbdb1878f53780bfada9fc4e",
     "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoUABoAPu1ur1IppiQiqAgBMB2JZQDBzBEcylwNxgAA/n63Nydb2DLbYp8U/q61fk77gAAA"
   },
+  "restaurant-exterieur/biniam-jhonny-eva-terrasse": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "biniam-jhonny-eva-terrasse",
+    "width": 1320,
+    "height": 2250,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "hash": "af4824d99b91f893ac99a4b643ba95bfcf289071",
+    "placeholder": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwBQCdASoUACIAPuFioU2opiciNVgMARAcCWMAvVgUWlL8sh3+29SKdD2GIWWIc6FJUCkoJyBRAAD+jOqJvqPAUUJeam/FwRXHjxL74GcN3EIW5Lv4oh9HgbX8XpwHJQBDjhYXnS/cg7Zgs9ywUgQTFgTfoTlscVf0nMGzaQ9GcooA0QAAAA=="
+  },
   "restaurant-exterieur/enseigne-madriz-bistro": {
     "dir": "/images/madriz/restaurant-exterieur",
     "name": "enseigne-madriz-bistro",
@@ -503,6 +516,21 @@
     ],
     "hash": "696eabc6494261681706eb98f8afc51f2e6aea2d",
     "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBgCdASoUACQAPu1kqk6ppaOiKqwBMB2JYgCdMoNBtCuYlTo796svPCjWCWi/7WkTM0SkfodjNo1UmAAA/IvpToL1Fg+fbAK3sf91kKZ7ad1gRBKwVuusyoIeKD9A4M8J2W2RfR5OFKYrEtkdYYo1TGIs3Efdc30/wlosk5wCwK5un2mRjBj0j7ZqtxPjuHpMDcD4kr0Qxy2Oi+yK33eAAAA="
+  },
+  "restaurant-exterieur/terrasse-vue-etang-grenon": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "terrasse-vue-etang-grenon",
+    "width": 1932,
+    "height": 1840,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1932
+    ],
+    "hash": "70e61fefa784ee70a5e31d1482620b5450af63f7",
+    "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwBACdASoUABMAPu1ipk4ppSMiMBgMATAdiWQAABgn2wD0IN+qnUZf+QAA2LWD7pjxS+Xp5EkRn7Ltj/+LutJ2wX/gz8mR3tkT/qg9IwR6w8s7yEftNeirdoqqegAA"
   },
   "restaurant-interieur/banquette-oeillet": {
     "dir": "/images/madriz/restaurant-interieur",
