@@ -3,3 +3,4 @@ dist/
 .astro/
 madriz-site.zip
 .DS_Store
+qa/
