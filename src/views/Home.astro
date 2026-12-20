@@ -1,5 +1,6 @@
 ---
 import CuisineReading from '../components/CuisineReading.astro';
+import InstagramBand from '../components/InstagramBand.astro';
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
@@ -21,10 +22,10 @@ const timeline = chef.timeline.filter((t) => t.publish);
 const T = {
   fr: {
     title: 'Madriz Bistro — Restaurant à Crans-Montana | Chef Jhonny Setjo',
-    discover: 'Découvrir notre univers', scroll: 'Défiler', strap: 'Méditerranée · Asie · Alpes', vertical: 'Depuis 2024 · Étang Grenon',
+    discover: 'Découvrir notre univers', scroll: 'Défiler', strap: 'Fusion panasiatique · Alpes', vertical: 'Depuis 2024 · Étang Grenon',
     maisonTitle: 'Madriz, <em>avec un Z.</em>', ourStory: 'Notre histoire',
     chefEyebrow: 'Le chef', chefTimeline: 'Parcours du chef', chefMore: 'Découvrir son parcours',
-    cuisineTitle: 'Entre <em>Méditerranée</em> et Asie.', plates: 'Quelques assiettes <em>signées Jhonny</em>',
+    cuisineTitle: 'Fusion <em>panasiatique</em>.', plates: 'Quelques assiettes <em>signées Jhonny</em>',
     prevDishes: 'Plats précédents', nextDishes: 'Plats suivants', rail: 'Galerie de plats (faire défiler horizontalement)',
     discoverMenu: 'Découvrir la carte', pdf: 'Carte en PDF',
     restoEyebrow: 'Le restaurant', restoTitle: 'L’esprit de Madrid, <em>au cœur des Alpes.</em>',
@@ -44,10 +45,10 @@ const T = {
   },
   en: {
     title: 'Madriz Bistro — Restaurant in Crans-Montana | Chef Jhonny Setjo',
-    discover: 'Discover our world', scroll: 'Scroll', strap: 'Mediterranean · Asia · Alps', vertical: 'Since 2024 · Étang Grenon',
+    discover: 'Discover our world', scroll: 'Scroll', strap: 'Pan-Asian fusion · Alps', vertical: 'Since 2024 · Étang Grenon',
     maisonTitle: 'Madriz, <em>with a Z.</em>', ourStory: 'Our story',
     chefEyebrow: 'The chef', chefTimeline: 'The chef’s career', chefMore: 'Discover his career',
-    cuisineTitle: 'Between the <em>Mediterranean</em> and Asia.', plates: 'A few plates <em>signed by Jhonny</em>',
+    cuisineTitle: '<em>Pan-Asian</em> fusion.', plates: 'A few plates <em>signed by Jhonny</em>',
     prevDishes: 'Previous dishes', nextDishes: 'Next dishes', rail: 'Dish gallery (scroll horizontally)',
     discoverMenu: 'Discover the menu', pdf: 'Menu (PDF)',
     restoEyebrow: 'The restaurant', restoTitle: 'The spirit of Madrid, <em>in the heart of the Alps.</em>',
@@ -67,10 +68,10 @@ const T = {
   },
   es: {
     title: 'Madriz Bistro — Restaurante en Crans-Montana | Chef Jhonny Setjo',
-    discover: 'Descubrir nuestro universo', scroll: 'Desplazar', strap: 'Mediterráneo · Asia · Alpes', vertical: 'Desde 2024 · Lago Grenon',
+    discover: 'Descubrir nuestro universo', scroll: 'Desplazar', strap: 'Fusión panasiática · Alpes', vertical: 'Desde 2024 · Lago Grenon',
     maisonTitle: 'Madriz, <em>con Z.</em>', ourStory: 'Nuestra historia',
     chefEyebrow: 'El chef', chefTimeline: 'Trayectoria del chef', chefMore: 'Descubrir su trayectoria',
-    cuisineTitle: 'Entre el <em>Mediterráneo</em> y Asia.', plates: 'Algunos platos <em>firmados por Jhonny</em>',
+    cuisineTitle: 'Fusión <em>panasiática</em>.', plates: 'Algunos platos <em>firmados por Jhonny</em>',
     prevDishes: 'Platos anteriores', nextDishes: 'Platos siguientes', rail: 'Galería de platos (desplazar horizontalmente)',
     discoverMenu: 'Descubrir la carta', pdf: 'Carta en PDF',
     restoEyebrow: 'El restaurante', restoTitle: 'El espíritu de Madrid, <em>en el corazón de los Alpes.</em>',
@@ -178,6 +179,12 @@ const mosaic = [
         </div>
         <div class="chef-copy">
           <h2 class="chef-name" id="chef-title" data-split data-reveal="fade"><span>Jhonny</span> <span>Setjo</span></h2>
+          <p class="chef-handle" data-reveal><a href={site.social.chefInstagram} target="_blank" rel="noopener"><Icon name="instagram" class="ico" />@jhonnysetjo</a></p>
+          {chef.highlights?.length > 0 && (
+            <dl class="chef-creds" data-reveal>
+              {chef.highlights.map((h) => <div><dt>{h.label}</dt><dd>{h.value}</dd></div>)}
+            </dl>
+          )}
           <h3 data-reveal>{chef.title}</h3>
           <p class="lead" data-reveal>{chef.lead}</p>
           {chef.paragraphs.map((p) => <p data-reveal>{p}</p>)}
@@ -347,6 +354,7 @@ const mosaic = [
           </a>
         ))}
       </div>
+      <InstagramBand />
     </div>
   </section>
 

@@ -17,7 +17,7 @@
     "lead": "Trained in Spain and shaped by some of the most demanding kitchens, Jhonny Setjo built his career alongside restaurants and culinary projects that defined his vision of contemporary cooking.",
     "paragraphs": [
       "From Madrid to London, his experience allowed him to develop a free, creative and deeply personal approach.",
-      "Today in Crans-Montana, his cooking at Madriz tells his story: Spanish roots, Balinese influences, a Mediterranean sensibility and an openness to Asia.",
+      "Today in Crans-Montana, his pan-Asian fusion cooking at Madriz tells his story: his Balinese roots, flavours from all over Asia and the mark of his years in Madrid.",
       "Cooking with character, with no compromise on flavour."
     ],
     "timeline": [
@@ -42,7 +42,7 @@
         "publish": true,
         "place": "Madrid",
         "title": "DiverXO",
-        "text": "He was there for the early days of DiverXO, alongside chef Dabiz Muñoz.",
+        "text": "Alongside chef Dabiz Muñoz, he was there for the early days of DiverXO, where he became executive chef — part of the team that took the restaurant to its three Michelin stars.",
         "sources": [
           "restaurantmadriz.com — Notre histoire",
           "que.es, 30/11/2021 : « ha sido testigo de los comienzos de DiverXO »",
@@ -124,7 +124,25 @@
       "text": "From the start I imagined it as a restaurant for the people of Valais. Valais has given me so much; I’m trying to give a little of it back.",
       "source": "Jhonny Setjo, quoted by Gault&Millau (translated from French)",
       "url": "https://www.gaultmillau.ch/fr/les-news/nouveau-resto-espagnol-a-crans-montana-745014"
-    }
+    },
+    "highlights": [
+      {
+        "value": "3 stars",
+        "label": "Michelin Guide — executive chef of DiverXO, alongside Dabiz Muñoz"
+      },
+      {
+        "value": "11 years",
+        "label": "in the DiverXO and StreetXO world"
+      },
+      {
+        "value": "Madrid · London",
+        "label": "opening and growth of StreetXO"
+      },
+      {
+        "value": "Four Seasons",
+        "label": "Head Chef of ISA, Four Seasons Hotel Madrid"
+      }
+    ]
   },
   "philosophy": {
     "eyebrow": "Philosophy",
@@ -155,9 +173,9 @@
   },
   "cuisine": {
     "eyebrow": "The cuisine",
-    "title": "Between the Mediterranean and Asia.",
-    "lead": "Of Spanish and Balinese descent, chef Jhonny Setjo has developed a personal cuisine in which Mediterranean and Asian influences subtly intertwine.",
-    "text": "On the menu, Spain sets the tone — acorn-fed Iberian ham, croquetas, truffled tortilla, three paellas — and Asia answers: Indonesian rendang, tom yum, saffron yellow curry, karaage chicken, gyozas. The Alps even find their way into the desserts. Every plate is an encounter: honest cooking, full of character and without borders.",
+    "title": "Pan-Asian fusion.",
+    "lead": "Of Balinese and Spanish descent, chef Jhonny Setjo creates pan-Asian fusion cooking: flavours from all over Asia, worked with the technique and generosity he learned in Spain.",
+    "text": "On the menu, Asia sets the tone — Indonesian rendang, tom yum, saffron yellow curry, Soft Shell Crab, karaage chicken, gyozas, teriyaki — and meets the Spain of his Madrid years: acorn-fed Iberian ham, croquetas, truffled tortilla, three paellas. The Alps even find their way into the desserts. Every plate is an encounter: honest cooking, full of character and without borders.",
     "origins": [
       {
         "place": "Madrid",
@@ -189,12 +207,12 @@
     "horizonsTitle": "One menu, <em>four horizons</em>",
     "horizons": [
       {
-        "place": "Spain",
-        "text": "Acorn-fed Iberian ham, cecina, croquetas, truffled tortilla, Russian salad, octopus with paprika, three paellas, churros."
+        "place": "Asia",
+        "text": "Indonesian rendang, tom yum, saffron yellow curry with Soft Shell Crab, papaya salad, karaage chicken, dim sum, gyozas, teriyaki, mochi."
       },
       {
-        "place": "Asia",
-        "text": "Indonesian rendang, tom yum, saffron yellow curry, papaya salad, karaage chicken, dim sum, gyozas, teriyaki, mochi."
+        "place": "Spain",
+        "text": "Acorn-fed Iberian ham, cecina, croquetas, truffled tortilla, Russian salad, octopus with paprika, three paellas, churros."
       },
       {
         "place": "The Alps & Europe",

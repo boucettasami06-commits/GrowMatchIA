@@ -6,8 +6,8 @@
   "country": "Suisse",
   "baseline": "Crans-Montana — Switzerland",
   "signature": "L’Espagne dans l’âme. Les Alpes en horizon.",
-  "intro": "Une cuisine de caractère, entre Méditerranée et Asie, imaginée par le chef Jhonny Setjo.",
-  "defaultDescription": "Madriz Bistro, restaurant à Crans-Montana : la cuisine de caractère du chef Jhonny Setjo, entre Méditerranée et Asie, et la sélection de vins d’Eva Morella. Terrasse sur l’étang Grenon.",
+  "intro": "Une cuisine fusion panasiatique, pleine de caractère, imaginée par le chef Jhonny Setjo.",
+  "defaultDescription": "Madriz Bistro, restaurant à Crans-Montana : la cuisine fusion panasiatique du chef Jhonny Setjo, ancien chef exécutif aux côtés de Dabiz Muñoz (DiverXO, trois étoiles Michelin), et la sélection de vins d’Eva Morella. Terrasse sur l’étang Grenon.",
   "contact": {
     "phoneDisplay": "+41 77 269 98 65",
     "phoneE164": "+41772699865",
@@ -82,9 +82,9 @@
     "sizeLabel": "PDF · 2 pages"
   },
   "servesCuisine": [
-    "Méditerranéenne",
+    "Panasiatique",
+    "Fusion asiatique",
     "Espagnole",
-    "Asiatique",
     "Tapas"
   ],
   "foundingDate": "2024-08"

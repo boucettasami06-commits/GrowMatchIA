@@ -1,0 +1,43 @@
+---
+// Bandeau « Sur Instagram » : comptes officiels du restaurant et du chef.
+// Simples liens sortants (aucun flux Instagram n'est chargé ni copié).
+import Icon from './Icon.astro';
+import { getLang } from '../i18n';
+import { getSite } from '../i18n/data';
+
+interface Props { title?: boolean }
+const { title = true } = Astro.props;
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const handle = (url: string) => '@' + url.replace(/\/+$/, '').split('/').pop();
+const L = {
+  fr: { eyebrow: 'Sur Instagram', title: 'Suivez <em>Madriz</em> et son chef', resto: 'Le restaurant', restoText: 'La vie de la maison, les assiettes du moment, la terrasse sur l’étang Grenon.', chef: 'Le chef', chefText: 'Jhonny Setjo en cuisine : ses créations, ses produits, ses coulisses.', follow: 'Suivre' },
+  en: { eyebrow: 'On Instagram', title: 'Follow <em>Madriz</em> and its chef', resto: 'The restaurant', restoText: 'Life at the house, the plates of the moment, the terrace on the Étang Grenon.', chef: 'The chef', chefText: 'Jhonny Setjo in the kitchen: his creations, his produce, behind the scenes.', follow: 'Follow' },
+  es: { eyebrow: 'En Instagram', title: 'Sigue a <em>Madriz</em> y a su chef', resto: 'El restaurante', restoText: 'La vida de la casa, los platos del momento, la terraza frente al lago Grenon.', chef: 'El chef', chefText: 'Jhonny Setjo en la cocina: sus creaciones, sus productos, sus entresijos.', follow: 'Seguir' },
+}[lang];
+const accounts = [
+  { url: site.social.instagram, label: L.resto, text: L.restoText },
+  { url: site.social.chefInstagram, label: L.chef, text: L.chefText },
+];
+---
+<div class="ig-band">
+  {title && (
+    <div class="ig-band-head">
+      <span class="eyebrow" data-reveal>{L.eyebrow}</span>
+      <h3 class="title-m" data-reveal set:html={L.title} />
+    </div>
+  )}
+  <ul class="ig-band-list">
+    {accounts.map((a, i) => (
+      <li data-reveal style={`--d:${i * 0.1}s`}>
+        <a href={a.url} target="_blank" rel="noopener" aria-label={`${L.follow} ${handle(a.url)} — ${a.label}`}>
+          <Icon name="instagram" class="ig-band-ico" />
+          <span class="ig-band-role">{a.label}</span>
+          <strong>{handle(a.url)}</strong>
+          <span class="ig-band-text">{a.text}</span>
+          <span class="ig-band-cta">{L.follow} <span class="btn-arrow"></span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

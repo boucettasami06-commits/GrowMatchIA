@@ -181,6 +181,7 @@ collections:
             label: Le chef
             widget: object
             fields:
+              - { name: highlights, label: "Chiffres clés du chef (notoriété)", widget: list, required: false, fields: [ { name: value, label: Chiffre, widget: string }, { name: label, label: Légende, widget: string } ] }
               - { name: name, label: Nom, widget: string }
               - { name: role, label: Rôle, widget: string }
               - { name: title, label: Titre, widget: string }

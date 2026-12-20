@@ -2,16 +2,34 @@
   "_note": "Textes anglais de site.json. Les coordonnées, horaires (heures) et liens restent dans src/data/site.json.",
   "baseline": "Crans-Montana — Switzerland",
   "signature": "Spain at heart. The Alps on the horizon.",
-  "intro": "Cooking with character, between the Mediterranean and Asia, created by chef Jhonny Setjo.",
-  "defaultDescription": "Madriz Bistro, restaurant in Crans-Montana: chef Jhonny Setjo’s cooking with character, between the Mediterranean and Asia, and Eva Morella’s wine selection. Terrace overlooking the Étang Grenon.",
-  "contact": { "parking": "Reserved parking for our guests, right next to the restaurant." },
-  "reservation": { "note": "To book a table, contact us directly by WhatsApp, text message or phone." },
+  "intro": "Pan-Asian fusion cooking full of character, created by chef Jhonny Setjo.",
+  "defaultDescription": "Madriz Bistro, restaurant in Crans-Montana: pan-Asian fusion cooking by chef Jhonny Setjo, former executive chef alongside Dabiz Muñoz (DiverXO, three Michelin stars), and Eva Morella’s wine selection. Terrace overlooking the Étang Grenon.",
+  "contact": {
+    "parking": "Reserved parking for our guests, right next to the restaurant."
+  },
+  "reservation": {
+    "note": "To book a table, contact us directly by WhatsApp, text message or phone."
+  },
   "hours": [
-    { "label": "Monday & Tuesday" },
-    { "label": "Wednesday" },
-    { "label": "Thursday — Sunday" }
+    {
+      "label": "Monday & Tuesday"
+    },
+    {
+      "label": "Wednesday"
+    },
+    {
+      "label": "Thursday — Sunday"
+    }
   ],
   "hoursNote": "Opening hours may vary with the season: if in doubt, give us a call.",
-  "menuPdf": { "label": "Winter Menu 2026–27", "sizeLabel": "PDF · 2 pages" },
-  "servesCuisine": ["Mediterranean", "Spanish", "Asian", "Tapas"]
+  "menuPdf": {
+    "label": "Winter Menu 2026–27",
+    "sizeLabel": "PDF · 2 pages"
+  },
+  "servesCuisine": [
+    "Pan-Asian",
+    "Asian fusion",
+    "Spanish",
+    "Tapas"
+  ]
 }

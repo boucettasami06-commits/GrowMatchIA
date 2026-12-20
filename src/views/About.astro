@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
+import InstagramBand from '../components/InstagramBand.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { getLang, r } from '../i18n';
 import { getSite, getStory } from '../i18n/data';
@@ -99,6 +100,12 @@ const people = {
         </div>
         <div class="chef-copy">
           <h2 class="chef-name" id="chef-h" data-split data-reveal="fade"><span>Jhonny</span> <span>Setjo</span></h2>
+          <p class="chef-handle" data-reveal><a href={site.social.chefInstagram} target="_blank" rel="noopener"><Icon name="instagram" class="ico" />@jhonnysetjo</a></p>
+          {chef.highlights?.length > 0 && (
+            <dl class="chef-creds" data-reveal>
+              {chef.highlights.map((h) => <div><dt>{h.label}</dt><dd>{h.value}</dd></div>)}
+            </dl>
+          )}
           <h3 data-reveal>{chef.title}</h3>
           <p class="lead" data-reveal>{chef.lead}</p>
           {chef.paragraphs.map((p) => <p data-reveal>{p}</p>)}
@@ -154,6 +161,7 @@ const people = {
           </a>
         ))}
       </div>
+      <InstagramBand />
     </div>
   </section>
 

@@ -17,7 +17,7 @@
     "lead": "Formado en España y curtido en las cocinas más exigentes, Jhonny Setjo ha construido su trayectoria junto a casas y proyectos gastronómicos que marcaron su visión de la cocina contemporánea.",
     "paragraphs": [
       "De Madrid a Londres, su experiencia le ha permitido desarrollar un enfoque libre, creativo y profundamente personal.",
-      "Hoy, en Crans-Montana, firma en Madriz una cocina que cuenta su historia: raíces españolas, influencias balinesas, una sensibilidad mediterránea y una mirada abierta a Asia.",
+      "Hoy, en Crans-Montana, firma en Madriz una cocina fusión panasiática que cuenta su historia: sus raíces balinesas, los sabores de toda Asia y la huella de sus años madrileños.",
       "Una cocina con carácter, sin concesiones en el sabor."
     ],
     "timeline": [
@@ -42,7 +42,7 @@
         "publish": true,
         "place": "Madrid",
         "title": "DiverXO",
-        "text": "Vive los comienzos de DiverXO, junto al chef Dabiz Muñoz.",
+        "text": "Junto al chef Dabiz Muñoz, vive los comienzos de DiverXO, donde llega a ser chef ejecutivo: forma parte del equipo que lleva la casa hasta sus tres estrellas en la Guía Michelin.",
         "sources": [
           "restaurantmadriz.com — Notre histoire",
           "que.es, 30/11/2021 : « ha sido testigo de los comienzos de DiverXO »",
@@ -124,7 +124,25 @@
       "text": "Desde el principio lo imaginé como un restaurante para la gente del Valais. El Valais me ha dado tanto que intento devolverle un poquito.",
       "source": "Jhonny Setjo, citado por Gault&Millau (traducido del francés)",
       "url": "https://www.gaultmillau.ch/fr/les-news/nouveau-resto-espagnol-a-crans-montana-745014"
-    }
+    },
+    "highlights": [
+      {
+        "value": "3 estrellas",
+        "label": "Guía Michelin — chef ejecutivo de DiverXO, junto a Dabiz Muñoz"
+      },
+      {
+        "value": "11 años",
+        "label": "en el universo DiverXO y StreetXO"
+      },
+      {
+        "value": "Madrid · Londres",
+        "label": "apertura y desarrollo de StreetXO"
+      },
+      {
+        "value": "Four Seasons",
+        "label": "Head Chef de ISA, Four Seasons Hotel Madrid"
+      }
+    ]
   },
   "philosophy": {
     "eyebrow": "Filosofía",
@@ -155,9 +173,9 @@
   },
   "cuisine": {
     "eyebrow": "La cocina",
-    "title": "Entre el Mediterráneo y Asia.",
-    "lead": "De orígenes español y balinés, el chef Jhonny Setjo desarrolla una cocina personal en la que las influencias mediterráneas y asiáticas se entrelazan con sutileza.",
-    "text": "En la carta, España marca el tono — jamón ibérico de bellota, croquetas, tortilla trufada, tres paellas — y Asia le responde: rendang indonesio, tom yum, curry amarillo al azafrán, pollo karaage, gyozas. Los Alpes se cuelan incluso en los postres. Cada plato es un encuentro: una cocina sincera, llena de carácter y sin fronteras.",
+    "title": "Fusión panasiática.",
+    "lead": "De orígenes balinés y español, el chef Jhonny Setjo firma una cocina fusión panasiática: los sabores de toda Asia, trabajados con la técnica y la generosidad aprendidas en España.",
+    "text": "En la carta, Asia marca el tono — rendang indonesio, tom yum, curry amarillo al azafrán, Soft Shell Crab, pollo karaage, gyozas, teriyaki — y se encuentra con la España de sus años madrileños: jamón ibérico de bellota, croquetas, tortilla trufada, tres paellas. Los Alpes se cuelan incluso en los postres. Cada plato es un encuentro: una cocina sincera, llena de carácter y sin fronteras.",
     "origins": [
       {
         "place": "Madrid",
@@ -189,12 +207,12 @@
     "horizonsTitle": "Una carta, <em>cuatro horizontes</em>",
     "horizons": [
       {
-        "place": "España",
-        "text": "Jamón ibérico de bellota, cecina, croquetas, tortilla trufada, ensaladilla rusa, pulpo al pimentón, tres paellas, churros."
+        "place": "Asia",
+        "text": "Rendang indonesio, tom yum, curry amarillo al azafrán con Soft Shell Crab, ensalada de papaya, pollo karaage, dim sum, gyozas, teriyaki, mochi."
       },
       {
-        "place": "Asia",
-        "text": "Rendang indonesio, tom yum, curry amarillo al azafrán, ensalada de papaya, pollo karaage, dim sum, gyozas, teriyaki, mochi."
+        "place": "España",
+        "text": "Jamón ibérico de bellota, cecina, croquetas, tortilla trufada, ensaladilla rusa, pulpo al pimentón, tres paellas, churros."
       },
       {
         "place": "Alpes y Europa",

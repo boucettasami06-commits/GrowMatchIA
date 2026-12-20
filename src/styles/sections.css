@@ -425,3 +425,33 @@
   .cr-horizons { grid-template-columns: 1fr; }
   .cr-horizons li { border-left: 0; padding-left: 0; }
 }
+
+/* --------------------------------------------------------------------------
+   Notoriété du chef + Instagram
+   -------------------------------------------------------------------------- */
+.chef-handle { margin: -1rem 0 2rem; }
+.chef-handle a { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; letter-spacing: 0.18em; color: var(--laiton-2); border-bottom: 1px solid var(--line-dark); padding-bottom: 0.3rem; transition: color 0.3s var(--ease); }
+.chef-handle a:hover { color: var(--creme); }
+.chef-handle .ico { width: 18px; height: 18px; }
+.chef-creds { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 2.6rem; border-top: 1px solid var(--line-dark); max-width: 36rem; }
+.chef-creds > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.4rem; padding: 1.2rem 1.1rem 1.2rem 0; border-bottom: 1px solid var(--line-dark); }
+.chef-creds > div:nth-child(odd) { border-right: 1px solid var(--line-dark); }
+.chef-creds > div:nth-child(even) { padding-left: 1.2rem; }
+.chef-creds dd { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(1.7rem, 2.6vw, 2.4rem); line-height: 1; color: var(--laiton-2); }
+.chef-creds > div:first-child dd { color: var(--creme); }
+.chef-creds dt { font-size: 0.82rem; line-height: 1.45; color: var(--muted-on-dark); }
+
+.ig-band { margin-top: clamp(3.5rem, 7vw, 5.5rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid var(--line-dark); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+.ig-band-head .title-m { margin-top: 1rem; }
+.ig-band-head em { color: var(--laiton-2); }
+.ig-band-list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.5rem); padding: 0; margin: 0; }
+.ig-band-list li { list-style: none; }
+.ig-band-list a { position: relative; display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 1.8rem 1.6rem 1.6rem; border: 1px solid var(--line-dark); transition: border-color 0.4s var(--ease), background 0.4s var(--ease); }
+.ig-band-list a:hover { border-color: var(--laiton); background: rgba(211, 180, 126, 0.05); }
+.ig-band-ico { position: absolute; top: 1.6rem; right: 1.5rem; width: 24px; height: 24px; color: var(--laiton-2); }
+.ig-band-role { font-size: var(--fs-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted-on-dark); }
+.ig-band-list strong { font-family: var(--serif); font-weight: 300; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.05; color: var(--creme); }
+.ig-band-text { font-size: 0.92rem; color: var(--muted-on-dark); }
+.ig-band-cta { margin-top: auto; padding-top: 1rem; font-size: var(--fs-label); letter-spacing: 0.22em; text-transform: uppercase; color: var(--laiton-2); display: inline-flex; align-items: center; gap: 0.6rem; }
+@media (max-width: 900px) { .ig-band { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .ig-band-list { grid-template-columns: 1fr; } }
