@@ -1,4 +1,28 @@
 {
+  "chef-jhonny/jhonny-setjo-piece-maturee": {
+    "dir": "/images/madriz/chef-jhonny",
+    "name": "jhonny-setjo-piece-maturee",
+    "width": 1320,
+    "height": 871,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZQCsABujwffjsTwA/u6gsJQNe/BSwAf2sU/lPYMD07mEaPx9TqYYAAA="
+  },
+  "chef-jhonny/jhonny-setjo-portrait-salle": {
+    "dir": "/images/madriz/chef-jhonny",
+    "name": "jhonny-setjo-portrait-salle",
+    "width": 1320,
+    "height": 1626,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBQCdASoUABkAPu1or1CppaQiqAqpMB2JZQDG9BECGV4eYvLh14xT8PeH37UtPHY1QvAA/UZtetsojmRxWxB6n0/vlqf2N7vVK48QfuTmDImWp5JW17rjjryptYyTsecjEmmApfMaqMvsRF74u8ODSqrDzUj5PsOvYY9ofUn6gAAA"
+  },
   "chef-jhonny/jhonny-setjo-portrait": {
     "dir": "/images/madriz/chef-jhonny",
     "name": "jhonny-setjo-portrait",
@@ -10,6 +34,29 @@
       1200
     ],
     "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAwCdASoUABYAPu1iqU2ppaOiMAgBMB2JZwDO7CHf3mAeFrTbT7I4AP70IzmrZuUEQ3EV/ZVSiqG7gSgsMVaNsKAAAA=="
+  },
+  "chef-jhonny/jhonny-setjo-streetxo-londres": {
+    "dir": "/images/madriz/chef-jhonny",
+    "name": "jhonny-setjo-streetxo-londres",
+    "width": 1320,
+    "height": 1161,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQBACdASoUABIAPuVgpk2pJaOiN/VYASAciWcAwcwEX8oJhNt4bsg4hqKwmjquAAD+xrs2NsK5cC6QPCfA/zAzR0hlDKupWADUNmW0jvCa1J9oAe8E8HrBrKluLwvTSzeLQIwwIBLwAA=="
+  },
+  "chef-jhonny/jhonny-setjo-thon-rouge-madriz": {
+    "dir": "/images/madriz/chef-jhonny",
+    "name": "jhonny-setjo-thon-rouge-madriz",
+    "width": 706,
+    "height": 1690,
+    "widths": [
+      480,
+      706
+    ],
+    "placeholder": "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAACQBgCdASoUADAAPu1cqU2ppKOiNVQMATAdiWYAnTmB174tgevbku5D710/dWikzT9/Lx2o7aaQAzxl7jBAAP7a1NeBnS9Y1rzJCIZLR8yj9o9K4agCACp5ViqT1dF93erYtvCU662EkUqgLehzQgRDjcs1rnZPEdJ6lDSETHVlJF8TF1KIYvAlXcZWgkY7KUhnj44HElVWhB3fdhp2kMC3sdtpmfHg5ZYn8cLHRI56Dh2PSLN6viBg9SV2WwUTivwAAA=="
   },
   "crans-montana/etang-grenon-alpes-video": {
     "dir": "/images/madriz/crans-montana",
@@ -310,6 +357,18 @@
       4284
     ],
     "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUABsAPu1sq1GppaOiqAqpMB2JQBYdgX3ORZaA7u+Kv0DJZVt/461QAPyHI0WL4vsmIRXPBM/0nx5Z0xKuSt5zQ5sgHxk+QZGQzRj97bfm4KJZBToQBbJVk5RoRmCzgdLQH8rp0Tt7fnPRSBbWPS4KXmMMfsuX8aTP6xUg8mhy07g7kWGAAA=="
+  },
+  "restaurant-exterieur/jhonny-eva-terrasse-merci": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "jhonny-eva-terrasse-merci",
+    "width": 1300,
+    "height": 1890,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASoUAB0APuFeqE2opSQiMAwBEBwJQBcGBDvsts6tbxlvHUt+sMJbQTUpYAAA/ui5xrstaNDJuowtjxmpiq8zzjQUkKL2oxhhAOE2Ih4xik18ltxJydbic2gjXNuIxMmu4L/4jCyv7kjGAAAA"
   },
   "restaurant-exterieur/terrasse-ete": {
     "dir": "/images/madriz/restaurant-exterieur",

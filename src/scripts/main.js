@@ -227,6 +227,30 @@ $$('[data-ambient]').forEach((video) => {
 });
 
 /* ---------- Carte Google : chargée sur demande (vie privée & performance) ---------- */
+/* Vidéo Instagram : lecteur officiel chargé seulement au clic */
+$$('[data-ig]').forEach((box) => {
+  $('[data-ig-load]', box)?.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = box.dataset.ig;
+    iframe.title = box.dataset.igTitle || 'Instagram';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; clipboard-write';
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('scrolling', 'no');
+    box.appendChild(iframe);
+    box.classList.add('is-loaded');
+    iframe.focus({ preventScroll: true });
+  });
+});
+// Instagram communique la hauteur de son lecteur : on ajuste l'iframe
+window.addEventListener('message', (e) => {
+  if (e.origin !== 'https://www.instagram.com' || typeof e.data !== 'string') return;
+  try {
+    const d = JSON.parse(e.data);
+    if (d.type !== 'MEASURE' || !d.details?.height) return;
+    $$('[data-ig] iframe').forEach((f) => { if (f.contentWindow === e.source) f.style.height = `${d.details.height}px`; });
+  } catch { /* message étranger */ }
+});
+
 $$('[data-map]').forEach((box) => {
   $('[data-map-load]', box)?.addEventListener('click', () => {
     const iframe = document.createElement('iframe');

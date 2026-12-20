@@ -3,16 +3,23 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { getLang, r } from '../i18n';
 import { getSite, getStory } from '../i18n/data';
 import { ui } from '../i18n/ui';
-import { imgUrl } from '../lib/img';
+import { imgUrl, meta as photoMeta } from '../lib/img';
 
 const lang = getLang(Astro.url);
 const site = getSite(lang);
 const u = ui(lang);
 const { maison, chef, philosophy, eva } = getStory(lang);
 const timeline = chef.timeline.filter((t) => t.publish);
+const meta = (k: string) => photoMeta(k, lang);
+// Vidéo Instagram : lecteur officiel d'Instagram, chargé uniquement au clic (aucun téléchargement du fichier)
+const IG_URL = 'https://www.instagram.com/tv/Ce_JqOgIZWY/';
+const IG_EMBED = 'https://www.instagram.com/p/Ce_JqOgIZWY/embed/';
+const chefPhotos = ['chef-jhonny/jhonny-setjo-thon-rouge-madriz', 'chef-jhonny/jhonny-setjo-streetxo-londres', 'chef-jhonny/jhonny-setjo-portrait-salle'];
 const q = (s: string) => (lang === 'en' ? `“${s}”` : `« ${s} »`);
 
 const T = {
@@ -22,6 +29,7 @@ const T = {
     eyebrow: 'Notre histoire', heroTitle: 'Un rêve partagé, <em>entre Madrid et les Alpes.</em>',
     maisonSuffix: '— ou l’accent madrilène.', discoverMenu: 'Découvrez la carte du chef',
     chef: 'Le chef', portrait: 'Portrait', timeline: 'Parcours de Jhonny Setjo',
+    mediaEyebrow: 'En cuisine', mediaTitle: 'Le chef <em>en images.</em>', mediaLead: 'Des cuisines de StreetXO à la salle de Madriz : Jhonny Setjo ne cuisine jamais en petit.', video: 'Voir la vidéo', videoTitle: 'Vidéo Instagram de Jhonny Setjo', videoNote: 'Vidéo hébergée par Instagram : elle ne se charge qu’à votre demande.', onInstagram: 'Voir sur Instagram',
     followJhonny: 'Suivre Jhonny sur Instagram', followEva: 'Suivre Eva sur Instagram',
   },
   en: {
@@ -30,6 +38,7 @@ const T = {
     eyebrow: 'Our story', heroTitle: 'A shared dream, <em>between Madrid and the Alps.</em>',
     maisonSuffix: '— or the Madrid accent.', discoverMenu: 'Discover the chef’s menu',
     chef: 'The chef', portrait: 'Portrait', timeline: 'Jhonny Setjo’s career',
+    mediaEyebrow: 'In the kitchen', mediaTitle: 'The chef <em>in pictures.</em>', mediaLead: 'From the kitchens of StreetXO to the Madriz dining room: Jhonny Setjo never cooks small.', video: 'Watch the video', videoTitle: 'Instagram video of Jhonny Setjo', videoNote: 'Video hosted by Instagram: it only loads when you ask for it.', onInstagram: 'View on Instagram',
     followJhonny: 'Follow Jhonny on Instagram', followEva: 'Follow Eva on Instagram',
   },
   es: {
@@ -38,6 +47,7 @@ const T = {
     eyebrow: 'Nuestra historia', heroTitle: 'Un sueño compartido, <em>entre Madrid y los Alpes.</em>',
     maisonSuffix: '— o el acento madrileño.', discoverMenu: 'Descubra la carta del chef',
     chef: 'El chef', portrait: 'Retrato', timeline: 'Trayectoria de Jhonny Setjo',
+    mediaEyebrow: 'En la cocina', mediaTitle: 'El chef <em>en imágenes.</em>', mediaLead: 'De las cocinas de StreetXO al comedor de Madriz: Jhonny Setjo nunca cocina en pequeño.', video: 'Ver el vídeo', videoTitle: 'Vídeo de Instagram de Jhonny Setjo', videoNote: 'Vídeo alojado en Instagram: solo se carga si usted lo solicita.', onInstagram: 'Ver en Instagram',
     followJhonny: 'Seguir a Jhonny en Instagram', followEva: 'Seguir a Eva en Instagram',
   },
 }[lang];
@@ -68,7 +78,7 @@ const people = {
         {maison.paragraphs.slice(1).map((p) => <p data-reveal>{p}</p>)}
         <p data-reveal style="margin-top:2rem"><a class="link-line" href={r('menu', lang)}>{T.discoverMenu}</a></p>
       </div>
-      <div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/enseigne-madriz-bistro" sizes="(max-width: 900px) 100vw, 45vw" reveal position="40% 30%" /></div>
+      <div class="ratio" style="aspect-ratio:3/4"><Img src="restaurant-exterieur/jhonny-eva-terrasse-merci" sizes="(max-width: 900px) 100vw, 45vw" reveal position="50% 45%" /></div>
     </div>
   </section>
 
@@ -105,6 +115,35 @@ const people = {
           </blockquote>
           <p data-reveal style="margin-top:2.25rem"><a class="link-line" href={site.social.chefInstagram} target="_blank" rel="noopener">{T.followJhonny}</a></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Le chef en images + vidéo Instagram -->
+  <section class="section theme-charbon-2 chef-media" aria-labelledby="media-h">
+    <div class="wrap">
+      <div class="chef-media-head">
+        <div>
+          <span class="eyebrow" data-reveal>{T.mediaEyebrow}</span>
+          <h2 id="media-h" class="title-l" data-split data-reveal="fade" set:html={T.mediaTitle} />
+        </div>
+        <p class="muted measure" data-reveal>{T.mediaLead}</p>
+      </div>
+      <div class="chef-media-grid" data-gallery>
+        <div class="cm-video" data-reveal="image">
+          <div class="ig-box" data-ig={IG_EMBED} data-ig-title={T.videoTitle}>
+            <div class="ig-cover">
+              <Img src="chef-jhonny/jhonny-setjo-piece-maturee" sizes="(max-width: 900px) 100vw, 58vw" position="50% 40%" />
+              <button class="ig-play" type="button" data-ig-load><span class="ig-play-ico" aria-hidden="true"><Icon name="play" /></span><span>{T.video}</span></button>
+            </div>
+          </div>
+          <p class="cm-note"><span>{T.videoNote}</span> <a class="link-line" href={IG_URL} target="_blank" rel="noopener">{T.onInstagram}</a></p>
+        </div>
+        {chefPhotos.map((k, i) => (
+          <a class={`cm-photo cm-p${i + 1}`} href={imgUrl(k, 1600)} data-lb-item data-full={imgUrl(k, 1600)} data-caption={meta(k).caption} data-alt={meta(k).alt} aria-label={`${u.enlarge} : ${meta(k).caption}`} data-reveal="image" style={`--d:${i * 0.1}s`}>
+            <figure><div class="ratio"><Img src={k} sizes="(max-width: 900px) 100vw, 40vw" position={i === 0 ? '50% 20%' : '50% 30%'} /></div><figcaption class="caption"><span class="n">{['i.', 'ii.', 'iii.'][i]}</span>{meta(k).caption}</figcaption></figure>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -154,4 +193,5 @@ const people = {
       </div>
     </div>
   </section>
+  <Lightbox />
 </Base>

@@ -16,6 +16,7 @@ Dernière mise à jour : 20 décembre 2026.
 |---|---|
 | **Autorisé — à confirmer par écrit** | Image publiée par Madriz sur son propre site officiel ; usage par Madriz présumé autorisé. Faire confirmer l’auteur (photographe) et l’absence de restriction. |
 | **À confirmer** | Provenance Madriz, mais auteur ou nature (retouche, illustration) à vérifier avant mise en ligne définitive. |
+| **Fournie par le client — crédit à confirmer** | Image transmise directement par le client (20 décembre 2026) pour publication. Usage demandé par le client ; nom du photographe à obtenir pour le crédit, et accord du photographe à confirmer s’il ne s’agit pas d’une photo de l’équipe. |
 
 
 ## Chef Jhonny Setjo — `/chef-jhonny/`
@@ -23,6 +24,10 @@ Dernière mise à jour : 20 décembre 2026.
 | Fichier (web) | Source et URL d’origine | Auteur / compte | Sujet | Utilisation | Statut des droits |
 |---|---|---|---|---|---|
 | `jhonny-setjo-portrait-{480,800,1200}.avif/.webp` (1320×1457) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2025/05/jhonny-setjo-chef-madriz.jpg | Madriz Bistro (photographe non crédité) | Portrait studio du chef, fond noir | Accueil §02, Notre histoire (portrait principal) | **Autorisé — à confirmer par écrit** |
+| `jhonny-setjo-piece-maturee-{480,800,1200}.avif/.webp` (1320×871) | Fournie par le client (fichier IMG_7238) | Photographe non crédité | Le chef tenant une grande pièce de viande maturée, fond boiseries sombres (lieu non identifié — non présenté comme Madriz) | Notre histoire, « Le chef en images » (couverture de la vidéo Instagram) | **Fournie par le client — crédit à confirmer** |
+| `jhonny-setjo-thon-rouge-madriz-{480,706}.avif/.webp` (706×1690) | Fournie par le client (IMG_7235) : capture d’une story Instagram @jhonnysetjo localisée « Madriz Bistro ». Recadrée pour retirer l’interface Instagram, le texte incrusté et les autocollants | @jhonnysetjo | Le chef présente une longe de thon dans la salle de Madriz (décor reconnaissable : poutres, vases bleus, tournesols, tomettes) | Notre histoire, « Le chef en images » ; Galerie (cuisine) | **Fournie par le client — crédit à confirmer**. Résolution limitée (capture d’écran) : remplacer par l’original si disponible |
+| `jhonny-setjo-streetxo-londres-{480,800,1200}.avif/.webp` (1320×1161) | Fournie par le client (IMG_7240) : capture d’une publication Instagram @jhonnysetjo localisée « Streetxo London ». Recadrée pour retirer l’en-tête Instagram | Photographe non crédité (photo professionnelle) | Le chef en service dans la cuisine de StreetXO Londres, avec la brigade (personnes tierces visibles) | Notre histoire, « Le chef en images » — légende : « En cuisine chez StreetXO, à Londres » | **Fournie par le client — crédit à confirmer** ; vérifier aussi l’accord de StreetXO / des cuisiniers visibles |
+| `jhonny-setjo-portrait-salle-{480,800,1200}.avif/.webp` (1320×1626) | Fournie par le client (IMG_7239) | Photographe non crédité | Le chef assis sur une banquette, veste brodée « Panthera », plantes et panthère sculptée — **autre établissement**, légendé simplement « Jhonny Setjo, portrait » (aucun poste ni lieu affirmé) | Notre histoire, « Le chef en images » | **Fournie par le client — crédit à confirmer** |
 
 ## Eva Morella — `/eva-morella/`
 
@@ -51,6 +56,7 @@ Dernière mise à jour : 20 décembre 2026.
 | `enseigne-madriz-bistro-{480,800,1200,1600,2200,4284}.avif/.webp` (4284×5712) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2026/01/restaurant-madriz-crans-montana.jpg | Madriz Bistro (photographe non crédité) | Enseigne en bois « Madriz Bistro » sur la façade | Accueil §01, Notre histoire, Galerie | **Autorisé — à confirmer par écrit** |
 | `terrasse-ete-{480,800,1044}.avif/.webp` (1044×1864) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2025/04/madriz-bistro-14.webp | Madriz Bistro (photographe non crédité) | Terrasse face à l’étang Grenon | Accueil §05, Le restaurant, Actualité post-1 | **Autorisé — à confirmer par écrit** |
 | `terrasse-hiver-{480,800,1200,1440}.avif/.webp` (1440×1920) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2026/01/madriz-terraza.webp | Madriz Bistro (photographe non crédité) | Terrasse d’hiver, fourrures et plaids | Accueil §07, Le restaurant, Galerie | **Autorisé — à confirmer par écrit** |
+| `jhonny-eva-terrasse-merci-{480,800,1200}.avif/.webp` (1300×1890) | Fournie par le client (IMG_7236) : capture d’une story du compte Instagram de Madriz (17 septembre 2025, à la une « Summer »). Recadrée pour retirer l’interface ; le message « Un grand merci… Jhonny & Eva » incrusté par Madriz est conservé et retranscrit dans le texte alternatif | Madriz Bistro | Eva Morella et Jhonny Setjo sur la terrasse, au-dessus des jardinières fleuries | Notre histoire (section « La maison »), Galerie (terrasse) | **Fournie par le client — crédit à confirmer**. Résolution limitée (capture d’écran) : remplacer par l’original si disponible |
 | `terrasse-paniers-video-{480,800,1080}.avif/.webp` (1080×1920) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2025/05/clip-madriz-bistro-espaces.mov | Madriz Bistro (photographe non crédité) | Plan fixe extrait (t=6,2 s) : terrasse ensoleillée | Le restaurant, Galerie | **Autorisé — à confirmer par écrit** |
 | `terrasse-soir-video-{480,800,1080}.avif/.webp` (1080×1920) | Site officiel Madriz — https://restaurantmadriz.com/wp-content/uploads/2026/01/clip-restaurant-madriz-crans-montana.mov | Madriz Bistro (photographe non crédité) | Plan fixe extrait (t=8,4 s) : terrasse à la tombée du jour, guirlandes et plaids | Le restaurant, Galerie | **Autorisé — à confirmer par écrit** |
 
@@ -128,3 +134,10 @@ Les emplacements sont prêts : déposer le fichier dans `photos-originals/<caté
 6. **Moments de service** — tablée, partage d’une paella, ambiance du soir (avec accord des personnes photographiées).
 7. **Photos des expériences passées du chef** (DiverXO, StreetXO, ISA) — seulement si Jhonny en possède les droits ou l’autorisation des maisons.
 8. **Plats de la carte d’hiver 2026-27** non encore photographiés (rendang, tom yum, lingot de joue de bœuf, Bali Sunset, Jhonny’s Apple Strudel…).
+
+## Vidéo Instagram (Notre histoire)
+
+| Élément | Source | Intégration | Statut |
+|---|---|---|---|
+| Vidéo https://www.instagram.com/tv/Ce_JqOgIZWY/ | Lien transmis par le client | **Lecteur officiel d’Instagram** (iframe `/embed/`), chargé uniquement au clic du visiteur. Le fichier vidéo n’a **pas** été téléchargé : Instagram ne le permet pas et le brief interdit de contourner ses protections. La couverture affichée avant le clic est la photo `jhonny-setjo-piece-maturee`. | Si le client dispose du fichier original, il peut le fournir : il sera alors intégré directement au site (meilleure qualité, sans dépendre d’Instagram). |
+

@@ -330,3 +330,34 @@
 /* Vidéo d'ambiance placée dans un .split : colonne automatique, largeur bornée */
 .resto-video--split { grid-column: auto; width: min(100%, 420px); justify-self: center; margin-inline: auto; }
 @media (max-width: 900px) { .resto-video--split { grid-column: auto; width: min(100%, 360px); } }
+
+/* ---------- Le chef en images + vidéo Instagram (Notre histoire) ---------- */
+.chef-media-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.chef-media-head .title-l { margin-top: 1.2rem; }
+.chef-media-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.5rem, 2.5vw, 2.5rem) clamp(1rem, 2vw, 2rem); align-items: stretch; }
+.cm-video { grid-column: span 8; }
+.cm-p1 { grid-column: span 4; }
+.cm-p2 { grid-column: span 7; }
+.cm-p3 { grid-column: span 5; }
+.cm-photo { display: block; color: inherit; }
+.cm-photo figure { margin: 0; height: 100%; display: flex; flex-direction: column; }
+.cm-photo .ratio { aspect-ratio: 4 / 3; }
+.cm-p1 .ratio, .cm-p3 .ratio { aspect-ratio: auto; flex: 1; min-height: 320px; }
+.cm-photo .img img { transition: transform 1.2s var(--ease); }
+.cm-photo:hover .img img { transform: scale(1.03); }
+.ig-box { position: relative; aspect-ratio: 3 / 2; background: var(--charbon-3); overflow: hidden; border: 1px solid var(--line-dark); }
+.ig-cover { position: absolute; inset: 0; display: grid; place-items: center; }
+.ig-cover .img { position: absolute; inset: 0; }
+.ig-cover .img::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(18, 15, 13, 0.7), rgba(18, 15, 13, 0.15)); }
+.ig-play { position: relative; z-index: 3; display: inline-flex; flex-direction: column; align-items: center; gap: 1rem; color: var(--creme); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; }
+.ig-play-ico { display: grid; place-items: center; width: clamp(4.5rem, 8vw, 6rem); height: clamp(4.5rem, 8vw, 6rem); border-radius: 50%; border: 1px solid rgba(239, 230, 214, 0.6); background: rgba(18, 15, 13, 0.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: transform 0.5s var(--ease), background 0.4s, border-color 0.4s; }
+.ig-play-ico svg { width: 34%; height: 34%; fill: currentColor; margin-left: 6%; }
+.ig-play:hover .ig-play-ico, .ig-play:focus-visible .ig-play-ico { transform: scale(1.06); background: var(--laiton); border-color: var(--laiton); color: var(--charbon); }
+.ig-box.is-loaded { aspect-ratio: auto; background: transparent; border: 0; display: flex; justify-content: center; }
+.ig-box.is-loaded .ig-cover { display: none; }
+.ig-box iframe { display: block; width: 100%; max-width: 540px; height: 760px; border: 0; background: #fff; border-radius: 4px; }
+.cm-note { margin-top: 1rem; font-size: 0.82rem; color: var(--muted-on-dark); display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; align-items: baseline; justify-content: space-between; }
+@media (max-width: 900px) {
+  .cm-video, .cm-p1, .cm-p2, .cm-p3 { grid-column: 1 / -1; }
+  .cm-p1 .ratio, .cm-p3 .ratio { flex: none; aspect-ratio: 4 / 5; min-height: 0; }
+}
