@@ -1,0 +1,8 @@
+[
+  { "label": "Notre histoire", "href": "/about-us/" },
+  { "label": "Le restaurant", "href": "/restaurant-crans-montana/" },
+  { "label": "La carte", "href": "/menu/" },
+  { "label": "Galerie", "href": "/galerie/" },
+  { "label": "Presse", "href": "/blog/" },
+  { "label": "Contact", "href": "/contact/" }
+]

@@ -1,0 +1,320 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Hours from '../components/Hours.astro';
+import Lightbox from '../components/Lightbox.astro';
+import site from '../data/site.json';
+import story from '../data/story.json';
+import { srcset, meta, imgUrl } from '../lib/img';
+
+const c = site.contact;
+const { maison, chef, philosophy, cuisine, eva } = story;
+const timeline = chef.timeline.filter((t) => t.publish);
+
+const dishes = [
+  'gastronomie/paella-joue-de-boeuf-champignons',
+  'gastronomie/jamon-iberico-bellota',
+  'gastronomie/creation-crabe-curry',
+  'gastronomie/poulpe-grille',
+  'gastronomie/croquetas-champignons-truffe',
+  'gastronomie/creation-salade-fleurs',
+  'gastronomie/paella-noire-calamars',
+  'gastronomie/cabillaud-fenouil-yuzu-palourdes',
+  'gastronomie/salade-russe',
+  'gastronomie/creation-mijote-cocotte',
+];
+
+const mosaic = [
+  'restaurant-interieur/salle-bar-poutres',
+  'gastronomie/steak-tartare',
+  'restaurant-exterieur/enseigne-madriz-bistro',
+  'restaurant-interieur/salle-table-tournesols',
+  'gastronomie/croquetas-ragout-boeuf',
+  'restaurant-exterieur/terrasse-hiver',
+  'restaurant-interieur/oeillets-vase-video',
+];
+---
+<Base title="Madriz Bistro — Restaurant à Crans-Montana | Chef Jhonny Setjo" footerCta={false}>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="Madriz Bistro">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width: 760px)" type="image/avif" srcset={srcset('restaurant-interieur/salle-soir-verticale', 'avif')} sizes="100vw" />
+        <source media="(max-width: 760px)" type="image/webp" srcset={srcset('restaurant-interieur/salle-soir-verticale', 'webp')} sizes="100vw" />
+        <source type="image/avif" srcset={srcset('restaurant-interieur/salle-soir-panoramique', 'avif')} sizes="100vw" />
+        <source type="image/webp" srcset={srcset('restaurant-interieur/salle-soir-panoramique', 'webp')} sizes="100vw" />
+        <img src={imgUrl('restaurant-interieur/salle-soir-panoramique', 1400)} alt={meta('restaurant-interieur/salle-soir-panoramique').alt} width="1448" height="1086" fetchpriority="high" decoding="sync" />
+      </picture>
+    </div>
+    <div class="wrap hero-content">
+      <span class="eyebrow" data-reveal>{site.baseline}</span>
+      <h1 data-split data-reveal="fade">Madriz<span class="h1-sub">Bistro</span></h1>
+      <p class="hero-sign" data-reveal style="--d:.35s">{site.signature.split(/(?<=\.)\s+/).map((part) => <span>{part} </span>)}</p>
+      <p class="hero-sub" data-reveal style="--d:.5s">{site.intro}</p>
+      <div class="btn-row" data-reveal style="--d:.65s">
+        <a class="btn" href="#univers">Découvrir notre univers <span class="btn-arrow"></span></a>
+        <button class="btn btn--brass" type="button" data-reserve>Réserver une table</button>
+      </div>
+    </div>
+    <div class="hero-bar">
+      <div class="wrap">
+        <a class="hero-scroll" href="#univers"><i aria-hidden="true"></i> Défiler</a>
+        <span class="hide-sm">Méditerranée · Asie · Alpes</span>
+        <span>{c.street}</span>
+      </div>
+    </div>
+    <span class="hero-vertical" aria-hidden="true">Depuis 2024 · Étang Grenon</span>
+  </section>
+
+  <!-- ================= 01 · UNIVERS ================= -->
+  <section class="section theme-light univers" id="univers">
+    <div class="wrap">
+      <div class="section-index"><span class="eyebrow">{maison.eyebrow}</span><span class="num">01</span></div>
+      <div class="grid-12" style="position:relative">
+        <div class="u-title">
+          <h2 data-split data-reveal="fade">Madriz, <em>avec un Z.</em></h2>
+        </div>
+        <p class="u-lead lead" data-reveal style="--d:.2s">{maison.lead}</p>
+        <div class="u-media">
+          <div class="ratio"><Img src="restaurant-exterieur/enseigne-madriz-bistro" sizes="(max-width: 900px) 78vw, 40vw" reveal position="40% 30%" /></div>
+          <div class="u-media-2"><Img src="restaurant-interieur/banquette-oeillet" sizes="(max-width: 900px) 40vw, 20vw" reveal delay={0.3} /></div>
+        </div>
+        <div class="u-text">
+          {maison.paragraphs.map((p, i) => <p class={i === 0 ? 'dropcap' : ''} data-reveal style={`--d:${i * 0.1}s`}>{p}</p>)}
+          <p data-reveal style="margin-top:2.5rem"><a class="link-line" href="/about-us/">Notre histoire</a></p>
+        </div>
+        <img class="oeillet" src="/images/madriz/identite/oeillet.webp" alt="" width="240" height="307" loading="lazy" data-parallax="0.12" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 · CHEF ================= -->
+  <section class="section chef" id="chef" aria-labelledby="chef-title">
+    <div class="wrap">
+      <div class="section-index"><span class="eyebrow">Le chef</span><span class="num">02</span></div>
+      <div class="chef-layout">
+        <div class="chef-portrait">
+          <div class="ratio"><Img src="chef-jhonny/jhonny-setjo-portrait" sizes="(max-width: 900px) 88vw, 46vw" reveal position="50% 20%" /></div>
+          <span class="tag">{chef.role}</span>
+        </div>
+        <div class="chef-copy">
+          <h2 class="chef-name" id="chef-title" data-split data-reveal="fade"><span>Jhonny</span> <span>Setjo</span></h2>
+          <h3 data-reveal>{chef.title}</h3>
+          <p class="lead" data-reveal>{chef.lead}</p>
+          {chef.paragraphs.map((p) => <p data-reveal>{p}</p>)}
+          <ol class="timeline timeline--compact" aria-label="Parcours du chef">
+            {timeline.slice(1).map((t, i) => (
+              <li data-reveal style={`--d:${i * 0.08}s`}>
+                <div><span class="t-place">{t.place}</span><h4>{t.title}</h4></div>
+              </li>
+            ))}
+          </ol>
+          <blockquote class="chef-quote" data-reveal>
+            <p>« {chef.pressQuote.text} »</p>
+            <cite><a href={chef.pressQuote.url} target="_blank" rel="noopener">{chef.pressQuote.source}</a> — {chef.pressQuote.date}</cite>
+          </blockquote>
+          <p data-reveal style="margin-top:2.5rem"><a class="link-line" href="/about-us/#parcours">Découvrir son parcours</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 · PHILOSOPHIE ================= -->
+  <section class="section theme-bordeaux philo" aria-labelledby="philo-title">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow eyebrow--plain" data-reveal>03 — {philosophy.eyebrow}</span>
+      <h2 class="sr-only" id="philo-title">{philosophy.title}</h2>
+      <blockquote style="margin:0">
+        <p class="bigquote" data-split data-reveal="fade">{chef.ownQuote.text}</p>
+        <cite data-reveal><a href={chef.ownQuote.url} target="_blank" rel="noopener">{chef.ownQuote.source}</a></cite>
+      </blockquote>
+      <p class="philo-text" data-reveal>{philosophy.text}</p>
+      <ul class="values">
+        {philosophy.values.map((v, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{v.word}</strong><span>{v.text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 04 · CUISINE ================= -->
+  <section class="section theme-cream cuisine" id="cuisine" aria-labelledby="cuisine-title">
+    <div class="wrap">
+      <div class="section-index"><span class="eyebrow">{cuisine.eyebrow}</span><span class="num">04</span></div>
+      <div class="cuisine-head">
+        <h2 id="cuisine-title" data-split data-reveal="fade">Entre <em>Méditerranée</em> et Asie.</h2>
+        <div>
+          <p class="lead" data-reveal>{cuisine.lead}</p>
+        </div>
+      </div>
+      <div class="diptych">
+        {cuisine.origins.map((o, i) => (
+          <figure>
+            <div class="ratio"><Img src={i === 0 ? 'identite/aquarelle-madrid-metropolis' : 'identite/aquarelle-bali'} sizes="(max-width: 760px) 100vw, 48vw" reveal delay={i * 0.15} position={i === 0 ? '30% 50%' : '50% 60%'} /></div>
+            <div class="d-label" data-reveal><strong>{o.place}</strong><span>{o.text}</span></div>
+          </figure>
+        ))}
+      </div>
+      <p class="measure" data-reveal style="margin-top:clamp(3rem,6vw,5rem); font-size:1.08rem">{cuisine.text}</p>
+    </div>
+
+    <div class="rail" data-rail>
+      <div class="wrap rail-head">
+        <h3 class="title-m" data-reveal>Quelques assiettes <em>signées Jhonny</em></h3>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" aria-label="Plats précédents" data-rail-prev><Icon name="arrow-left" /></button>
+          <button class="rail-btn" type="button" aria-label="Plats suivants" data-rail-next><Icon name="arrow-right" /></button>
+        </div>
+      </div>
+      <div class="rail-track" data-rail-track data-gallery tabindex="0" aria-label="Galerie de plats (faire défiler horizontalement)">
+        {dishes.map((d, i) => (
+          <figure class="rail-item">
+            <a href={imgUrl(d, 1600)} data-lb-item data-full={imgUrl(d, 1600)} data-caption={meta(d).caption} data-alt={meta(d).alt} aria-label={`Agrandir : ${meta(d).caption}`}>
+              <div class="ratio"><Img src={d} sizes="(max-width: 760px) 70vw, 27vw" /></div>
+            </a>
+            <figcaption class="caption"><span class="n">{String(i + 1).padStart(2, '0')}</span>{meta(d).caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="rail-progress"><i data-rail-progress></i></div>
+      <div class="wrap btn-row" style="margin-top:3rem">
+        <a class="btn btn--bordeaux" href="/menu/">Découvrir la carte <span class="btn-arrow"></span></a>
+        <a class="btn" href={site.menuPdf.url} target="_blank" rel="noopener"><Icon name="download" class="ico" />Carte en PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 · LE RESTAURANT ================= -->
+  <section class="section resto" id="restaurant" aria-labelledby="resto-title">
+    <div class="wrap">
+      <div class="section-index"><span class="eyebrow">Le restaurant</span><span class="num">05</span></div>
+      <div class="resto-head">
+        <h2 id="resto-title" data-split data-reveal="fade">L’esprit de Madrid, <em>au cœur des Alpes.</em></h2>
+        <p data-reveal>Poutres anciennes, banquettes de fourrure, terre cuite et bois massif : le chalet a été pensé comme une maison où l’on prend le temps de recevoir. La convivialité des bars à tapas madrilènes, l’élégance d’une table contemporaine.</p>
+      </div>
+      <div class="resto-grid">
+        <div class="resto-video" data-reveal="image">
+          <video data-ambient muted loop playsinline preload="none" poster="/video/madriz-espaces-poster.webp" aria-label="Vidéo d’ambiance : la terrasse et la salle de Madriz Bistro">
+            <source src="/video/madriz-espaces-720.mp4" type="video/mp4" />
+          </video>
+          <button class="video-toggle" type="button" aria-label="Lecture / pause de la vidéo" aria-pressed="false" data-video-toggle>
+            <Icon name="pause" class="i-pause" /><Icon name="play" class="i-play" />
+          </button>
+        </div>
+        <div class="resto-main">
+          <div class="ratio" style="overflow:hidden"><Img src="restaurant-interieur/salle-bar-poutres" sizes="(max-width: 900px) 100vw, 62vw" reveal delay={0.1} /></div>
+          <p class="caption"><span class="n">i.</span>La salle, poutres et comptoir</p>
+        </div>
+        <div class="resto-details">
+          <div><div class="ratio"><Img src="restaurant-interieur/oeillets-vase-video" sizes="(max-width: 900px) 48vw, 20vw" reveal /></div></div>
+          <div class="d2"><div class="ratio"><Img src="restaurant-interieur/table-bois-sculpte" sizes="(max-width: 900px) 48vw, 20vw" reveal delay={0.15} /></div></div>
+          <div class="resto-note" data-reveal>
+            <h3>Une maison, pas un décor.</h3>
+            <p>L’œillet rouge, emblème de Madrid, fleurit sur les tables. Les lumières sont basses, le bois omniprésent, la table toujours généreuse.</p>
+          </div>
+        </div>
+      </div>
+      <div class="resto-terrace">
+        <div data-reveal>
+          <span class="eyebrow">La terrasse</span>
+          <h3>Face à l’étang Grenon.</h3>
+          <p>L’été au soleil, l’hiver sous les plaids et les fourrures : la terrasse de Madriz offre une vue imprenable sur l’étang Grenon et les lettres de Crans-Montana.</p>
+          <p style="margin-top:2rem"><a class="link-line" href="/restaurant-crans-montana/">Visiter le restaurant</a></p>
+        </div>
+        <div class="ratio"><Img src="restaurant-exterieur/terrasse-ete" sizes="(max-width: 900px) 100vw, 55vw" reveal position="50% 60%" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 · VINS ================= -->
+  <section class="section theme-walnut vins" id="vins" aria-labelledby="vins-title">
+    <div class="motif" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <div class="section-index"><span class="eyebrow">{eva.name} · Les vins</span><span class="num">06</span></div>
+      <div class="vins-layout">
+        <div class="vins-media">
+          <div class="ratio"><Img src="vins-et-champagnes/vega-sicilia-unico-2009-service" sizes="(max-width: 900px) 72vw, 36vw" reveal /></div>
+          <div class="vins-eva"><Img src="eva-morella/eva-morella-portrait" sizes="(max-width: 900px) 34vw, 17vw" reveal delay={0.3} position="50% 35%" /></div>
+        </div>
+        <div class="vins-copy">
+          <h2 id="vins-title" data-split data-reveal="fade">Le vin, <em>une autre façon</em> de raconter une histoire.</h2>
+          <p class="lead" data-reveal>{eva.lead}</p>
+          <p data-reveal>{eva.paragraphs[0]}</p>
+          <ul class="milestones">
+            {eva.milestones.map((m, i) => <li data-reveal style={`--d:${i * 0.08}s`}><strong>{m.label}</strong><span>{m.text}</span></li>)}
+          </ul>
+          <p data-reveal style="margin-top:2.5rem"><a class="link-line" href="/about-us/#eva">Rencontrer Eva</a></p>
+        </div>
+      </div>
+      <div class="regions">
+        {eva.wine.regions.map((r, i) => (
+          <div data-reveal style={`--d:${i * 0.1}s`}><span class="r-n">0{i + 1}</span><h3>{r.name}</h3><p>{r.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 · GALERIE ================= -->
+  <section class="section theme-charbon-2" id="galerie" aria-labelledby="galerie-title">
+    <div class="wrap">
+      <div class="section-index"><span class="eyebrow">Galerie</span><span class="num">07</span></div>
+      <div style="display:flex; justify-content:space-between; align-items:end; gap:2rem; flex-wrap:wrap; margin-bottom:clamp(2.5rem,5vw,4rem)">
+        <h2 class="title-l" id="galerie-title" data-split data-reveal="fade">Instants <em>Madriz</em></h2>
+        <a class="link-line" href="/galerie/" data-reveal>Toute la galerie</a>
+      </div>
+      <div class="mosaic" data-gallery>
+        {mosaic.map((k, i) => (
+          <a class={`m${i + 1}`} href={imgUrl(k, 1600)} data-lb-item data-full={imgUrl(k, 1600)} data-caption={meta(k).caption} data-alt={meta(k).alt} aria-label={`Agrandir : ${meta(k).caption}`} data-reveal="image" style={`--d:${(i % 3) * 0.1}s`}>
+            <Img src={k} sizes="(max-width: 760px) 50vw, 40vw" />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 08 · LOCALISATION ================= -->
+  <section class="lieu" id="lieu" aria-labelledby="lieu-title">
+    <div class="lieu-media"><Img src="crans-montana/etang-grenon-crans-montana" sizes="100vw" parallax={0.12} /></div>
+    <div class="wrap">
+      <div class="lieu-card">
+        <span class="eyebrow" data-reveal>08 — Crans-Montana</span>
+        <h2 id="lieu-title" data-split data-reveal="fade">Au bord de <em>l’étang Grenon.</em></h2>
+        <address data-reveal>{c.street}<br />{c.postalCode} {c.city} · {c.region}</address>
+        <p data-reveal>Au cœur de Crans-Montana, tout près de l’étang Grenon et des grandes lettres de la station, face aux sommets des Alpes valaisannes.</p>
+        <div class="parking" data-reveal><b>P</b>{c.parking}</div>
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--brass" href={c.mapsLink} target="_blank" rel="noopener">Itinéraire Google Maps <span class="btn-arrow"></span></a>
+          <a class="btn" href="/contact/#carte">Voir la carte</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 09 · RÉSERVATION ================= -->
+  <section class="section" id="reservation" aria-labelledby="resa-title">
+    <div class="wrap booking-grid">
+      <div>
+        <span class="eyebrow" data-reveal>09 — Réservation & contact</span>
+        <h2 id="resa-title" data-split data-reveal="fade">Votre table <em>vous attend.</em></h2>
+        <p class="muted measure" data-reveal>{site.reservation.note} Eva, Jhonny et toute l’équipe se réjouissent de vous accueillir.</p>
+        <div class="channels">
+          <a class="channel" href={c.whatsapp} target="_blank" rel="noopener" data-reveal><Icon name="whatsapp" /><div><small>WhatsApp · SMS</small><strong>Écrire à Madriz</strong></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="channel" href={`tel:${c.phoneE164}`} data-reveal><Icon name="phone" /><div><small>Téléphone</small><strong>{c.phoneDisplay}</strong></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="channel" href={`mailto:${c.email}`} data-reveal><Icon name="mail" /><div><small>E-mail</small><strong>{c.email}</strong></div><span class="go" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <aside class="booking-aside" data-reveal aria-labelledby="hours-title">
+        <div class="motif" aria-hidden="true"></div>
+        <div style="position:relative">
+          <span class="eyebrow">Horaires</span>
+          <h3 id="hours-title">Le service</h3>
+          <Hours />
+          <p class="note">{site.hoursNote}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <Lightbox />
+</Base>

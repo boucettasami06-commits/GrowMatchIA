@@ -1,0 +1,167 @@
+# Madriz Bistro — site officiel
+
+Site vitrine de **Madriz Bistro**, Route des Sommets de Crans 5, 3963 Crans-Montana.
+Site statique généré avec [Astro](https://astro.build) : pages HTML pré-rendues, très rapides, sans base de données. Il s'héberge sur n'importe quel hébergeur statique (Netlify, Vercel, Cloudflare Pages, Infomaniak…).
+
+---
+
+## Démarrer
+
+```bash
+npm install          # une seule fois
+npm run dev          # serveur de développement → http://localhost:4321
+npm run build        # génère le site final dans dist/
+npm run preview      # sert dist/ en local pour vérifier le build
+npm run images       # (ré)optimise les photos de photos-originals/
+```
+
+Node.js 20 ou plus récent est requis.
+
+---
+
+## Pages et URL
+
+Les URL de l'ancien site WordPress sont **toutes conservées** (référencement, liens partagés, fiche Google) :
+
+| URL | Page | Source |
+|---|---|---|
+| `/` | Accueil (hero, univers, chef, philosophie, cuisine, intérieur, vins, galerie, accès, réservation) | `src/pages/index.astro` |
+| `/about-us/` | Notre histoire : la maison, le chef Jhonny Setjo (parcours), philosophie, Eva Morella et les vins | `src/pages/about-us.astro` |
+| `/restaurant-crans-montana/` | Le restaurant : salle, terrasses, Crans-Montana | `src/pages/restaurant-crans-montana.astro` |
+| `/menu/` | La carte complète (plats, prix, allergènes) + PDF officiel | `src/pages/menu.astro` |
+| `/galerie/` | Galerie photo filtrable (nouvelle page) | `src/pages/galerie.astro` |
+| `/blog/` | Presse et actualités | `src/pages/blog.astro` |
+| `/post-1/`, `/post-2/`, `/post-3/` | Articles (anciennes URL WordPress) | `src/pages/[post].astro` |
+| `/contact/` | Contact, réservation, horaires, plan | `src/pages/contact.astro` |
+| `/admin/` | Back-office (Decap CMS) | `public/admin/` |
+
+Le plan du site (`/sitemap-index.xml`) et `robots.txt` sont générés automatiquement.
+
+---
+
+## Modifier le contenu
+
+Tout le contenu éditable est dans **`src/data/`**, au format JSON. Deux façons de le modifier.
+
+### 1. Sans coder : le back-office `/admin/`
+
+Le site embarque [Decap CMS](https://decapcms.org) : une interface en français où l'on modifie les textes, horaires, la carte et les actualités. Chaque enregistrement crée un commit Git, et l'hébergeur reconstruit le site automatiquement (1 à 2 minutes).
+
+| Rubrique du back-office | Ce qu'on y modifie | Fichier |
+|---|---|---|
+| Réglages → Coordonnées, horaires & réseaux | téléphone, e-mail, adresse, horaires, note de réservation, réseaux sociaux, PDF de la carte | `src/data/site.json` |
+| Réglages → La carte | sections, plats, descriptions, prix, allergènes, notes | `src/data/menu.json` |
+| Textes → Maison, chef, Eva | textes de présentation, parcours du chef, citations, régions viticoles | `src/data/story.json` |
+| Actualités & presse | articles de la page Presse | `src/data/posts.json` |
+
+**Mise en service** (une fois, par la personne qui gère l'hébergement) :
+
+- **Netlify** : activer *Identity* puis *Git Gateway* dans les réglages du site, inviter les utilisateurs (e-mail). C'est la configuration par défaut (`backend: git-gateway` dans `public/admin/config.yml`).
+- **Autre hébergeur** : remplacer le bloc `backend` de `public/admin/config.yml` par le backend GitHub (`name: github`, `repo: compte/depot`) et configurer une application OAuth, voir la [documentation Decap](https://decapcms.org/docs/backends-overview/).
+- **En local** : lancer `npx decap-server` dans un terminal, `npm run dev` dans un autre, puis ouvrir `http://localhost:4321/admin/`. Les modifications sont écrites directement dans les fichiers.
+
+### 2. En éditant les fichiers
+
+Ouvrir le fichier JSON, modifier le texte entre guillemets, enregistrer, puis `npm run build`. Quelques repères :
+
+- **Horaires** : `site.json` → `hours` (une ligne par groupe de jours ; `"closed": true` pour un jour de fermeture). Les horaires alimentent aussi les données structurées Google (`openingHoursSpecification`) : un seul endroit à tenir à jour.
+- **Nouvelle carte** : mettre à jour `menu.json` (`season`, sections, plats), déposer le nouveau PDF dans `public/documents/` et changer `menuPdf` dans `site.json`.
+- **Parcours du chef** : `story.json` → `chef.timeline`. Chaque étape a un champ `publish` : seules celles à `true` s'affichent. L'étape *Luis Irízar Eskola* est en `false` tant que la formation n'est pas confirmée par une source (voir plus bas).
+
+---
+
+## Photos
+
+### Organisation
+
+```
+photos-originals/<catégorie>/<nom>.jpg|png|webp   ← fichiers sources (meilleure qualité disponible)
+public/images/madriz/<catégorie>/<nom>-<largeur>.avif|.webp   ← versions générées (ne pas éditer)
+src/data/images.json   ← manifeste généré : tailles, ratio, aperçu flou
+src/data/photos.json   ← textes alternatifs (accessibilité), légendes, présence en galerie
+```
+
+Catégories : `chef-jhonny`, `eva-morella`, `restaurant-interieur`, `restaurant-exterieur`, `gastronomie`, `vins-et-champagnes`, `crans-montana`, `identite`.
+
+La provenance et le statut des droits de **chaque** photo sont documentés dans **[`PHOTO_SOURCES.md`](PHOTO_SOURCES.md)**. Toutes les photos du site proviennent des médias publiés par Madriz Bistro sur son propre site ; aucune image de banque d'images, d'un autre établissement ou générée par IA n'est utilisée.
+
+### Ajouter ou remplacer une photo
+
+1. Déposer le fichier original (le plus grand possible, idéalement 2400 px de large ou plus) dans `photos-originals/<catégorie>/`, avec un nom en minuscules et tirets, par ex. `chef-jhonny/jhonny-setjo-cuisine.jpg`.
+   Pour **remplacer** une photo existante, garder exactement le même nom de fichier : elle sera mise à jour partout.
+2. Lancer `npm run images`. Le script génère les formats AVIF et WebP en plusieurs largeurs (480 à 2200 px) et met à jour le manifeste. Il ne retraite que les fichiers nouveaux ou modifiés.
+3. Ajouter une entrée dans `src/data/photos.json` avec la clé `catégorie/nom` (sans extension) :
+   ```json
+   "chef-jhonny/jhonny-setjo-cuisine": {
+     "alt": "Le chef Jhonny Setjo dressant une assiette en cuisine",
+     "caption": "En cuisine",
+     "gallery": "cuisine"
+   }
+   ```
+   `gallery` vaut `cuisine`, `salle`, `terrasse`, `vins`, `crans-montana` ou `null` (absent de la galerie).
+4. Pour l'utiliser dans une page : `<Img src="chef-jhonny/jhonny-setjo-cuisine" alt="…" sizes="50vw" />`.
+5. Compléter `PHOTO_SOURCES.md` (source, auteur, statut des droits).
+
+Les images sont servies en AVIF (WebP en repli), en `srcset` responsive, chargées à la demande (*lazy loading*) sauf l'image du hero, avec un aperçu flou pendant le chargement.
+
+---
+
+## Réservation
+
+Le restaurant ne dispose pas de module de réservation en ligne ; le site n'en simule pas. Tous les boutons « Réserver » ouvrent un panneau qui propose les **canaux réels** : WhatsApp, appel téléphonique et e-mail (coordonnées lues dans `site.json`).
+Si un système de réservation (TheFork, Zenchef, SevenRooms…) est mis en place, il suffit d'ajouter son lien dans `src/components/ReserveDialog.astro` et dans `site.json`.
+
+---
+
+## Architecture technique
+
+```
+src/
+  layouts/Base.astro        squelette HTML, SEO (title, meta, Open Graph, canonical), JSON-LD Restaurant
+  components/               Header, Footer, Img (picture AVIF/WebP), Hours, ReserveDialog, Lightbox, PageHero, Monogram (logo SVG), Icon
+  pages/                    une page = un fichier
+  data/                     contenu éditable (JSON)
+  lib/img.ts                accès au manifeste d'images
+  scripts/main.js           interactions (JS natif, sans dépendance)
+  styles/global.css         variables (couleurs, typo, espacements), base, composants
+  styles/sections.css       mises en page des sections
+public/
+  fonts/                    Cormorant Garamond + Jost, auto-hébergées (aucun appel à Google Fonts)
+  images/madriz/            images optimisées (générées)
+  video/                    vidéo d’ambiance (H.264, 720p, sans son, 2,2 Mo)
+  documents/                PDF de la carte
+  admin/                    back-office Decap CMS
+scripts/optimize-images.mjs pipeline d'images (sharp)
+photos-originals/           photos sources
+```
+
+**Direction artistique** — palette bordeaux `#5a1820`, noyer `#4b3322`, charbon `#120f0d`, crème `#efe6d6`, laiton `#b38f5a` (variables dans `global.css`, `:root`). Typographies : Cormorant Garamond (titres) et Jost (texte). Motif *kawung* en filigrane, clin d'œil aux origines balinaises du chef ; œillet madrilène issu du logo.
+
+**Animations** — révélation des titres mot par mot, rideau sur les images, parallaxe légère, header qui s'assombrit au défilement, menu mobile plein écran, carrousel, lightbox. Tout est en CSS/JS natif, piloté par `IntersectionObserver` et `requestAnimationFrame`, et **désactivé automatiquement** si le visiteur a demandé la réduction des animations dans son système.
+
+**SEO** — un `<h1>` par page, hiérarchie H2/H3, `title` et `description` propres à chaque page, Open Graph / Twitter, URL canoniques, sitemap, données structurées `Restaurant` (adresse, horaires, téléphone, menu, réseaux), `Menu`, `Person` (chef) et `BlogPosting`.
+
+**Accessibilité** — contrastes AA, navigation au clavier, lien d'évitement, focus visibles, `aria` sur les composants interactifs, textes alternatifs descriptifs, `<dialog>` natif, `inert` sur le menu fermé.
+
+**Performance** — HTML statique, aucun framework JS côté client (≈ 12 Ko de JS non compressé), polices préchargées en WOFF2, images AVIF responsive, vidéo et carte Google chargées seulement à l'affichage ou au clic.
+
+---
+
+## Déploiement
+
+Commande de build `npm run build`, dossier publié `dist/`.
+Sur Netlify / Vercel / Cloudflare Pages : connecter le dépôt Git, ces réglages sont détectés automatiquement.
+Le domaine est déclaré dans `astro.config.mjs` (`site`) et `src/data/site.json` (`url`).
+
+---
+
+## Points à confirmer par le restaurant
+
+Ces éléments n'ont pas pu être vérifiés par une source publique et ont été **laissés de côté ou signalés** plutôt qu'inventés :
+
+1. **Formation à la Luis Irízar Eskola** (Saint-Sébastien) : mentionnée dans le brief, mais aucune source publique trouvée. Étape présente dans `story.json` avec `"publish": false` ; passer à `true` une fois confirmée.
+2. **Intitulés exacts et dates** des postes chez DiverXO, StreetXO et au Four Seasons Madrid : le site reprend uniquement les formulations des sources (que.es 2021, Gastroeconomy 2015, Gault&Millau 2024). Aucune date précise n'est affichée faute de source.
+3. **Horaires** : ceux de l'ancien site (lundi-mardi soir, mercredi fermé, jeudi-dimanche midi et soir). À ajuster selon la saison.
+4. **Droits photo** : voir les lignes « À confirmer » de `PHOTO_SOURCES.md` (photographes à créditer, images retouchées, aquarelles).
+5. **Allergènes** : trois mentions étaient annotées « à vérifier » dans le PDF officiel de la carte ; elles ont été omises du site en attendant confirmation.
+6. **Lien téléphone de l'ancien site** : il appelait `+41 77 22 69 98 65` (un chiffre en trop). Le nouveau site utilise `+41 77 269 98 65`.

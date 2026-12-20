@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import '../styles/sections.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ReserveDialog from '../components/ReserveDialog.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string; // chemin absolu d'une image Open Graph
+  footerCta?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+const { title, description = site.defaultDescription, image = '/og-madriz.jpg', footerCta = true, jsonLd = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image, site.url).href;
+const c = site.contact;
+
+const dayMap: Record<string, string> = { Monday: 'Mo', Tuesday: 'Tu', Wednesday: 'We', Thursday: 'Th', Friday: 'Fr', Saturday: 'Sa', Sunday: 'Su' };
+const restaurant = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': `${site.url}/#restaurant`,
+  name: site.name,
+  alternateName: 'Madriz',
+  url: `${site.url}/`,
+  image: [ogImage],
+  logo: new URL('/icon-512.png', site.url).href,
+  description: site.defaultDescription,
+  telephone: c.phoneE164,
+  email: c.email,
+  servesCuisine: site.servesCuisine,
+  acceptsReservations: true,
+  menu: `${site.url}/menu/`,
+  hasMenu: `${site.url}/menu/`,
+  foundingDate: site.foundingDate,
+  founder: [
+    { '@type': 'Person', name: 'Jhonny Setjo', jobTitle: 'Chef' },
+    { '@type': 'Person', name: 'Eva Morella', jobTitle: 'Sommelière et responsable de salle' },
+  ],
+  address: { '@type': 'PostalAddress', streetAddress: c.street, postalCode: c.postalCode, addressLocality: c.city, addressRegion: c.region, addressCountry: c.countryCode },
+  hasMap: c.mapsLink,
+  openingHoursSpecification: site.hours.flatMap((h) => h.slots.map((s) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days.map((d) => `https://schema.org/${d}`), opens: s[0], closes: s[1] }))),
+  openingHours: site.hours.flatMap((h) => h.slots.map((s) => `${h.days.map((d) => dayMap[d]).join(',')} ${s[0]}-${s[1]}`)),
+  sameAs: [site.social.instagram, site.social.facebook],
+};
+const ld = [restaurant, ...jsonLd];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#120f0d" />
+    <meta name="color-scheme" content="dark light" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="fr_CH" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Madriz Bistro, Crans-Montana" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="preload" href="/fonts/cormorant-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      // Animations activées uniquement si JS disponible et mouvement non réduit
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+      document.documentElement.classList.add('js');
+    </script>
+    <style is:inline>
+      .js-motion [data-split]:not(.is-split) { opacity: 0; }
+    </style>
+    {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <Header />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Footer cta={footerCta} />
+    <button type="button" class="btn btn--brass reserve-float" data-reserve data-reserve-float>Réserver une table</button>
+    <ReserveDialog />
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

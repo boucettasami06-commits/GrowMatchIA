@@ -1,0 +1,57 @@
+{
+  "posts": [
+    {
+      "slug": "post-3",
+      "kind": "Presse",
+      "date": "2024-09-14",
+      "title": "« Nouveau resto espagnol à Crans-Montana » — Gault&Millau",
+      "excerpt": "Nous sommes très heureux de l’article publié par le Gault&Millau. Très bon accueil par le guide pour la présentation de notre projet.",
+      "image": "gastronomie/paella-joue-de-boeuf-champignons",
+      "body": [
+        "Nous sommes très heureux de l’article publié par le Gault&Millau. Très bon accueil par le guide pour la présentation de notre projet."
+      ],
+      "quote": {
+        "text": "Le Madriz Bistro fait son entrée sur la scène culinaire de Crans-Montana. Voilà une super nouvelle table !",
+        "author": "Siméon Calame, Gault&Millau — 14 septembre 2024"
+      },
+      "link": {
+        "label": "Lire l’article complet sur gaultmillau.ch",
+        "url": "https://www.gaultmillau.ch/fr/les-news/nouveau-resto-espagnol-a-crans-montana-745014"
+      },
+      "outro": "Merci beaucoup, nous vous attendons à Madriz !"
+    },
+    {
+      "slug": "post-2",
+      "kind": "Presse",
+      "date": "2025-02-08",
+      "title": "Crans-Montana, la station des gastronomes ?",
+      "excerpt": "Grands chefs, ouvertures, folle diversité : la station valaisanne bouge beaucoup cet hiver. Décryptage du Gault&Millau.",
+      "image": "crans-montana/etang-grenon-crans-montana",
+      "body": [
+        "Grands chefs, ouvertures, folle diversité : la station valaisanne bouge beaucoup cet hiver. Dans son décryptage consacré à la vitalité culinaire de Crans-Montana, le Gault&Millau cite le Madriz Bistro parmi les ouvertures marquantes de la station."
+      ],
+      "quote": {
+        "text": "Jhonny Setjo a ouvert en août 2024 le Madriz Bistro. Cuisine espagnole et bonheur dans l’assiette !",
+        "author": "Siméon Calame, Gault&Millau — 8 février 2025"
+      },
+      "link": {
+        "label": "Lire l’article complet sur gaultmillau.ch",
+        "url": "https://www.gaultmillau.ch/fr/les-news/crans-montana-la-station-des-gastronomes-788707"
+      },
+      "outro": "Merci beaucoup, encore une fois, pour leur soutien et leur reconnaissance !"
+    },
+    {
+      "slug": "post-1",
+      "kind": "Actualité",
+      "date": "2025-04-21",
+      "title": "Une deuxième terrasse devant l’étang Grenon",
+      "excerpt": "Nous vous informons de l’ouverture d’une deuxième terrasse devant l’étang Grenon, prévue pour la première semaine de juin 2025.",
+      "image": "restaurant-exterieur/terrasse-ete",
+      "body": [
+        "Nous vous informons de l’ouverture d’une deuxième terrasse devant l’étang Grenon. L’ouverture est prévue pour la première semaine de juin.",
+        "Nous prévoyons de commencer l’assemblage en mai 2025 et resterons ouverts, si le temps le permet, jusqu’en septembre 2025.",
+        "Dans les semaines à venir, nous vous informerons des horaires d’ouverture, du menu et des événements prévus pour l’été."
+      ]
+    }
+  ]
+}

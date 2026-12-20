@@ -1,0 +1,220 @@
+# ---------------------------------------------------------------------------
+# Decap CMS — back-office de Madriz Bistro
+# Permet de modifier sans coder : coordonnées, horaires, carte, PDF du menu,
+# textes de présentation (chef, Eva, maison) et actualités/presse.
+# Chaque enregistrement crée un commit Git ; l'hébergeur reconstruit le site.
+#
+# Configuration du backend : voir README.md (Netlify Identity + Git Gateway,
+# ou backend GitHub). En local : `npx decap-server` puis /admin/.
+# ---------------------------------------------------------------------------
+backend:
+  name: git-gateway
+  branch: main
+local_backend: true
+locale: fr
+media_folder: public/documents
+public_folder: /documents
+site_url: https://restaurantmadriz.com
+display_url: https://restaurantmadriz.com
+
+collections:
+  - name: reglages
+    label: Réglages du restaurant
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Coordonnées, horaires & réseaux
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: name, label: Nom, widget: string }
+          - { name: url, label: URL du site, widget: string }
+          - { name: shortName, label: Nom court, widget: string }
+          - { name: locality, label: Localité, widget: string }
+          - { name: country, label: Pays, widget: string }
+          - { name: baseline, label: Ligne de lieu (hero), widget: string }
+          - { name: signature, label: Signature (hero), widget: string }
+          - { name: intro, label: Sous-titre (hero), widget: text }
+          - { name: defaultDescription, label: Description SEO par défaut, widget: text }
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: phoneDisplay, label: Téléphone (affiché), widget: string }
+              - { name: phoneE164, label: "Téléphone (format +41…, sans espaces)", widget: string }
+              - { name: whatsapp, label: Lien WhatsApp, widget: string }
+              - { name: email, label: E-mail, widget: string }
+              - { name: street, label: Rue, widget: string }
+              - { name: postalCode, label: NPA, widget: string }
+              - { name: city, label: Localité, widget: string }
+              - { name: region, label: Canton, widget: string }
+              - { name: countryCode, label: Code pays, widget: string }
+              - { name: mapsLink, label: Lien Google Maps (itinéraire), widget: string }
+              - { name: mapsEmbed, label: URL d’intégration Google Maps, widget: string }
+              - { name: googleProfile, label: Fiche Google, widget: string }
+              - { name: parking, label: Information parking, widget: string }
+          - name: reservation
+            label: Réservation
+            widget: object
+            fields:
+              - { name: note, label: Texte d’information, widget: text }
+              - { name: primaryLabel, label: Libellé bouton principal, widget: string }
+              - { name: secondaryLabel, label: Libellé bouton secondaire, widget: string }
+          - name: hours
+            label: Horaires
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: "Libellé (ex. Jeudi — dimanche)", widget: string }
+              - name: days
+                label: Jours (pour Google)
+                widget: select
+                multiple: true
+                options: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+              - name: slots
+                label: "Services (laisser vide = fermé)"
+                widget: list
+                field: { name: slot, label: "Service (2 valeurs HH:MM : ouverture, fermeture)", widget: list, field: { name: time, label: Heure, widget: string } }
+          - { name: hoursNote, label: Note sous les horaires, widget: string }
+          - name: social
+            label: Réseaux sociaux
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram Madriz, widget: string }
+              - { name: facebook, label: Facebook Madriz, widget: string }
+              - { name: chefInstagram, label: Instagram de Jhonny, widget: string }
+              - { name: evaInstagram, label: Instagram d’Eva, widget: string }
+          - name: menuPdf
+            label: Carte en PDF
+            widget: object
+            fields:
+              - { name: label, label: "Titre (ex. Carte Hiver 2026–27)", widget: string }
+              - { name: url, label: Fichier PDF, widget: file }
+              - { name: sizeLabel, label: Mention, widget: string }
+          - { name: servesCuisine, label: Types de cuisine (SEO), widget: list }
+          - { name: foundingDate, label: "Date d’ouverture (AAAA-MM)", widget: string }
+
+      - name: menu
+        label: La carte (plats & prix)
+        file: src/data/menu.json
+        format: json
+        fields:
+          - { name: title, label: Titre de la carte, widget: string }
+          - { name: source, label: Note interne de source, widget: string, required: false }
+          - { name: currency, label: Devise, widget: string, default: CHF }
+          - name: sections
+            label: Rubriques
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: id, label: "Identifiant (sans espace)", widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: titleEn, label: Titre anglais, widget: string }
+              - name: items
+                label: Plats
+                widget: list
+                summary: "{{fields.name}} — {{fields.price}}"
+                fields:
+                  - { name: name, label: Nom du plat, widget: string }
+                  - { name: en, label: Traduction anglaise, widget: string }
+                  - { name: price, label: "Prix (ex. 34.00)", widget: string }
+                  - { name: allergens, label: "Codes allergènes séparés par des espaces (ex. V G N)", widget: string }
+                  - { name: note, label: Mention (facultatif), widget: string, required: false }
+          - { name: allergens, label: Légende des allergènes, widget: object, fields: [ { name: V, label: V, widget: string }, { name: A, label: A, widget: string }, { name: P, label: P, widget: string }, { name: C, label: C, widget: string }, { name: M, label: M, widget: string }, { name: G, label: G, widget: string }, { name: E, label: E, widget: string }, { name: L, label: L, widget: string }, { name: N, label: N, widget: string }, { name: AR, label: AR, widget: string }, { name: S, label: S, widget: string }, { name: SE, label: SE, widget: string }, { name: CE, label: CE, widget: string }, { name: MU, label: MU, widget: string }, { name: SU, label: SU, widget: string }, { name: CH, label: CH, widget: string }, { name: VG, label: VG, widget: string }, { name: SG, label: SG, widget: string } ] }
+          - { name: origins, label: Origine des produits, widget: list }
+          - { name: footnote, label: Note de bas de carte, widget: text }
+
+  - name: textes
+    label: Textes de présentation
+    editor: { preview: false }
+    files:
+      - name: story
+        label: Maison, chef, philosophie, cuisine, Eva
+        file: src/data/story.json
+        format: json
+        fields:
+          - { name: _note, label: Note interne, widget: hidden }
+          - name: maison
+            label: La maison
+            widget: object
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: lead, label: Chapeau, widget: text }
+              - { name: paragraphs, label: Paragraphes, widget: list, field: { name: p, label: Paragraphe, widget: text } }
+          - name: chef
+            label: Le chef
+            widget: object
+            fields:
+              - { name: name, label: Nom, widget: string }
+              - { name: role, label: Rôle, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: lead, label: Chapeau, widget: text }
+              - { name: paragraphs, label: Paragraphes, widget: list, field: { name: p, label: Paragraphe, widget: text } }
+              - name: timeline
+                label: Parcours (n’afficher que les étapes vérifiées)
+                widget: list
+                summary: "{{fields.place}} — {{fields.title}}"
+                fields:
+                  - { name: publish, label: Afficher sur le site, widget: boolean, default: true }
+                  - { name: place, label: Lieu, widget: string }
+                  - { name: title, label: Titre, widget: string }
+                  - { name: text, label: Texte, widget: text }
+                  - { name: sources, label: Sources (interne), widget: list, required: false }
+                  - { name: _todo, label: À faire (interne), widget: string, required: false }
+              - { name: pressQuote, label: Citation presse, widget: object, fields: [ { name: text, label: Citation, widget: text }, { name: source, label: Source, widget: string }, { name: date, label: Date, widget: string }, { name: url, label: Lien, widget: string } ] }
+              - { name: ownQuote, label: Citation du chef, widget: object, fields: [ { name: text, label: Citation, widget: text }, { name: source, label: Source, widget: string }, { name: url, label: Lien, widget: string } ] }
+          - name: philosophy
+            label: Philosophie
+            widget: object
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: text, label: Texte, widget: text }
+              - { name: values, label: Valeurs, widget: list, fields: [ { name: word, label: Mot, widget: string }, { name: text, label: Texte, widget: string } ] }
+          - name: cuisine
+            label: La cuisine
+            widget: object
+            fields:
+              - { name: eyebrow, label: Surtitre, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: lead, label: Chapeau, widget: text }
+              - { name: text, label: Texte, widget: text }
+              - { name: origins, label: Origines, widget: list, fields: [ { name: place, label: Lieu, widget: string }, { name: text, label: Texte, widget: string } ] }
+          - name: eva
+            label: Eva Morella & les vins
+            widget: object
+            fields:
+              - { name: name, label: Nom, widget: string }
+              - { name: role, label: Rôle, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: lead, label: Chapeau, widget: string }
+              - { name: paragraphs, label: Paragraphes, widget: list, field: { name: p, label: Paragraphe, widget: text } }
+              - { name: milestones, label: Repères, widget: list, fields: [ { name: label, label: Intitulé, widget: string }, { name: text, label: Texte, widget: string } ] }
+              - { name: wine, label: La carte des vins, widget: object, fields: [ { name: title, label: Titre, widget: string }, { name: text, label: Texte, widget: text }, { name: regions, label: Régions, widget: list, fields: [ { name: name, label: Région, widget: string }, { name: text, label: Texte, widget: string } ] } ] }
+              - { name: sources, label: Sources (interne), widget: list, required: false }
+
+  - name: actualites
+    label: Presse & actualités
+    editor: { preview: false }
+    files:
+      - name: posts
+        label: Articles
+        file: src/data/posts.json
+        format: json
+        fields:
+          - name: posts
+            label: Articles
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            fields:
+              - { name: slug, label: "Adresse (ex. post-4)", widget: string }
+              - { name: kind, label: Type, widget: select, options: [Presse, Actualité, Événement] }
+              - { name: date, label: Date, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+              - { name: title, label: Titre, widget: string }
+              - { name: excerpt, label: Résumé, widget: text }
+              - { name: image, label: "Photo (clé de la photothèque, ex. gastronomie/salade-russe)", widget: string }
+              - { name: body, label: Paragraphes, widget: list, field: { name: p, label: Paragraphe, widget: text } }
+              - { name: quote, label: Citation, widget: object, required: false, fields: [ { name: text, label: Citation, widget: text }, { name: author, label: Auteur, widget: string } ] }
+              - { name: link, label: Lien externe, widget: object, required: false, fields: [ { name: label, label: Libellé, widget: string }, { name: url, label: URL, widget: string } ] }
+              - { name: outro, label: Conclusion, widget: string, required: false }

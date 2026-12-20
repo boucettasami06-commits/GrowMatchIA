@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+madriz-site.zip
+.DS_Store

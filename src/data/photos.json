@@ -1,0 +1,46 @@
+{
+  "_note": "Textes alternatifs et légendes de chaque photo. La clé correspond au chemin dans photos-originals/ (sans extension). 'gallery' = catégorie dans la galerie (null = non affichée).",
+  "chef-jhonny/jhonny-setjo-portrait": { "alt": "Portrait du chef Jhonny Setjo en veste noire, crête rouge, souriant", "caption": "Jhonny Setjo, chef et co-fondateur", "gallery": null },
+  "eva-morella/eva-morella-portrait": { "alt": "Portrait d’Eva Morella, sommelière et responsable de salle de Madriz Bistro", "caption": "Eva Morella, salle & sommelière", "gallery": null },
+  "vins-et-champagnes/vega-sicilia-unico-2009-service": { "alt": "Service d’une bouteille de Vega Sicilia Único 2009 au comptoir de Madriz Bistro", "caption": "Vega Sicilia Único 2009, Ribera del Duero", "gallery": "vins" },
+
+  "restaurant-interieur/salle-soir-panoramique": { "alt": "Salle de Madriz Bistro le soir : poutres apparentes, banquettes en fourrure, grande table en bois massif et suspensions lumineuses", "caption": "La salle, le soir", "gallery": "salle" },
+  "restaurant-interieur/salle-soir-verticale": { "alt": "Grande table en bois massif, chaises noires et boiseries du chalet à la lumière du soir", "caption": "Boiseries et lumière tamisée", "gallery": "salle" },
+  "restaurant-interieur/salle-bar-poutres": { "alt": "Vue d’ensemble de la salle en journée : poutres anciennes, comptoir en bois, sol en terre cuite et œillets rouges", "caption": "Poutres anciennes et comptoir", "gallery": "salle" },
+  "restaurant-interieur/salle-table-tournesols": { "alt": "Table dressée avec tournesols sous la charpente du chalet", "caption": "Table dressée", "gallery": "salle" },
+  "restaurant-interieur/banquette-oeillet": { "alt": "Coin banquette à la lumière d’une applique, œillet rouge sur la table", "caption": "L’œillet, emblème madrilène", "gallery": "salle" },
+  "restaurant-interieur/table-bois-sculpte": { "alt": "Table au pied en bois sculpté et banquettes en fourrure", "caption": "Bois sculpté et fourrures", "gallery": "salle" },
+  "restaurant-interieur/roses-table-video": { "alt": "Bouquet de roses rouges sur une table en bois", "caption": "Détail de table", "gallery": "salle" },
+  "restaurant-interieur/salle-cuisine-ouverte-video": { "alt": "La salle et le comptoir de Madriz Bistro, tables dressées", "caption": "La salle et le comptoir", "gallery": null },
+  "restaurant-interieur/oeillets-vase-video": { "alt": "Œillets rouges dans un vase en céramique noire sur une table en bois", "caption": "Œillets rouges", "gallery": "salle" },
+
+  "restaurant-exterieur/enseigne-madriz-bistro": { "alt": "Enseigne en bois « Madriz Bistro » sur la façade blanche, paniers et fleurs séchées", "caption": "L’enseigne", "gallery": "terrasse" },
+  "restaurant-exterieur/terrasse-ete": { "alt": "Terrasse de Madriz Bistro face à l’étang Grenon, façade en bois et guirlande lumineuse", "caption": "La terrasse, face à l’étang Grenon", "gallery": "terrasse" },
+  "restaurant-exterieur/terrasse-hiver": { "alt": "Terrasse d’hiver : fauteuils garnis de fourrures et plaids, neige en arrière-plan", "caption": "La terrasse en hiver", "gallery": "terrasse" },
+  "restaurant-exterieur/terrasse-paniers-video": { "alt": "Terrasse ensoleillée, paniers tressés suspendus et façade de chalet", "caption": "La terrasse au soleil", "gallery": "terrasse" },
+  "restaurant-exterieur/terrasse-soir-video": { "alt": "La terrasse de Madriz à la tombée du jour : guirlandes lumineuses, façade en bois, tables dressées avec plaids et fourrures", "caption": "La terrasse à la tombée du jour", "gallery": "terrasse" },
+
+  "crans-montana/etang-grenon-crans-montana": { "alt": "L’étang Grenon à Crans-Montana à l’heure bleue, lettres CRANS MONTANA illuminées et Alpes en arrière-plan", "caption": "L’étang Grenon, à quelques pas", "gallery": "crans-montana" },
+  "crans-montana/etang-grenon-alpes-video": { "alt": "L’étang Grenon et les sommets enneigés des Alpes valaisannes", "caption": "Les Alpes valaisannes", "gallery": "crans-montana" },
+
+  "gastronomie/jamon-iberico-bellota": { "alt": "Assiette de jamón ibérico de bellota présentée à la main sur une céramique bleue", "caption": "Jamón ibérico de bellota", "gallery": "cuisine" },
+  "gastronomie/paella-noire-calamars": { "alt": "Paella noire à l’encre de seiche, calamars et points d’aïoli", "caption": "Paella noire, calamars", "gallery": "cuisine" },
+  "gastronomie/cabillaud-fenouil-yuzu-palourdes": { "alt": "Cabillaud, sauce fenouil et yuzu, palourdes, dans une assiette creuse à motifs", "caption": "Cabillaud, fenouil, yuzu et palourdes", "gallery": "cuisine" },
+  "gastronomie/salade-russe": { "alt": "Salade russe revisitée dans une assiette en céramique texturée", "caption": "Salade russe", "gallery": "cuisine" },
+  "gastronomie/steak-tartare": { "alt": "Steak tartare dressé sur une assiette en grès verte", "caption": "Steak tartare", "gallery": "cuisine" },
+  "gastronomie/poulpe-grille": { "alt": "Tentacule de poulpe grillé, purée et éclats croustillants sur assiette striée", "caption": "Poulpe grillé", "gallery": "cuisine" },
+  "gastronomie/croquetas-ragout-boeuf": { "alt": "Croquetas de ragoût de bœuf, tartare de tomate et lard sur planche en bois", "caption": "Croquetas de ragoût de bœuf", "gallery": "cuisine" },
+  "gastronomie/chipirones-encre": { "alt": "Chipirons à la sauce à l’encre de seiche", "caption": "Chipirons à l’encre", "gallery": "cuisine" },
+  "gastronomie/paella-joue-de-boeuf-champignons": { "alt": "Paella à la joue de bœuf et aux champignons, vue du dessus", "caption": "Paella à la joue de bœuf, champignons", "gallery": "cuisine" },
+  "gastronomie/cachopo": { "alt": "Cachopo maison sur assiette en céramique bleue et blanche", "caption": "Cachopo maison", "gallery": "cuisine" },
+  "gastronomie/croquetas-champignons-truffe": { "alt": "Croquetas aux champignons et à la truffe sur assiette noire", "caption": "Croquetas champignons & truffe", "gallery": "cuisine" },
+  "gastronomie/creation-assiette-noire": { "alt": "Création du chef dressée dans une assiette creuse, légumes et fleurs comestibles", "caption": "Création du chef", "gallery": "cuisine" },
+  "gastronomie/creation-crabe-curry": { "alt": "Crabe à carapace molle frit sur une sauce jaune parfumée", "caption": "Création du chef", "gallery": "cuisine" },
+  "gastronomie/creation-mijote-cocotte": { "alt": "Plat mijoté dans un bol en céramique, à côté d’une cocotte turquoise, sur bois", "caption": "Création du chef", "gallery": "cuisine" },
+  "gastronomie/creation-assiette-pierre": { "alt": "Création du chef dressée sur une assiette en pierre, purée et légumes rôtis", "caption": "Création du chef", "gallery": "cuisine" },
+  "gastronomie/creation-salade-fleurs": { "alt": "Salade fraîche aux fleurs comestibles dans un bol en céramique à motifs bleus", "caption": "Création du chef", "gallery": "cuisine" },
+
+  "identite/aquarelle-madrid-metropolis": { "alt": "Aquarelle de Madrid : la coupole de l’édifice Metrópolis et la Gran Vía au coucher du soleil", "caption": "Madrid — illustration de la carte Madriz", "gallery": null },
+  "identite/aquarelle-bali": { "alt": "Aquarelle de Bali : rizières en terrasses, palmiers et volcan", "caption": "Bali — illustration Madriz", "gallery": null },
+  "identite/texture-motif": { "alt": "", "caption": "", "gallery": null }
+}

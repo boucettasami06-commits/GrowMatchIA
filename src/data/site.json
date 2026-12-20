@@ -1,0 +1,91 @@
+{
+  "name": "Madriz Bistro",
+  "shortName": "Madriz",
+  "url": "https://restaurantmadriz.com",
+  "locality": "Crans-Montana",
+  "country": "Suisse",
+  "baseline": "Crans-Montana — Switzerland",
+  "signature": "L’Espagne dans l’âme. Les Alpes en horizon.",
+  "intro": "Une cuisine de caractère, entre Méditerranée et Asie, imaginée par le chef Jhonny Setjo.",
+  "defaultDescription": "Madriz Bistro, restaurant à Crans-Montana : la cuisine de caractère du chef Jhonny Setjo, entre Méditerranée et Asie, et la sélection de vins d’Eva Morella. Terrasse sur l’étang Grenon.",
+  "contact": {
+    "phoneDisplay": "+41 77 269 98 65",
+    "phoneE164": "+41772699865",
+    "whatsapp": "https://wa.me/41772699865",
+    "email": "madrizbistro@gmail.com",
+    "street": "Route des Sommets de Crans 5",
+    "postalCode": "3963",
+    "city": "Crans-Montana",
+    "region": "Valais",
+    "countryCode": "CH",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Madriz+Bistro+Route+des+Sommets+de+Crans+5+3963+Crans-Montana",
+    "mapsEmbed": "https://www.google.com/maps?q=Madriz+Bistro,+Route+des+Sommets+de+Crans+5,+3963+Crans-Montana&output=embed",
+    "googleProfile": "https://g.co/kgs/aTvtDTW",
+    "parking": "Places de parking réservées à nos clients, juste à côté du restaurant."
+  },
+  "reservation": {
+    "note": "Pour toute réservation, contactez-nous directement par WhatsApp, SMS ou téléphone.",
+    "primaryLabel": "Réserver par WhatsApp",
+    "secondaryLabel": "Nous appeler"
+  },
+  "hours": [
+    {
+      "label": "Lundi & mardi",
+      "days": [
+        "Monday",
+        "Tuesday"
+      ],
+      "slots": [
+        [
+          "18:30",
+          "21:30"
+        ]
+      ]
+    },
+    {
+      "label": "Mercredi",
+      "days": [
+        "Wednesday"
+      ],
+      "slots": []
+    },
+    {
+      "label": "Jeudi — dimanche",
+      "days": [
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "slots": [
+        [
+          "12:00",
+          "14:30"
+        ],
+        [
+          "18:30",
+          "21:30"
+        ]
+      ]
+    }
+  ],
+  "hoursNote": "Horaires susceptibles d’évoluer selon la saison : en cas de doute, appelez-nous.",
+  "social": {
+    "instagram": "https://www.instagram.com/madrizbistro/",
+    "facebook": "https://www.facebook.com/Madrizbistro",
+    "chefInstagram": "https://www.instagram.com/jhonnysetjo/",
+    "evaInstagram": "https://www.instagram.com/byevix"
+  },
+  "menuPdf": {
+    "label": "Carte Hiver 2026–27",
+    "url": "/documents/madriz-carte-hiver-2026-27.pdf",
+    "sizeLabel": "PDF · 2 pages"
+  },
+  "servesCuisine": [
+    "Méditerranéenne",
+    "Espagnole",
+    "Asiatique",
+    "Tapas"
+  ],
+  "foundingDate": "2024-08"
+}

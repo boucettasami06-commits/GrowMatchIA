@@ -1,0 +1,79 @@
+{
+  "title": "Carte Hiver 2026–27",
+  "source": "Transcription fidèle de la carte officielle « Madriz Hiver 2026-27 » (PDF publié sur restaurantmadriz.com, décembre 2026).",
+  "currency": "CHF",
+  "sections": [
+    {
+      "id": "entrees",
+      "title": "Entrées",
+      "titleEn": "Starters",
+      "items": [
+        { "name": "Jamón ibérico de bellota", "en": "Acorn-fed Iberian ham", "price": "34.00", "allergens": "V G", "note": "Sans pain sur demande" },
+        { "name": "Cecina de wagyu, amandes fumées", "en": "Wagyu cured beef, smoked almonds", "price": "35.00", "allergens": "V G N", "note": "Sans pain ni amandes sur demande" },
+        { "name": "Tartine croustillante, tartare de thon, guacamole japonais, nori", "en": "Crispy toast, tuna tartare, Japanese guacamole, nori — 1 pièce", "price": "14.00", "allergens": "P G S SE" },
+        { "name": "Carpaccio de tomates, vinaigrette méditerranéenne, ventrèche de thon", "en": "Tomato carpaccio, Mediterranean vinaigrette, tuna belly", "price": "23.00", "allergens": "P SU", "note": "Sans thon sur demande" },
+        { "name": "Salade russe, crevettes à l’espagnole, ail et paprika, aïoli noir", "en": "Russian salad, Spanish-style prawns, garlic, paprika, black aioli", "price": "25.00", "allergens": "P C G E SU", "note": "Sans thon ni crevettes sur demande" },
+        { "name": "Salade de papaye, sauce mangue sésame, poulet karaage, cacahuètes frites", "en": "Papaya salad, sesame mango dressing, karaage chicken, fried peanuts", "price": "26.00", "allergens": "A G AR S N SE SU", "note": "Version tofu sur demande" },
+        { "name": "Croquettes de calamars, aïoli citron vert", "en": "Squid croquettes, lime aioli — 5 pièces", "price": "20.00", "allergens": "M G C E P L" },
+        { "name": "Croquettes de pot-au-feu, tomate, poitrine ibérique", "en": "Beef stew croquettes, tomato, Iberian pork belly — 4 pièces", "price": "22.00", "allergens": "V G E L" },
+        { "name": "Tortilla de pommes de terre truffée, oignon caramélisé", "en": "Truffled Spanish omelette, caramelized onion", "price": "24.00", "allergens": "E SU", "note": "Traces de gluten · sans pain sur demande" },
+        { "name": "Aubergine rôtie, sauce teriyaki, sobrasada de Mallorca IGP, fromage manchego", "en": "Roasted aubergine, teriyaki sauce, Mallorca PGI sobrasada, Manchego cheese", "price": "26.00", "allergens": "V G S L SE" }
+      ]
+    },
+    {
+      "id": "riz",
+      "title": "Nos riz",
+      "titleEn": "Our rice",
+      "items": [
+        { "name": "Paella aux légumes de saison", "en": "Seasonal vegetable rice", "price": "32.00", "allergens": "VG SG" },
+        { "name": "Paella noire à l’encre de seiche, calamars et crevettes", "en": "Black rice with squid ink and prawns", "price": "34.00", "allergens": "M C E P CE SU" },
+        { "name": "Paella à la joue de bœuf, champignons", "en": "Slow-cooked beef cheek rice, mushrooms", "price": "36.00", "allergens": "V E CE CH" }
+      ]
+    },
+    {
+      "id": "poisson",
+      "title": "Poisson",
+      "titleEn": "Fish",
+      "items": [
+        { "name": "Poulpe grillé, purée de pommes de terre et beurre, olives noires, huile de paprika", "en": "Grilled octopus, potato purée, black olives, paprika oil", "price": "36.00", "allergens": "M L SU" },
+        { "name": "Tom yum, dim sum de crevettes, sébaste", "en": "Tom yum, prawn dim sum, redfish", "price": "32.00", "allergens": "P C G S CE SE SU M CH" },
+        { "name": "Curry jaune au safran, crabe mou frit, riz jasmin", "en": "Saffron yellow curry, soft-shell crab, jasmine rice", "price": "38.00", "allergens": "C G P S CE SE SU" }
+      ]
+    },
+    {
+      "id": "viande",
+      "title": "Viande",
+      "titleEn": "Meat",
+      "items": [
+        { "name": "Lingot de joue de bœuf et foie gras, tagliatelles à l’aneth", "en": "Beef cheek & foie gras terrine, dill tagliatelle", "price": "42.00", "allergens": "V G E L CE" },
+        { "name": "Rendang, bœuf au curry indonésien, riz jasmin", "en": "Indonesian beef curry, jasmine rice", "price": "38.00", "allergens": "V S CE" },
+        { "name": "Poulet tandoori, déclinaison autour du maïs", "en": "Tandoori chicken, corn in different textures", "price": "32.00", "allergens": "A G" },
+        { "name": "Entrecôte, chimichurri à la mangue, pommes de terre, poivrons rouges caramélisés", "en": "Entrecôte, mango chimichurri, potatoes, caramelized red peppers", "price": "49.00", "allergens": "V" }
+      ]
+    },
+    {
+      "id": "desserts",
+      "title": "Desserts",
+      "titleEn": "Desserts",
+      "items": [
+        { "name": "Cheesecake noisette et spéculoos", "en": "Hazelnut & spéculoos cheesecake", "price": "14.00", "allergens": "G E L N" },
+        { "name": "Churros, sauce à l’Ovomaltine et aux amandes", "en": "Churros, Ovomaltine sauce with almonds — 2 pièces", "price": "12.00", "allergens": "G L N" },
+        { "name": "Bali Sunset, crème coco-citronnelle, sorbet mangue, émulsion mojito", "en": "Coconut & lemongrass cream, mango sorbet, mojito emulsion", "price": "14.00", "allergens": "N" },
+        { "name": "Jhonny’s Apple Strudel, gyozas aux pommes rôties, glace vanille, cannelle", "en": "Roasted apple gyozas, vanilla ice cream & cinnamon", "price": "14.00", "allergens": "G L N" },
+        { "name": "Glace", "en": "Ice cream — 1 boule", "price": "7.00", "allergens": "L SE" },
+        { "name": "Mochi glacé", "en": "Ice cream mochi — 1 pièce", "price": "5.00", "allergens": "SG", "note": "Traces de fruits à coque" }
+      ]
+    }
+  ],
+  "allergens": {
+    "V": "Viande", "A": "Volaille", "P": "Poisson", "C": "Crustacés", "M": "Mollusques",
+    "G": "Gluten", "E": "Œufs", "L": "Lait", "N": "Fruits à coque", "AR": "Arachides",
+    "S": "Soja", "SE": "Sésame", "CE": "Céleri", "MU": "Moutarde", "SU": "Sulfites",
+    "CH": "Champignons", "VG": "Vegan", "SG": "Sans gluten"
+  },
+  "origins": [
+    "Bœuf : Suisse · Porc : Espagne · Poulet : Suisse, France · Foie gras : France",
+    "Thon, crevettes, calamars : Vietnam · Poulpe : Espagne, Maroc · Crabe mou : Bangladesh · Sébaste : Italie"
+  ],
+  "footnote": "Adaptations sur demande, à confirmer avec la cuisine. Allergies ou intolérances : merci de nous en informer avant la commande."
+}

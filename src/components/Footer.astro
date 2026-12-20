@@ -1,0 +1,63 @@
+---
+import Monogram from './Monogram.astro';
+import Hours from './Hours.astro';
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+import nav from '../data/nav.json';
+interface Props { cta?: boolean }
+const { cta = true } = Astro.props;
+const c = site.contact;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="motif" aria-hidden="true"></div>
+  {cta && (
+    <div class="wrap footer-cta">
+      <span class="eyebrow eyebrow--plain" data-reveal>Votre table vous attend</span>
+      <h2 class="title-l" data-split data-reveal="fade">Le temps d’un dîner, <em>Madrid</em> au cœur des Alpes.</h2>
+      <div class="btn-row" data-reveal style="--d:.2s; justify-content:center">
+        <button type="button" class="btn btn--brass" data-reserve>Réserver une table <span class="btn-arrow"></span></button>
+        <a class="btn" href="/menu/">Découvrir la carte</a>
+      </div>
+    </div>
+  )}
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="brand" aria-label="Madriz Bistro — accueil">
+        <Monogram />
+        <span class="brand-word"><strong>MADRIZ</strong><small>Mediterranean &amp; Asian cuisine</small></span>
+      </a>
+      <p>Vous êtes madrilène si vous dites Madriz au lieu de Madrid.</p>
+    </div>
+    <div>
+      <h3>Nous trouver</h3>
+      <address>
+        <a href={c.mapsLink} target="_blank" rel="noopener">{c.street}<br />{c.postalCode} {c.city}<br />{c.region}, Suisse</a>
+      </address>
+      <ul style="margin-top:1.2rem">
+        <li><a href={`tel:${c.phoneE164}`}>{c.phoneDisplay}</a></li>
+        <li><a href={`mailto:${c.email}`}>{c.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <Hours />
+    </div>
+    <div>
+      <h3>Explorer</h3>
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <div class="social" style="margin-top:1.75rem">
+        <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram de Madriz Bistro"><Icon name="instagram" /></a>
+        <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook de Madriz Bistro"><Icon name="facebook" /></a>
+        <a href={c.googleProfile} target="_blank" rel="noopener" aria-label="Madriz Bistro sur Google"><Icon name="google" /></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© {year} Madriz Bistro · Crans-Montana</span>
+    <span>Jhonny Setjo &amp; Eva Morella</span>
+  </div>
+  <div class="footer-word" aria-hidden="true">Madriz</div>
+</footer>

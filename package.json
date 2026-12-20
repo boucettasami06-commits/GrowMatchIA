@@ -1,0 +1,23 @@
+{
+  "name": "madriz-bistro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site officiel de Madriz Bistro — Crans-Montana",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "images": "node scripts/optimize-images.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "potrace": "^2.1.8"
+  }
+}

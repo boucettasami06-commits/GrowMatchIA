@@ -1,0 +1,49 @@
+---
+/**
+ * Image responsive (AVIF + WebP) à partir du manifeste généré par
+ * `npm run images`. Placeholder flou + apparition progressive.
+ */
+import manifest from '../data/images.json';
+import photos from '../data/photos.json';
+
+interface Props {
+  src: string; // ex. "gastronomie/salade-russe"
+  alt?: string;
+  sizes?: string;
+  class?: string;
+  priority?: boolean;
+  position?: string; // object-position
+  reveal?: boolean | string;
+  delay?: number;
+  style?: string;
+  imgClass?: string;
+  parallax?: number;
+}
+const { src, alt, sizes = '100vw', class: cls = '', priority = false, position, reveal, delay, style = '', imgClass = '', parallax } = Astro.props;
+const m = (manifest as Record<string, any>)[src];
+if (!m) throw new Error(`Image introuvable dans le manifeste : ${src}`);
+const meta = (photos as Record<string, any>)[src] || {};
+const altText = alt ?? meta.alt ?? '';
+const set = (ext: string) => m.widths.map((w: number) => `${m.dir}/${m.name}-${w}.${ext} ${w}w`).join(', ');
+const fallbackW = m.widths.find((w: number) => w >= 1200) ?? m.widths[m.widths.length - 1];
+const revealAttr = reveal === true ? 'image' : reveal || undefined;
+const styles = [style, delay ? `--d:${delay}s` : ''].filter(Boolean).join(';');
+---
+<div class={`img ${cls}`} data-ph={priority ? undefined : ''} data-reveal={revealAttr} style={styles || undefined} data-parallax={parallax}>
+  {!priority && <div class="img-ph" style={`background-image:url(${m.placeholder})`} aria-hidden="true"></div>}
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+    <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+    <img
+      src={`${m.dir}/${m.name}-${fallbackW}.webp`}
+      alt={altText}
+      width={m.width}
+      height={m.height}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding={priority ? 'sync' : 'async'}
+      fetchpriority={priority ? 'high' : undefined}
+      class={imgClass || undefined}
+      style={position ? `object-position:${position}` : undefined}
+    />
+  </picture>
+</div>

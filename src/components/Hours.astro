@@ -1,0 +1,18 @@
+---
+import site from '../data/site.json';
+interface Props { class?: string; compact?: boolean }
+const { class: cls = '' } = Astro.props;
+const fmt = (t: string) => t.replace(':', 'h');
+---
+<dl class={`hours ${cls}`} data-hours>
+  {site.hours.map((h) => (
+    <div data-days={h.days.join(',')}>
+      <dt>{h.label}</dt>
+      {h.slots.length ? (
+        <dd>{h.slots.map((s) => `${fmt(s[0])} – ${fmt(s[1])}`).join(' · ')}</dd>
+      ) : (
+        <dd class="closed">Fermé</dd>
+      )}
+    </div>
+  ))}
+</dl>

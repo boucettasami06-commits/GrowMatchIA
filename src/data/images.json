@@ -1,0 +1,487 @@
+{
+  "chef-jhonny/jhonny-setjo-portrait": {
+    "dir": "/images/madriz/chef-jhonny",
+    "name": "jhonny-setjo-portrait",
+    "width": 1320,
+    "height": 1457,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAwCdASoUABYAPu1iqU2ppaOiMAgBMB2JZwDO7CHf3mAeFrTbT7I4AP70IzmrZuUEQ3EV/ZVSiqG7gSgsMVaNsKAAAA=="
+  },
+  "crans-montana/etang-grenon-alpes-video": {
+    "dir": "/images/madriz/crans-montana",
+    "name": "etang-grenon-alpes-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASoUACQAPuVepk2pJSOiMBqtUSAciWIAtRtQyPAZJxP6Kzb3M0OsHtjzglbBWtmN2wAA/WW571VLMJd4bXP0MHMdHt0EcrgFVNDZwsjKfRBd72iG72m3Ag9KFelfyJ1Pj+81ATi8u155tYP2MQn/g54fPLl1jQSmO+BBlI8AAAA="
+  },
+  "crans-montana/etang-grenon-crans-montana": {
+    "dir": "/images/madriz/crans-montana",
+    "name": "etang-grenon-crans-montana",
+    "width": 1320,
+    "height": 1306,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADQBACdASoUABQAPu1urlIppiQiqAgBMB2JYgCdMoR8CBK4p/8/K4ZbrVxmKtRw8ADNwP15lu171WmrRwC7XF8Frm8/QVWLS72rHe3h4NiJ67jMAYHRM5Q68Lf7+Sn3n3J3t0yS2o2Nyj8YxvB+lQn3NtqHbE8/HFRM2NYAAAA="
+  },
+  "eva-morella/eva-morella-portrait": {
+    "dir": "/images/madriz/eva-morella",
+    "name": "eva-morella-portrait",
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoUABQAPu1iq1AppSOisBgIATAdiWUAACMriw7/FgA2BZhQ86vJAAD+0Do7hr6PT+AB45Ic1X9MBZkD9zd7TXtstFJgU+egXyDH+mRMaIvIIj32ZDDa097oUgAAAA=="
+  },
+  "gastronomie/cabillaud-fenouil-yuzu-palourdes": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "cabillaud-fenouil-yuzu-palourdes",
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1440
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBQCdASoUABsAPu1oq0+ppiOiMBgIATAdiUAX5wIc0eUlUTWtlp/arU5sqrmgQCpGIQAA/pfQyGaZukKdyP17BmqNMg/SEy5+CKVFdJKIdXUdVK8rlhNDZ99/3Jcej43xtgAA"
+  },
+  "gastronomie/cachopo": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "cachopo",
+    "width": 1920,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBQCdASoUABQAPu1sq1GppaOiqAqpMB2JaACdMoM8qBBJIfi7SB98inSgawAOudoAAP6M74fIaDCrmv2kNf/rekpkOhdbr0XauyndkwcM755VDZ85sXi2PSLEcHBN8hNIMNbUl1ExvYttX5ZNCoCfzAAAAA=="
+  },
+  "gastronomie/chipirones-encre": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "chipirones-encre",
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBQCdASoUABQAPu1oqU+ppiOiKA1RMB2JYwDE2A41/bHL6Du/qZa1aw3jmeWtKIAAAPv+Gw5BIqgILxPVUeopr85k9iHQrOTuNWqfS0ZTHR5O+oGiM6tpWRz962nsLj4lXaXoNGAAAA=="
+  },
+  "gastronomie/creation-assiette-noire": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "creation-assiette-noire",
+    "width": 1150,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1150
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoUABsAPu1qq08ppiOiMBgIATAdiWQAnTOAgS2ezBVTWA1wV328H0RLQyZrQAD+RtjM7V+G7TPXpzDMiX2aS0PABCbikQLbExGqNKvY9LLQMv06c2eBNjWC9TqR7x8CF7+CViJYoUqw8I5Nq0YQbTO+VCvgAA=="
+  },
+  "gastronomie/creation-assiette-pierre": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "creation-assiette-pierre",
+    "width": 1320,
+    "height": 1186,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwBACdASoUABIAPu1qr1CppaQiqAqpMB2JQBdgAiFqbu/XgEYhxsr5yYWoa/JAnkAA/vKo/gsygy7/uydx7IDcFYl1ZgKQlGe3mEtm234jnJl0QoZJ3qHzBt1FXtZoQbrgbz48V0gdpo8EasfhoIAA"
+  },
+  "gastronomie/creation-crabe-curry": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "creation-crabe-curry",
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoRwIr+AQypX9EGEVPAA/iehJJc4k6ogS/q6QoCGg9DQNPc3qWOA5YpL0ssKmaZ5qzRYljUdX3WEUVXfNaAAAA=="
+  },
+  "gastronomie/creation-mijote-cocotte": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "creation-mijote-cocotte",
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2048
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JQBOmUABsUSYmn/0GxACmxeAA/mDvTnkdok4rspE5DLLg7xdPE9Wd8l1QsOxuAjm/1pmDn9DCuRHQgPAAAA=="
+  },
+  "gastronomie/creation-salade-fleurs": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "creation-salade-fleurs",
+    "width": 1600,
+    "height": 1600,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ],
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACQBACdASoUABQAPu1srlIppaQiqAgBMB2JQBdgAiO5Oh0m7H3ovwyvZqiniuAA/tYZJrUviC2/EVic7udEyI6W7KJMpUMUDEgzx22QQt0nNhMgxyeFNSM12NBMXewydwInAOwNu7jvkVRsAAA="
+  },
+  "gastronomie/croquetas-champignons-truffe": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "croquetas-champignons-truffe",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAwCdASoUAAsAPu1kqk4ppaQiMAgBMB2JZQCuHBrSluhFuTAbLVkAAP7ta+g0BsN2MzvAOGbdzSg/yTjSWOIPL3jwbWj79EtvSvT9fCUpJhbwAAA="
+  },
+  "gastronomie/croquetas-ragout-boeuf": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "croquetas-ragout-boeuf",
+    "width": 1920,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQBQCdASoUABQAPulep02pJSOiN/VYASAdCUATplAANOktRmmiPIF0JAUxaewKY+RKgYAA/u1ZdIPP4nd90J097RRmkbVVtZD60vQtlwdEjS2O0sZisxvjtKqoGz0xitgUkl5YhLgjcjMzFIYkoWmsAAA="
+  },
+  "gastronomie/jamon-iberico-bellota": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "jamon-iberico-bellota",
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1440
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACwBQCdASoUABsAPu1orE+ppaQiMBgIATAdiWwAnTMy95wcbcy87vgTr6Sru71HQehc9SqYoAAA/vER5S7xxLF/1ChFlYry3B7s3mzsk52qMG1T3xm5dWsTCmiwGnG45GzittAStPHqd4HanC0erIQtm3niV22HUTKRKBsPPFUxjU/2AAA="
+  },
+  "gastronomie/paella-joue-de-boeuf-champignons": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "paella-joue-de-boeuf-champignons",
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASoUABQAPu1kpk4ppaMiMBgMATAdiWYAnTMJwR/dqqCO/hilxseLXKJgAAD+qLW/4y1Kph94Pvi0+TbMhYUmilteFzOxQikTvGCDAMHqK1eFjjp+8i3cGvJEbjKo7ILWg8uLQFmVK/xpRzzCDgAAAA=="
+  },
+  "gastronomie/paella-noire-calamars": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "paella-noire-calamars",
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABwBACdASoUAA8APu1yrU+pp6QiMAgBMB2JZgCdMoADgrS7y9O2XBe950QvAAD97TSPuZLZjON9uyMbduGAEHEfn3ich9mcyz1eg7+vHBI8dre51cAAAA=="
+  },
+  "gastronomie/poulpe-grille": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "poulpe-grille",
+    "width": 1912,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1912
+    ],
+    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoUABAAPu1iqU2ppaOiMAgBMB2JQBfnAg3J/12Orcm0cmpAAP7jOPWtvSd7gCr1FDyjR/tKN0rHqejU/AsfWzbryGpQL/KUJp+EAAAA"
+  },
+  "gastronomie/salade-russe": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "salade-russe",
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoUABQAPu1ip04ppaMiMBgMATAdiUAXZmaHZQIVp/vymEDgP9wA/qmZidJH6raS8XqsGAJGnHlFRwFJtsXCWfT5dqnqFKW8WvZPSZVbDxvJISOoBR3oQImqylDBoDfqYWECIPgAAAA="
+  },
+  "gastronomie/steak-tartare": {
+    "dir": "/images/madriz/gastronomie",
+    "name": "steak-tartare",
+    "width": 1548,
+    "height": 1548,
+    "widths": [
+      480,
+      800,
+      1200,
+      1548
+    ],
+    "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADwBACdASoUABQAPu1ur1IppiQiqAgBMB2JQA8fwEp5qZcsJQGIjBRNNysvQiGJE8AA/ryTRj2SmN3l96Yfe3ZXdwTfzlmpP8IQcER0a0HsHCQe5dQUjZ6lNDGVcdTUs3K+yyF7JXqfNKRQg5j5rKRAAAA="
+  },
+  "identite/aquarelle-bali": {
+    "dir": "/images/madriz/identite",
+    "name": "aquarelle-bali",
+    "width": 1491,
+    "height": 1055,
+    "widths": [
+      480,
+      800,
+      1200,
+      1491
+    ],
+    "placeholder": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JZACdMoACo8cadjruV1AA/KRLhD1lVNoLrDO32JwutabfqRchxsFt+s3YimYP2RA/AEmUAwKVuAAA"
+  },
+  "identite/aquarelle-madrid-metropolis": {
+    "dir": "/images/madriz/identite",
+    "name": "aquarelle-madrid-metropolis",
+    "width": 2481,
+    "height": 1754,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2200,
+      2481
+    ],
+    "placeholder": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAA4APu1iqk4ppaQiMAgBMB2JQBOmUABposlFS5p34FFAAP7gMNqzVGFORD8hPs5yprHj3BQKS7490o35kOb99CbWu+UWWHKAAA=="
+  },
+  "identite/texture-motif": {
+    "dir": "/images/madriz/identite",
+    "name": "texture-motif",
+    "width": 686,
+    "height": 899,
+    "widths": [
+      480,
+      686
+    ],
+    "placeholder": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAABwAwCdASoUABoAPu1ur1IppiQiqAgBMB2JZQDBzBEcylwNxgAA/n63Nydb2DLbYp8U/q61fk77gAAA"
+  },
+  "restaurant-exterieur/enseigne-madriz-bistro": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "enseigne-madriz-bistro",
+    "width": 4284,
+    "height": 5712,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2200,
+      4284
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUABsAPu1sq1GppaOiqAqpMB2JQBYdgX3ORZaA7u+Kv0DJZVt/461QAPyHI0WL4vsmIRXPBM/0nx5Z0xKuSt5zQ5sgHxk+QZGQzRj97bfm4KJZBToQBbJVk5RoRmCzgdLQH8rp0Tt7fnPRSBbWPS4KXmMMfsuX8aTP6xUg8mhy07g7kWGAAA=="
+  },
+  "restaurant-exterieur/terrasse-ete": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "terrasse-ete",
+    "width": 1044,
+    "height": 1864,
+    "widths": [
+      480,
+      800,
+      1044
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADwBQCdASoUACQAPu1gqU6ppSOiMBVdUTAdiWMAy2gsIsFQmqO21mJRVDz8L3PkMjpPpyt9Aqz4wAD+sQFCs8sgPzWt9cjirYjHR1qZtJCNx+Bhs7zEy86Cf0JX0AqvLhiKIIilf9QUhyGOxxjWQGCSC6ptW3uk6YUSMu6JfnXwb2QXEvePkAAA"
+  },
+  "restaurant-exterieur/terrasse-hiver": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "terrasse-hiver",
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1440
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADQBACdASoUABsAPu1qq0+ppiOiMBgIATAdiWcAAB9iUy27cHCa8OmX52CX7AA8AADvPbsxFOZOh15efKEaLWdsPOcvtFbGlWJNTk1N7tcM1yf7k903dbMFFXXKS9v1Cej9rQK2f8/Ap0nChBtEY0eUtAAAAA=="
+  },
+  "restaurant-exterieur/terrasse-paniers-video": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "terrasse-paniers-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBgCdASoUACQAPu1sqVCppiOiqrgMATAdiWUAxnwKs6LDlNAXTJVVPi36wJ/IC9HXHh17aPuiKqQ2SQAA3I/jwQTZlHyi8g+4JjKCpjvcnIiyElixmTRKbyRJHfKHW6S2mWg/AZfTCDLUr0YlJ5PwLme9sJZzE9vk3t42DqNvOgcQAAA="
+  },
+  "restaurant-exterieur/terrasse-soir-video": {
+    "dir": "/images/madriz/restaurant-exterieur",
+    "name": "terrasse-soir-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBgCdASoUACQAPu1kqk6ppaOiKqwBMB2JYgCdMoNBtCuYlTo796svPCjWCWi/7WkTM0SkfodjNo1UmAAA/IvpToL1Fg+fbAK3sf91kKZ7ad1gRBKwVuusyoIeKD9A4M8J2W2RfR5OFKYrEtkdYYo1TGIs3Efdc30/wlosk5wCwK5un2mRjBj0j7ZqtxPjuHpMDcD4kr0Qxy2Oi+yK33eAAAA="
+  },
+  "restaurant-interieur/banquette-oeillet": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "banquette-oeillet",
+    "width": 1290,
+    "height": 1302,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBQCdASoUABQAPuFcqU2opSQiMAwBEBwJQBajcBBwf78CYh4YbZh93D3Z02Mv1k/AAP4c0IgSzBAh4p3426wlkvZGK+WkXdf2PuJkDXHF9xm0jmhqL6qVx2uMHjeQ2NG24YIytb9SA3/RgQAAAA=="
+  },
+  "restaurant-interieur/oeillets-vase-video": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "oeillets-vase-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBgCdASoUACQAPtFaoU2oJaMiOrmYAQAaCWoAsR7//SAlELsk05ORFdhWJqaSSkd14dCCe0RD4iAqIQAA/oRN5ehXCxsjywS4ujO9TcjhpIvEXBdWpf336nfuKZCDt4rmpwUhpdrMrZppK5PfJsuUVWu3e1RLXVt3Ce3kFz/5c5gMt9Y7SW4d42i6t3BcqwAAAA=="
+  },
+  "restaurant-interieur/roses-table-video": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "roses-table-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBgCdASoUACQAPuFcp02opSOiNVgMARAcCWIAnTN2D4W/gGliyA18w9W8wE5eTA3qeYdzfpbCcT31XzAA/TPpZLVoR46v6BB3l63onQ1RBQmvaNFXFSHolYaDw3Ck3wME95F/4PbP46/qKOcapCKdTZZjZjnOOz/d/8fEUmQMI7tx5wgrV+Q885sMB4AA"
+  },
+  "restaurant-interieur/salle-bar-poutres": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "salle-bar-poutres",
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2000
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwBACdASoUAA8APu1kqU2ppaQiMAgBMB2JYgCdMoACO88+qSbsqmfvSLIA9mbH9wbbFWVhNoNmcvsiUEDh4t/bJH2pSmKuE9aYbx5wvRh3RaeJr0lyHoAA"
+  },
+  "restaurant-interieur/salle-cuisine-ouverte-video": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "salle-cuisine-ouverte-video",
+    "width": 1080,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1080
+    ],
+    "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAACwBgCdASoUACQAPu1mqlIppSOiqrgKATAdiUATpmehPIFf/cKzr1q4+HsT23PlNjJWIFM41jzg9XXLFbQrcAD+MNilBoSzrbodooXxi4U4g/7ZHXTwh8IFw9bWu8Dtw3IGdHyuEiuQ5TI1e75LYDTKdZN52j6En25tV8CJQr60WDvUnxM30jITXWnz9Kih/tIlgHiurzBf7t7aGpkYGyFRjUnxNoAA"
+  },
+  "restaurant-interieur/salle-soir-panoramique": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "salle-soir-panoramique",
+    "width": 1448,
+    "height": 1086,
+    "widths": [
+      480,
+      800,
+      1200,
+      1448
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoUAA8APu1iqU2ppaQiMAgBMB2JZACw7CB0E9lpkx0+oIQcAP7Zmv5XgKaa2iiXhurztrcY3qPvctEkbZQNk1QkZ7+hL6MTVSPCvxs1U10AAA=="
+  },
+  "restaurant-interieur/salle-soir-verticale": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "salle-soir-verticale",
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      800,
+      1086
+    ],
+    "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBACdASoUABsAPu1mqE2ppiOiMBgMATAdiWIAnTKEfOgQrhZPPlT+ZMZV+CEAAP6G9i/xIEAPconO9Rl9szO44H/2FcVel1MI8zS60xOJuf2dpMzBgeT2CPgC5FBeZMWmjZ6QeKA3Tv5E86FLlI09FGhVbyC7PQIwjZYgAAA="
+  },
+  "restaurant-interieur/salle-table-tournesols": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "salle-table-tournesols",
+    "width": 1320,
+    "height": 1736,
+    "widths": [
+      480,
+      800,
+      1200
+    ],
+    "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBQCdASoUABoAPu1iqE2ppaOiMAgBMB2JZACdL7CT+gV63q/3LWHJVzr5xvolELFWbhQ0cvAA/p+6tyk2luBpaE/3vujsGSKLXqk999shAHqSXyHW660Z1rWJ87PdzloJzUCnC4praty5ZrVO167Q4cizRvGXNUdAiEhl2T74LFQA"
+  },
+  "restaurant-interieur/table-bois-sculpte": {
+    "dir": "/images/madriz/restaurant-interieur",
+    "name": "table-bois-sculpte",
+    "width": 1440,
+    "height": 1920,
+    "widths": [
+      480,
+      800,
+      1200,
+      1440
+    ],
+    "placeholder": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwBACdASoUABsAPu1qrVCppaQiqAqpMB2JQBdgAZ9g2xhifgtl9IRviXtabYgAAP7NdqsogBtCaJPumYbwcbfGdCzJ09JdC19V+z7ddDCFK34y757HDSlbqj7uMRqpumkGHXbsTXtaVq5opYkADc2jfcAllVzAAAA="
+  },
+  "vins-et-champagnes/vega-sicilia-unico-2009-service": {
+    "dir": "/images/madriz/vins-et-champagnes",
+    "name": "vega-sicilia-unico-2009-service",
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1024
+    ],
+    "placeholder": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwBACdASoUAB4APu1qrE8ppiQiMBgIATAdiUATpygqiACrql8jIOMBHIo37QjOJQAA/krd8TOj121vV1+sgd5XM3Tfl8iaFhmI9kLRESv6xBDa4cSuyAn2kRi/gAW8+bg0ayArpOA0aEB9Yz7GMPHz7kZGyZq1ElqjUmACO/Sq6IFumiWJ6S6jqAAAAA=="
+  }
+}

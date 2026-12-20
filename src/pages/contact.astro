@@ -1,0 +1,73 @@
+---
+// URL historique conservée : /contact/
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Img from '../components/Img.astro';
+import Icon from '../components/Icon.astro';
+import Hours from '../components/Hours.astro';
+import site from '../data/site.json';
+import { imgUrl } from '../lib/img';
+const c = site.contact;
+---
+<Base
+  title="Contact & réservation | Madriz Bistro, Crans-Montana"
+  description="Réservez votre table chez Madriz Bistro à Crans-Montana par WhatsApp, SMS ou téléphone au +41 77 269 98 65. Route des Sommets de Crans 5. Horaires et accès."
+  image={imgUrl('restaurant-exterieur/enseigne-madriz-bistro', 1200)}
+  footerCta={false}
+>
+  <PageHero eyebrow="Contact & réservation" crumb="Contact" title="Votre table <em>vous attend.</em>" lead="Une question, une envie de réserver ou simplement de nous rendre visite ? Nous serons ravis de vous accueillir chez Madriz, pour partager notre passion de la gastronomie dans une ambiance chaleureuse et conviviale." />
+
+  <section class="section" style="padding-top:0" aria-labelledby="resa-h">
+    <div class="wrap booking-grid">
+      <div>
+        <span class="eyebrow" data-reveal>Réservations</span>
+        <h2 id="resa-h" class="title-l" style="margin:1.4rem 0 1.4rem" data-split data-reveal="fade">Réservez <em>en direct.</em></h2>
+        <p class="muted measure" data-reveal>{site.reservation.note}</p>
+        <div class="channels">
+          <a class="channel" href={c.whatsapp} target="_blank" rel="noopener" data-reveal><Icon name="whatsapp" /><div><small>WhatsApp · SMS</small><strong>Réserver par WhatsApp</strong></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="channel" href={`tel:${c.phoneE164}`} data-reveal><Icon name="phone" /><div><small>Téléphone</small><strong>{c.phoneDisplay}</strong></div><span class="go" aria-hidden="true">→</span></a>
+          <a class="channel" href={`mailto:${c.email}`} data-reveal><Icon name="mail" /><div><small>E-mail</small><strong>{c.email}</strong></div><span class="go" aria-hidden="true">→</span></a>
+        </div>
+        <p data-reveal style="margin-top:2.5rem; font-family:var(--serif); font-style:italic; font-size:1.5rem; color:var(--creme)">Eva &amp; Jhonny</p>
+      </div>
+      <aside class="booking-aside" data-reveal aria-labelledby="h-hours">
+        <div class="motif" aria-hidden="true"></div>
+        <div style="position:relative">
+          <span class="eyebrow">Horaires d’ouverture</span>
+          <h3 id="h-hours">Le service</h3>
+          <Hours />
+          <p class="note">{site.hoursNote}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section theme-charbon-2" id="carte" aria-labelledby="acces-h">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow" data-reveal>Accès</span>
+        <h2 id="acces-h" data-split data-reveal="fade">Au bord de <em>l’étang Grenon.</em></h2>
+        <address data-reveal style="font-style:normal; font-family:var(--serif); font-size:1.6rem; line-height:1.35; color:var(--creme); margin-bottom:1.4rem">{c.street}<br />{c.postalCode} {c.city}<br />{c.region} · Suisse</address>
+        <div class="parking" data-reveal><b>P</b>{c.parking}</div>
+        <div class="btn-row" data-reveal>
+          <a class="btn btn--brass" href={c.mapsLink} target="_blank" rel="noopener">Itinéraire Google Maps <span class="btn-arrow"></span></a>
+          <a class="btn" href={c.googleProfile} target="_blank" rel="noopener">Fiche Google</a>
+        </div>
+        <div class="social" style="margin-top:2.5rem" data-reveal>
+          <a href={site.social.instagram} target="_blank" rel="noopener" aria-label="Instagram de Madriz Bistro"><Icon name="instagram" /></a>
+          <a href={site.social.facebook} target="_blank" rel="noopener" aria-label="Facebook de Madriz Bistro"><Icon name="facebook" /></a>
+        </div>
+      </div>
+      <div class="map-box" data-map={c.mapsEmbed} data-reveal>
+        <div class="map-cover">
+          <Img src="crans-montana/etang-grenon-crans-montana" sizes="(max-width: 900px) 100vw, 50vw" />
+          <div>
+            <button class="btn btn--brass" type="button" data-map-load><Icon name="pin" class="ico" /> Afficher la carte</button>
+            <p>La carte interactive est fournie par Google Maps et ne se charge qu’à votre demande.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style is:global>.btn .ico { width: 18px; height: 18px; }</style>

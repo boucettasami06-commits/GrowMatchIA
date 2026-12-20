@@ -1,0 +1,27 @@
+---
+import site from '../data/site.json';
+import Icon from './Icon.astro';
+import Hours from './Hours.astro';
+const c = site.contact;
+---
+<dialog class="reserve-dialog" aria-labelledby="rd-title" data-reserve-dialog>
+  <div class="rd-inner">
+    <div class="motif" aria-hidden="true"></div>
+    <button class="rd-close" type="button" aria-label="Fermer" data-reserve-close><Icon name="close" /></button>
+    <span class="eyebrow">Réservation</span>
+    <h2 id="rd-title">Réserver <em>une table</em></h2>
+    <p class="muted">{site.reservation.note} Nous vous répondons avec plaisir.</p>
+    <div class="rd-channels">
+      <a class="rd-channel" href={c.whatsapp} target="_blank" rel="noopener">
+        <Icon name="whatsapp" /><div><strong>WhatsApp</strong><span>Message ou SMS · {c.phoneDisplay}</span></div><span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="rd-channel" href={`tel:${c.phoneE164}`}>
+        <Icon name="phone" /><div><strong>Téléphone</strong><span>{c.phoneDisplay}</span></div><span class="go" aria-hidden="true">→</span>
+      </a>
+      <a class="rd-channel" href={`mailto:${c.email}?subject=${encodeURIComponent('Réservation — Madriz Bistro')}`}>
+        <Icon name="mail" /><div><strong>E-mail</strong><span>{c.email}</span></div><span class="go" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <Hours />
+  </div>
+</dialog>
