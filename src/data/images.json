@@ -3,14 +3,14 @@
     "dir": "/images/madriz/chef-jhonny",
     "name": "jhonny-setjo-piece-maturee",
     "width": 1320,
-    "height": 871,
+    "height": 863,
     "widths": [
       480,
       800,
       1200
     ],
-    "hash": "b0d56de0fb02a429ffcc5639b7959f548e44322b",
-    "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZQCsABujwffjsTwA/u6gsJQNe/BSwAf2sU/lPYMD07mEaPx9TqYYAAA="
+    "hash": "fde6bfc51134c8dfeee85f8d2d13561c6e08b255",
+    "placeholder": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACQAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JZQCdABujwoiNqjI4AP7uoLCUDXvwUsAH9rfxAa6Y0tnVjpyZwS8AAAA="
   },
   "chef-jhonny/jhonny-setjo-portrait-salle": {
     "dir": "/images/madriz/chef-jhonny",
@@ -536,14 +536,14 @@
     "dir": "/images/madriz/restaurant-interieur",
     "name": "banquette-oeillet",
     "width": 1290,
-    "height": 1302,
+    "height": 1285,
     "widths": [
       480,
       800,
       1200
     ],
-    "hash": "3569482f092b1bfaa77d2ab555d3787543ee4a53",
-    "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAQBQCdASoUABQAPuFcqU2opSQiMAwBEBwJQBajcBBwf78CYh4YbZh93D3Z02Mv1k/AAP4c0IgSzBAh4p3426wlkvZGK+WkXdf2PuJkDXHF9xm0jmhqL6qVx2uMHjeQ2NG24YIytb9SA3/RgQAAAA=="
+    "hash": "eea79cd0d98a1c4d3db63b4bbb17ce02482ac931",
+    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBQCdASoUABQAPtlgpE2oJiOiN/qoAQAbCUAVJOHQXgz/ALM23I1MhkUrk5wm8wXZKAD+HWr2Wos5lZd+Ce9wmn+XHeHDV0zvVEwRzCXxxFZVjHzwXRB1x96yUItMey2pff4xPghCgTYhV4mbgAAA"
   },
   "restaurant-interieur/oeillets-vase-video": {
     "dir": "/images/madriz/restaurant-interieur",

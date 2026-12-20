@@ -141,9 +141,16 @@ $$('[data-rail]').forEach((wrap) => {
   update();
   // Glisser à la souris (desktop)
   let down = false, startX = 0, startL = 0, moved = false;
-  track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; startX = e.clientX; startL = track.scrollLeft; track.classList.add('is-dragging'); });
-  window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - startX; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = startL - dx; });
+  // l'état « glisser » ne démarre qu'après un vrai déplacement : un simple clic ouvre la photo
+  track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; startX = e.clientX; startL = track.scrollLeft; });
+  window.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('is-dragging'); }
+    if (moved) track.scrollLeft = startL - dx;
+  });
   window.addEventListener('pointerup', () => { down = false; track.classList.remove('is-dragging'); });
+  track.addEventListener('dragstart', (e) => e.preventDefault()); // pas de « glisser l'image » natif (Safari)
   track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
 });
 
