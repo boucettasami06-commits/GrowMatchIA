@@ -1,0 +1,28 @@
+---
+// Visuel de la carte cadeau Madriz (utilisé sur la page carte cadeau et sur l'accueil)
+import Monogram from './Monogram.astro';
+import { getLang } from '../i18n';
+interface Props { amount?: string; forName?: string; fromName?: string; live?: boolean }
+const { amount = '100', forName = '—', fromName = '—', live = false } = Astro.props;
+const lang = getLang(Astro.url);
+const L = {
+  fr: { card: 'Carte cadeau', for: 'Pour', from: 'De la part de', value: 'Valeur', preview: 'Aperçu de la carte cadeau Madriz' },
+  en: { card: 'Gift card', for: 'For', from: 'From', value: 'Value', preview: 'Madriz gift card preview' },
+  es: { card: 'Tarjeta regalo', for: 'Para', from: 'De parte de', value: 'Valor', preview: 'Vista previa de la tarjeta regalo Madriz' },
+}[lang];
+---
+<figure class="gift-card" aria-label={L.preview} data-gift-card={live ? '' : undefined}>
+  <div class="motif" aria-hidden="true"></div>
+  <div class="gc-top">
+    <Monogram class="gc-mono" />
+    <span class="gc-label">{L.card}</span>
+  </div>
+  <div class="gc-brand">Madriz<small>Bistro · Crans-Montana</small></div>
+  <div class="gc-bottom">
+    <dl>
+      <div><dt>{L.for}</dt><dd data-gc-for>{forName}</dd></div>
+      <div><dt>{L.from}</dt><dd data-gc-from>{fromName}</dd></div>
+    </dl>
+    <p class="gc-amount"><small>{L.value}</small><span data-gc-amount>{amount}</span> CHF</p>
+  </div>
+</figure>

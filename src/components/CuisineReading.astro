@@ -3,13 +3,18 @@
 // Tous les contenus viennent de story.json > cuisine (éditables dans l'admin) et
 // reprennent uniquement les intitulés de la carte officielle.
 import { getLang } from '../i18n';
-import { getStory } from '../i18n/data';
+import { getStory, getPhoto } from '../i18n/data';
+import Img from './Img.astro';
+import manifest from '../data/images.json';
 
 interface Props {
   show?: Array<'text' | 'facts' | 'horizons' | 'crossings'>;
+  photo?: string; // photo affichée à droite du texte, à la place des chiffres
 }
-const { show = ['text', 'facts', 'horizons', 'crossings'] } = Astro.props;
+const { show = ['text', 'facts', 'horizons', 'crossings'], photo } = Astro.props;
 const lang = getLang(Astro.url);
+const pm = photo ? (manifest as Record<string, any>)[photo] : null;
+const photoMeta = photo ? getPhoto(photo, lang) : null;
 const c = getStory(lang).cuisine as any;
 const L = {
   fr: { facts: 'La carte en chiffres', menu: 'Sur la carte' },
@@ -17,9 +22,17 @@ const L = {
   es: { facts: 'La carta en cifras', menu: 'En la carta' },
 }[lang];
 ---
-{(show.includes('text') || show.includes('facts')) && (
-  <div class="cr-intro">
+{(show.includes('text') || show.includes('facts') || photo) && (
+  <div class={`cr-intro${photo ? ' has-photo' : ''}`}>
     {show.includes('text') && <p class="cr-text" data-reveal>{c.text}</p>}
+    {photo && pm && (
+      <figure class="cr-photo">
+        <div class="cr-photo-frame" style={`aspect-ratio: ${pm.width} / ${pm.height}`}>
+          <Img src={photo} sizes="(max-width: 900px) 80vw, 30vw" reveal />
+        </div>
+        {photoMeta?.caption && <figcaption>{photoMeta.caption}</figcaption>}
+      </figure>
+    )}
     {show.includes('facts') && c.facts?.length > 0 && (
       <dl class="cr-facts" aria-label={L.facts} data-reveal>
         {c.facts.map((f: any) => (

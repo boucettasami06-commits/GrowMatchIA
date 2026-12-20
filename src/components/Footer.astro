@@ -14,7 +14,7 @@ const t = ui(lang);
 const f = t.footer;
 const c = site.contact;
 const year = new Date().getFullYear();
-const keys: RouteKey[] = ['about', 'eva', 'restaurant', 'menu', 'gallery', 'press', 'contact'];
+const keys: RouteKey[] = ['about', 'eva', 'restaurant', 'menu', 'gallery', 'giftcard', 'press', 'contact'];
 ---
 <footer class="site-footer">
   <div class="motif" aria-hidden="true"></div>
@@ -39,7 +39,7 @@ const keys: RouteKey[] = ['about', 'eva', 'restaurant', 'menu', 'gallery', 'pres
     <div>
       <h3>{f.find}</h3>
       <address>
-        <a href={c.mapsLink} target="_blank" rel="noopener">{c.street}<br />{c.postalCode} {c.city}<br />{c.region}, {t.country}</a>
+        <a href={c.directions} data-directions={c.appleDirections} target="_blank" rel="noopener">{c.street}<br />{c.postalCode} {c.city}<br />{c.region}, {t.country}</a>
       </address>
       <ul style="margin-top:1.2rem">
         <li><a href={`tel:${c.phoneE164}`}>{c.phoneDisplay}</a></li>

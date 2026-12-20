@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
 import Hours from '../components/Hours.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import { getLang } from '../i18n';
 import { getSite } from '../i18n/data';
 import { ui } from '../i18n/ui';
@@ -90,10 +91,10 @@ const T = {
       <div>
         <span class="eyebrow" data-reveal>{T.access}</span>
         <h2 id="acces-h" data-split data-reveal="fade" set:html={T.accessTitle} />
-        <address data-reveal style="font-style:normal; font-family:var(--serif); font-size:1.6rem; line-height:1.35; color:var(--creme); margin-bottom:1.4rem">{c.street}<br />{c.postalCode} {c.city}<br />{c.region} · {u.country}</address>
+        <address data-reveal style="font-style:normal; font-family:var(--serif); font-size:1.6rem; line-height:1.35; color:var(--creme); margin-bottom:1.4rem"><a class="addr-link" href={c.directions} data-directions={c.appleDirections} target="_blank" rel="noopener">{c.street}<br />{c.postalCode} {c.city}<br />{c.region} · {u.country}</a></address>
         <div class="parking" data-reveal><b>P</b>{c.parking}</div>
         <div class="btn-row" data-reveal>
-          <a class="btn btn--brass" href={c.mapsLink} target="_blank" rel="noopener">{T.directions} <span class="btn-arrow"></span></a>
+          <a class="btn btn--brass" href={c.directions} data-directions={c.appleDirections} target="_blank" rel="noopener">{T.directions} <span class="btn-arrow"></span></a>
           <a class="btn" href={c.googleProfile} target="_blank" rel="noopener">{T.googleProfile}</a>
         </div>
         <div class="social" style="margin-top:2.5rem" data-reveal>
@@ -111,6 +112,10 @@ const T = {
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="section" aria-label="Google">
+    <div class="wrap"><GoogleReviews /></div>
   </section>
 </Base>
 <style is:global>.btn .ico { width: 18px; height: 18px; }</style>

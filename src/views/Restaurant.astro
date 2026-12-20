@@ -183,10 +183,10 @@ const T = {
         <span class="eyebrow" data-reveal>Crans-Montana</span>
         <h2 id="cm-h" data-split data-reveal="fade" set:html={T.cmTitle} />
         <p data-reveal>{T.cmText}</p>
-        <address data-reveal style="margin-top:1.6rem">{c.street}<br />{c.postalCode} {c.city}</address>
+        <address data-reveal style="margin-top:1.6rem"><a class="addr-link" href={c.directions} data-directions={c.appleDirections} target="_blank" rel="noopener">{c.street}<br />{c.postalCode} {c.city}</a></address>
         <div class="parking" data-reveal><b>P</b>{c.parking}</div>
         <div class="btn-row" data-reveal>
-          <a class="btn btn--brass" href={c.mapsLink} target="_blank" rel="noopener">{T.directions} <span class="btn-arrow"></span></a>
+          <a class="btn btn--brass" href={c.directions} data-directions={c.appleDirections} target="_blank" rel="noopener">{T.directions} <span class="btn-arrow"></span></a>
           <a class="btn" href={r('contact', lang)}>{T.contact}</a>
         </div>
       </div>

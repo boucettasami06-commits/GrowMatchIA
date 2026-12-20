@@ -19,6 +19,8 @@
     "region": "Valais",
     "countryCode": "CH",
     "mapsLink": "https://www.google.com/maps/search/?api=1&query=Madriz+Bistro+Route+des+Sommets+de+Crans+5+3963+Crans-Montana",
+    "directions": "https://www.google.com/maps/dir/?api=1&destination=Madriz+Bistro%2C+Route+des+Sommets+de+Crans+5%2C+3963+Crans-Montana",
+    "appleDirections": "https://maps.apple.com/?daddr=Route+des+Sommets+de+Crans+5%2C+3963+Crans-Montana%2C+Suisse&q=Madriz+Bistro",
     "mapsEmbed": "https://www.google.com/maps?q=Madriz+Bistro,+Route+des+Sommets+de+Crans+5,+3963+Crans-Montana&output=embed",
     "googleProfile": "https://g.co/kgs/aTvtDTW",
     "parking": "Places de parking réservées à nos clients, juste à côté du restaurant."

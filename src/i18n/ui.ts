@@ -11,7 +11,7 @@ const fr = {
   reserveTable: 'Réserver une table',
   langSwitch: 'Choisir la langue',
   nav: {
-    about: 'Notre histoire',
+    about: 'Notre histoire', giftcard: 'Carte cadeau',
     eva: 'Eva Morella',
     restaurant: 'Le restaurant',
     menu: 'La carte',
@@ -70,7 +70,7 @@ const en: Dict = {
   reserveTable: 'Book a table',
   langSwitch: 'Choose language',
   nav: {
-    about: 'Our story',
+    about: 'Our story', giftcard: 'Gift card',
     eva: 'Eva Morella',
     restaurant: 'The restaurant',
     menu: 'Menu',
@@ -127,7 +127,7 @@ const es: Dict = {
   reserveTable: 'Reservar mesa',
   langSwitch: 'Elegir idioma',
   nav: {
-    about: 'Nuestra historia',
+    about: 'Nuestra historia', giftcard: 'Tarjeta regalo',
     eva: 'Eva Morella',
     restaurant: 'El restaurante',
     menu: 'La carta',

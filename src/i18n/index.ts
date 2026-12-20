@@ -26,6 +26,7 @@ export const ROUTES = {
   gallery: { fr: '/galerie/', en: '/en/gallery/', es: '/es/galeria/' },
   press: { fr: '/blog/', en: '/en/press/', es: '/es/prensa/' },
   contact: { fr: '/contact/', en: '/en/contact/', es: '/es/contacto/' },
+  giftcard: { fr: '/carte-cadeau/', en: '/en/gift-card/', es: '/es/tarjeta-regalo/' },
 } satisfies Record<string, Record<Lang, string>>;
 export type RouteKey = keyof typeof ROUTES;
 

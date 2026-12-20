@@ -1,0 +1,50 @@
+---
+/**
+ * Avis Google.
+ * - Toujours : liens vers la fiche Google de Madriz (lire / laisser un avis).
+ * - Si src/data/reviews.json contient des avis (vrais avis copiés mot pour mot), ils s'affichent en cartes.
+ * Aucune note ni aucun avis n'est inventé : sans avis renseignés, seule l'invitation s'affiche.
+ */
+import Icon from './Icon.astro';
+import { getLang } from '../i18n';
+import { getSite } from '../i18n/data';
+import reviews from '../data/reviews.json';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const items = (reviews.items ?? []) as { author: string; rating: number; date?: string; text: string }[];
+const T = {
+  fr: { eyebrow: 'Avis Google', title: 'Ce que nos hôtes <em>en disent.</em>', lead: 'Les avis de nos clients sont publiés sur notre fiche Google. Vous êtes venus chez Madriz ? Votre avis nous aide beaucoup.', read: 'Lire les avis sur Google', write: 'Laisser un avis', on: 'Avis publié sur Google', stars: 'étoiles sur 5' },
+  en: { eyebrow: 'Google reviews', title: 'What our guests <em>say.</em>', lead: 'Our guests’ reviews are published on our Google listing. Have you dined at Madriz? Your review means a lot to us.', read: 'Read the reviews on Google', write: 'Leave a review', on: 'Review published on Google', stars: 'stars out of 5' },
+  es: { eyebrow: 'Reseñas de Google', title: 'Lo que dicen <em>nuestros clientes.</em>', lead: 'Las reseñas de nuestros clientes se publican en nuestra ficha de Google. ¿Ha venido a Madriz? Su opinión nos ayuda mucho.', read: 'Leer las reseñas en Google', write: 'Dejar una reseña', on: 'Reseña publicada en Google', stars: 'estrellas de 5' },
+}[lang];
+const link = site.contact.googleProfile;
+---
+<div class={`g-reviews${compact ? ' g-reviews--compact' : ''}`}>
+  <div class="g-head">
+    <div>
+      <span class="eyebrow" data-reveal><Icon name="google" class="g-ico" /> {T.eyebrow}</span>
+      <h2 class="title-l" data-split data-reveal="fade" set:html={T.title} />
+    </div>
+    <div data-reveal>
+      <p class="muted">{T.lead}</p>
+      <p class="btn-row">
+        <a class="btn btn--brass" href={link} target="_blank" rel="noopener">{T.read} <span class="btn-arrow"></span></a>
+        <a class="btn" href={link} target="_blank" rel="noopener">{T.write}</a>
+      </p>
+    </div>
+  </div>
+  {items.length > 0 && (
+    <ul class="g-list">
+      {items.map((it, i) => (
+        <li class="g-card" data-reveal style={`--d:${(i % 3) * 0.08}s`}>
+          <p class="g-stars" aria-label={`${it.rating} ${T.stars}`}>{'★'.repeat(Math.round(it.rating))}<span>{'★'.repeat(5 - Math.round(it.rating))}</span></p>
+          <blockquote>« {it.text} »</blockquote>
+          <p class="g-meta"><strong>{it.author}</strong>{it.date && <> · {it.date}</>}<br /><small>{T.on}</small></p>
+        </li>
+      ))}
+    </ul>
+  )}
+</div>

@@ -121,6 +121,11 @@ try {
   $$('[data-hours] [data-days]').forEach((row) => row.classList.toggle('is-today', row.dataset.days.split(',').includes(today)));
 } catch (_) { /* navigateurs anciens : sans indication */ }
 
+/* ---------- Adresse : itinéraire dans Plans (iPhone, iPad, Mac), sinon Google Maps ---------- */
+if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+  document.querySelectorAll('[data-directions]').forEach((a) => { a.href = a.dataset.directions; });
+}
+
 /* ---------- Carrousel horizontal (glisser + boutons) ---------- */
 $$('[data-rail]').forEach((wrap) => {
   const track = $('[data-rail-track]', wrap);

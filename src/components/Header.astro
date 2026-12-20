@@ -2,6 +2,7 @@
 import Monogram from './Monogram.astro';
 import Hours from './Hours.astro';
 import LangSwitch from './LangSwitch.astro';
+import Icon from './Icon.astro';
 import { getLang, r, isSection, type RouteKey } from '../i18n';
 import { getSite } from '../i18n/data';
 import { ui } from '../i18n/ui';
@@ -24,7 +25,7 @@ const home = r('home', lang);
     </nav>
     <div class="header-actions">
       <LangSwitch class="lang-switch--header" />
-      <a class="header-phone" href={`tel:${site.contact.phoneE164}`}>{site.contact.phoneDisplay}</a>
+      <a class="header-phone" href={`tel:${site.contact.phoneE164}`} aria-label={`${({ fr: "Appeler Madriz", en: "Call Madriz", es: "Llamar a Madriz" } as const)[lang]} : ${site.contact.phoneDisplay}`} title={site.contact.phoneDisplay}><Icon name="phone" /></a>
       <button class="btn btn--brass btn-reserve-sm" type="button" data-reserve>{t.reserve}</button>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
         <span></span><span></span><span class="sr-only">{t.menu}</span>

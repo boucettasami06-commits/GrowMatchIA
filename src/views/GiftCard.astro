@@ -1,0 +1,193 @@
+---
+// Carte cadeau : page de demande. Aucun paiement en ligne et aucune fausse commande :
+// le formulaire prépare un message (WhatsApp ou e-mail) vers les vrais contacts de Madriz,
+// qui recontacte l'acheteur pour le règlement et la remise de la carte.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GiftCardArt from '../components/GiftCardArt.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import { getLang } from '../i18n';
+import { getSite } from '../i18n/data';
+import { imgUrl } from '../lib/img';
+
+const lang = getLang(Astro.url);
+const site = getSite(lang);
+const c = site.contact;
+// Montants proposés (CHF) — à ajuster par le restaurant ; « Autre » permet un montant libre.
+const AMOUNTS = [50, 100, 150, 200];
+
+const T = {
+  fr: {
+    title: 'Carte cadeau | Madriz Bistro, Crans-Montana',
+    description: 'Offrez un repas chez Madriz Bistro à Crans-Montana : la carte cadeau du chef Jhonny Setjo. Choisissez le montant, ajoutez un mot, le restaurant s’occupe du reste.',
+    eyebrow: 'Carte cadeau', crumb: 'Carte cadeau', heroTitle: 'Offrez <em>Madriz.</em>',
+    lead: 'Un dîner au bord de l’étang Grenon, la cuisine du chef Jhonny Setjo, une belle bouteille choisie par Eva : la carte cadeau Madriz, à offrir pour toutes les occasions.',
+    card: 'Carte cadeau', for: 'Pour', from: 'De la part de', value: 'Valeur',
+    stepsTitle: 'Comment <em>ça marche</em>',
+    steps: [
+      ['Choisissez', 'le montant et ajoutez, si vous le souhaitez, un petit mot pour la personne qui la recevra.'],
+      ['Envoyez', 'votre demande en un clic, par WhatsApp ou par e-mail, directement au restaurant.'],
+      ['Recevez', 'la carte : Madriz vous recontacte pour convenir du règlement et de la remise de la carte.'],
+    ],
+    formTitle: 'Votre <em>demande</em>',
+    amount: 'Montant', other: 'Autre', otherPh: 'Montant libre', currency: 'CHF',
+    forPh: 'Prénom et nom de la personne', fromPh: 'Votre prénom', message: 'Petit mot (facultatif)', messagePh: 'Joyeux anniversaire ! Bon appétit chez Madriz…',
+    you: 'Vos coordonnées', name: 'Votre nom', phone: 'Téléphone', email: 'E-mail (facultatif)',
+    sendWa: 'Envoyer par WhatsApp', sendMail: 'Envoyer par e-mail',
+    note: 'Aucun paiement en ligne : votre demande est transmise au restaurant, qui vous recontacte pour finaliser.',
+    missing: 'Merci d’indiquer le montant, votre nom et votre téléphone.',
+    subject: 'Demande de carte cadeau Madriz',
+    msg: { hello: 'Bonjour Madriz, je souhaite commander une carte cadeau.', amount: 'Montant', for: 'Pour', from: 'De la part de', message: 'Petit mot', me: 'Mes coordonnées', end: 'Merci de me recontacter pour le règlement et la remise de la carte.' },
+    preview: 'Aperçu de la carte', yourName: 'Prénom', ask: 'Une question ?', askText: 'Appelez-nous ou écrivez-nous :',
+  },
+  en: {
+    title: 'Gift card | Madriz Bistro, Crans-Montana',
+    description: 'Give a meal at Madriz Bistro in Crans-Montana: chef Jhonny Setjo’s gift card. Choose the amount, add a note, and the restaurant takes care of the rest.',
+    eyebrow: 'Gift card', crumb: 'Gift card', heroTitle: 'Give <em>Madriz.</em>',
+    lead: 'A dinner beside the Étang Grenon, chef Jhonny Setjo’s cooking, a fine bottle chosen by Eva: the Madriz gift card, for every occasion.',
+    card: 'Gift card', for: 'For', from: 'From', value: 'Value',
+    stepsTitle: 'How <em>it works</em>',
+    steps: [
+      ['Choose', 'the amount and, if you like, add a short note for the person receiving it.'],
+      ['Send', 'your request in one click, by WhatsApp or email, straight to the restaurant.'],
+      ['Receive', 'the card: Madriz will get back to you to arrange payment and delivery of the card.'],
+    ],
+    formTitle: 'Your <em>request</em>',
+    amount: 'Amount', other: 'Other', otherPh: 'Custom amount', currency: 'CHF',
+    forPh: 'Recipient’s name', fromPh: 'Your first name', message: 'Short note (optional)', messagePh: 'Happy birthday! Enjoy your dinner at Madriz…',
+    you: 'Your details', name: 'Your name', phone: 'Phone', email: 'Email (optional)',
+    sendWa: 'Send via WhatsApp', sendMail: 'Send by email',
+    note: 'No online payment: your request goes to the restaurant, who will contact you to finalise it.',
+    missing: 'Please enter the amount, your name and your phone number.',
+    subject: 'Madriz gift card request',
+    msg: { hello: 'Hello Madriz, I would like to order a gift card.', amount: 'Amount', for: 'For', from: 'From', message: 'Note', me: 'My details', end: 'Please contact me to arrange payment and delivery of the card.' },
+    preview: 'Card preview', yourName: 'Name', ask: 'A question?', askText: 'Call or write to us:',
+  },
+  es: {
+    title: 'Tarjeta regalo | Madriz Bistro, Crans-Montana',
+    description: 'Regale una comida en Madriz Bistro, en Crans-Montana: la tarjeta regalo del chef Jhonny Setjo. Elija el importe, añada unas palabras y el restaurante se encarga del resto.',
+    eyebrow: 'Tarjeta regalo', crumb: 'Tarjeta regalo', heroTitle: 'Regale <em>Madriz.</em>',
+    lead: 'Una cena junto al lago Grenon, la cocina del chef Jhonny Setjo, una buena botella elegida por Eva: la tarjeta regalo de Madriz, para cualquier ocasión.',
+    card: 'Tarjeta regalo', for: 'Para', from: 'De parte de', value: 'Valor',
+    stepsTitle: 'Cómo <em>funciona</em>',
+    steps: [
+      ['Elija', 'el importe y, si lo desea, añada unas palabras para quien la reciba.'],
+      ['Envíe', 'su solicitud en un clic, por WhatsApp o por correo, directamente al restaurante.'],
+      ['Reciba', 'la tarjeta: Madriz se pondrá en contacto con usted para el pago y la entrega.'],
+    ],
+    formTitle: 'Su <em>solicitud</em>',
+    amount: 'Importe', other: 'Otro', otherPh: 'Importe libre', currency: 'CHF',
+    forPh: 'Nombre de la persona', fromPh: 'Su nombre', message: 'Unas palabras (opcional)', messagePh: '¡Feliz cumpleaños! Que disfrutes en Madriz…',
+    you: 'Sus datos', name: 'Su nombre', phone: 'Teléfono', email: 'Correo (opcional)',
+    sendWa: 'Enviar por WhatsApp', sendMail: 'Enviar por correo',
+    note: 'Sin pago en línea: su solicitud se envía al restaurante, que se pondrá en contacto con usted.',
+    missing: 'Indique el importe, su nombre y su teléfono.',
+    subject: 'Solicitud de tarjeta regalo Madriz',
+    msg: { hello: 'Hola Madriz, me gustaría pedir una tarjeta regalo.', amount: 'Importe', for: 'Para', from: 'De parte de', message: 'Unas palabras', me: 'Mis datos', end: 'Por favor, contácteme para el pago y la entrega de la tarjeta.' },
+    preview: 'Vista previa de la tarjeta', yourName: 'Nombre', ask: '¿Una pregunta?', askText: 'Llámenos o escríbanos:',
+  },
+}[lang];
+const cfg = { wa: c.whatsapp, email: c.email, subject: T.subject, msg: T.msg, currency: T.currency, missing: T.missing };
+---
+<Base title={T.title} description={T.description} image={imgUrl('restaurant-exterieur/terrasse-vue-etang-grenon', 1200)}>
+  <PageHero eyebrow={T.eyebrow} crumb={T.crumb} title={T.heroTitle} lead={T.lead} />
+
+  <section class="section gift" style="padding-top:0" aria-labelledby="gift-form-title">
+    <div class="wrap gift-layout">
+      <!-- La carte (aperçu en direct) -->
+      <div class="gift-visual">
+        <GiftCardArt live />
+        <div class="gift-photo"><Img src="restaurant-exterieur/terrasse-vue-etang-grenon" sizes="(max-width: 900px) 100vw, 40vw" position="50% 40%" /></div>
+      </div>
+
+      <!-- Le formulaire -->
+      <div class="gift-copy">
+        <h2 class="title-m" data-reveal set:html={T.stepsTitle} />
+        <ol class="gift-steps">
+          {T.steps.map(([b, t], i) => <li data-reveal style={`--d:${i * 0.08}s`}><span class="gs-n">0{i + 1}</span><p><strong>{b}</strong> {t}</p></li>)}
+        </ol>
+
+        <form class="gift-form" data-gift-form data-cfg={JSON.stringify(cfg)} novalidate>
+          <h2 id="gift-form-title" class="title-m" set:html={T.formTitle} />
+          <fieldset class="gf-amounts">
+            <legend>{T.amount}</legend>
+            <div class="gf-chips">
+              {AMOUNTS.map((a) => (
+                <label class="gf-chip"><input type="radio" name="amount" value={a} checked={a === 100} /><span>{a} {T.currency}</span></label>
+              ))}
+              <label class="gf-chip"><input type="radio" name="amount" value="other" /><span>{T.other}</span></label>
+            </div>
+            <label class="gf-other" hidden data-gf-other><span class="sr-only">{T.otherPh}</span><input type="number" name="other" min="10" step="5" inputmode="numeric" placeholder={T.otherPh} /> <em>{T.currency}</em></label>
+          </fieldset>
+          <div class="gf-grid">
+            <label><span>{T.for}</span><input type="text" name="for" autocomplete="off" placeholder={T.forPh} maxlength="60" /></label>
+            <label><span>{T.from}</span><input type="text" name="from" autocomplete="given-name" placeholder={T.fromPh} maxlength="60" /></label>
+          </div>
+          <label><span>{T.message}</span><textarea name="message" rows="3" maxlength="300" placeholder={T.messagePh}></textarea></label>
+          <p class="gf-sub">{T.you}</p>
+          <div class="gf-grid gf-grid--3">
+            <label><span>{T.name} *</span><input type="text" name="name" autocomplete="name" required maxlength="80" /></label>
+            <label><span>{T.phone} *</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30" /></label>
+            <label><span>{T.email}</span><input type="email" name="email" autocomplete="email" maxlength="120" /></label>
+          </div>
+          <p class="gf-error" role="alert" data-gf-error hidden></p>
+          <div class="btn-row">
+            <button class="btn btn--brass" type="submit" data-channel="wa"><Icon name="whatsapp" class="btn-ico" /> {T.sendWa}</button>
+            <button class="btn" type="submit" data-channel="mail"><Icon name="mail" class="btn-ico" /> {T.sendMail}</button>
+          </div>
+          <p class="gf-note">{T.note}</p>
+        </form>
+        <p class="gift-ask"><strong>{T.ask}</strong> {T.askText} <a href={`tel:${c.phoneE164}`}>{c.phoneDisplay}</a> · <a href={`mailto:${c.email}`}>{c.email}</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-gift-form]').forEach((form) => {
+    const cfg = JSON.parse(form.dataset.cfg || '{}');
+    const card = document.querySelector('[data-gift-card]');
+    const otherBox = form.querySelector<HTMLElement>('[data-gf-other]')!;
+    const err = form.querySelector<HTMLElement>('[data-gf-error]')!;
+    const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
+    const amount = () => {
+      const pick = (form.querySelector('input[name="amount"]:checked') as HTMLInputElement | null)?.value;
+      if (pick === 'other') { const v = parseInt(val('other'), 10); return v > 0 ? v : 0; }
+      return parseInt(pick || '0', 10);
+    };
+    const paint = () => {
+      const isOther = (form.querySelector('input[name="amount"]:checked') as HTMLInputElement | null)?.value === 'other';
+      otherBox.hidden = !isOther;
+      const set = (sel: string, v: string) => { const el = card?.querySelector(sel); if (el) el.textContent = v; };
+      set('[data-gc-amount]', amount() ? String(amount()) : '—');
+      set('[data-gc-for]', val('for') || '—');
+      set('[data-gc-from]', val('from') || '—');
+    };
+    form.addEventListener('input', paint);
+    form.addEventListener('change', paint);
+    paint();
+    let channel = 'wa';
+    form.querySelectorAll<HTMLButtonElement>('[data-channel]').forEach((b) => b.addEventListener('click', () => (channel = b.dataset.channel || 'wa')));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!amount() || !val('name') || !val('phone')) { err.textContent = cfg.missing; err.hidden = false; return; }
+      err.hidden = true;
+      const m = cfg.msg;
+      const lines = [
+        m.hello, '',
+        `${m.amount} : ${amount()} ${cfg.currency}`,
+        val('for') ? `${m.for} : ${val('for')}` : null,
+        val('from') ? `${m.from} : ${val('from')}` : null,
+        val('message') ? `${m.message} : ${val('message')}` : null,
+        '', `${m.me} : ${val('name')} · ${val('phone')}${val('email') ? ' · ' + val('email') : ''}`,
+        '', m.end,
+      ].filter((l) => l !== null);
+      const text = lines.join('\n').replace(/\n{3,}/g, '\n\n');
+      const url = channel === 'mail'
+        ? `mailto:${cfg.email}?subject=${encodeURIComponent(cfg.subject)}&body=${encodeURIComponent(text)}`
+        : `${cfg.wa}?text=${encodeURIComponent(text)}`;
+      if (channel === 'mail') window.location.href = url; else window.open(url, '_blank', 'noopener');
+    });
+  });
+</script>

@@ -7,6 +7,8 @@ import Icon from '../components/Icon.astro';
 import Hours from '../components/Hours.astro';
 import Lightbox from '../components/Lightbox.astro';
 import ChefStack from '../components/ChefStack.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
+import GiftCardArt from '../components/GiftCardArt.astro';
 import { getLang, r } from '../i18n';
 import { getSite, getStory } from '../i18n/data';
 import { ui } from '../i18n/ui';
@@ -35,7 +37,7 @@ const T = {
     noteText: 'L’œillet rouge, emblème de Madrid, fleurit sur les tables. Les lumières sont basses, le bois omniprésent, la table toujours généreuse.',
     terraceEyebrow: 'La terrasse', terraceTitle: 'Face à l’étang Grenon.',
     terraceText: 'L’été au soleil, l’hiver sous les plaids et les fourrures : la terrasse de Madriz offre une vue imprenable sur l’étang Grenon et les lettres de Crans-Montana.',
-    visit: 'Visiter le restaurant', wines: 'Les vins', winesTitle: 'Le vin, <em>une autre façon</em> de raconter une histoire.', meetEva: 'Rencontrer Eva', evaEyebrow: 'Eva Morella · Les vins', evaRole: 'Épouse du chef Jhonny Setjo et co-fondatrice de Madriz · salle & vins',
+    visit: 'Visiter le restaurant', wines: 'Les vins', winesTitle: 'Le vin, <em>une autre façon</em> de raconter une histoire.', meetEva: 'Rencontrer Eva', reviewsAria: 'Avis Google et carte cadeau', giftEyebrow: 'Carte cadeau', giftTitle: 'Offrez <em>Madriz.</em>', giftText: 'Un dîner au bord de l’étang Grenon, la cuisine de Jhonny, les vins d’Eva : la carte cadeau Madriz se commande en quelques clics, le restaurant s’occupe du reste.', giftCta: 'Offrir une carte cadeau', evaEyebrow: 'Eva Morella · Les vins', evaRole: 'Épouse du chef Jhonny Setjo et co-fondatrice de Madriz · salle & vins',
     gallery: 'Galerie', galleryTitle: 'Instants <em>Madriz</em>', allGallery: 'Toute la galerie',
     lieuTitle: 'Au bord de <em>l’étang Grenon.</em>',
     lieuText: 'Au cœur de Crans-Montana, tout près de l’étang Grenon et des grandes lettres de la station, face aux sommets des Alpes valaisannes.',
@@ -58,7 +60,7 @@ const T = {
     noteText: 'The red carnation, emblem of Madrid, blooms on every table. The lights are low, wood is everywhere, and the table is always generous.',
     terraceEyebrow: 'The terrace', terraceTitle: 'Facing the Étang Grenon.',
     terraceText: 'In the sun in summer, under throws and furs in winter: the Madriz terrace offers a stunning view of the Étang Grenon and the Crans-Montana letters.',
-    visit: 'Visit the restaurant', wines: 'Wines', winesTitle: 'Wine, <em>another way</em> of telling a story.', meetEva: 'Meet Eva', evaEyebrow: 'Eva Morella · Wines', evaRole: 'Wife of chef Jhonny Setjo and co-founder of Madriz · dining room & wines',
+    visit: 'Visit the restaurant', wines: 'Wines', winesTitle: 'Wine, <em>another way</em> of telling a story.', meetEva: 'Meet Eva', reviewsAria: 'Google reviews and gift card', giftEyebrow: 'Gift card', giftTitle: 'Give <em>Madriz.</em>', giftText: 'A dinner beside the Étang Grenon, Jhonny’s cooking, Eva’s wines: order the Madriz gift card in a few clicks and the restaurant takes care of the rest.', giftCta: 'Give a gift card', evaEyebrow: 'Eva Morella · Wines', evaRole: 'Wife of chef Jhonny Setjo and co-founder of Madriz · dining room & wines',
     gallery: 'Gallery', galleryTitle: 'Madriz <em>moments</em>', allGallery: 'Full gallery',
     lieuTitle: 'Beside <em>the Étang Grenon.</em>',
     lieuText: 'In the heart of Crans-Montana, close to the Étang Grenon and the resort’s giant letters, facing the peaks of the Valais Alps.',
@@ -81,7 +83,7 @@ const T = {
     noteText: 'El clavel rojo, emblema de Madrid, florece en las mesas. Las luces son tenues, la madera lo llena todo y la mesa siempre es generosa.',
     terraceEyebrow: 'La terraza', terraceTitle: 'Frente al lago Grenon.',
     terraceText: 'Al sol en verano, bajo mantas y pieles en invierno: la terraza de Madriz ofrece unas vistas inmejorables al lago Grenon y a las letras de Crans-Montana.',
-    visit: 'Visitar el restaurante', wines: 'Los vinos', winesTitle: 'El vino, <em>otra manera</em> de contar una historia.', meetEva: 'Conocer a Eva', evaEyebrow: 'Eva Morella · Los vinos', evaRole: 'Esposa del chef Jhonny Setjo y cofundadora de Madriz · sala y vinos',
+    visit: 'Visitar el restaurante', wines: 'Los vinos', winesTitle: 'El vino, <em>otra manera</em> de contar una historia.', meetEva: 'Conocer a Eva', reviewsAria: 'Reseñas de Google y tarjeta regalo', giftEyebrow: 'Tarjeta regalo', giftTitle: 'Regale <em>Madriz.</em>', giftText: 'Una cena junto al lago Grenon, la cocina de Jhonny, los vinos de Eva: pida la tarjeta regalo de Madriz en unos clics y el restaurante se encarga del resto.', giftCta: 'Regalar una tarjeta', evaEyebrow: 'Eva Morella · Los vinos', evaRole: 'Esposa del chef Jhonny Setjo y cofundadora de Madriz · sala y vinos',
     gallery: 'Galería', galleryTitle: 'Instantes <em>Madriz</em>', allGallery: 'Toda la galería',
     lieuTitle: 'A orillas <em>del lago Grenon.</em>',
     lieuText: 'En el corazón de Crans-Montana, muy cerca del lago Grenon y de las grandes letras de la estación, frente a las cumbres de los Alpes del Valais.',
@@ -142,7 +144,7 @@ const mosaic = [
       <div class="wrap">
         <a class="hero-scroll" href="#univers"><i aria-hidden="true"></i> {T.scroll}</a>
         <span class="hide-sm">{T.strap}</span>
-        <span>{c.street}</span>
+        <a class="hero-address" href={c.directions} data-directions={c.appleDirections} target="_blank" rel="noopener">{c.street}</a>
       </div>
     </div>
     <span class="hero-vertical" aria-hidden="true">{T.vertical}</span>
@@ -242,7 +244,7 @@ const mosaic = [
           </figure>
         ))}
       </div>
-      <CuisineReading show={['text', 'facts', 'horizons']} />
+      <CuisineReading show={['text', 'horizons']} photo="gastronomie/creation-assiette-noire" />
       <div class="menu-cta" data-reveal>
         <div>
           <span class="eyebrow eyebrow--plain">{site.menuPdf.label}</span>
@@ -352,12 +354,28 @@ const mosaic = [
       <div class="lieu-card">
         <span class="eyebrow" data-reveal>08 — Crans-Montana</span>
         <h2 id="lieu-title" data-split data-reveal="fade" set:html={T.lieuTitle} />
-        <address data-reveal>{c.street}<br />{c.postalCode} {c.city} · {c.region}</address>
+        <address data-reveal><a class="addr-link" href={c.directions} data-directions={c.appleDirections} target="_blank" rel="noopener">{c.street}<br />{c.postalCode} {c.city} · {c.region}</a></address>
         <p data-reveal>{T.lieuText}</p>
         <div class="parking" data-reveal><b>P</b>{c.parking}</div>
         <div class="btn-row" data-reveal>
-          <a class="btn btn--brass" href={c.mapsLink} target="_blank" rel="noopener">{T.directions} <span class="btn-arrow"></span></a>
+          <a class="btn btn--brass" href={c.directions} data-directions={c.appleDirections} target="_blank" rel="noopener">{T.directions} <span class="btn-arrow"></span></a>
           <a class="btn" href={`${r('contact', lang)}#carte`}>{T.seeMap}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AVIS GOOGLE & CARTE CADEAU ================= -->
+  <section class="section" id="avis" aria-label={T.reviewsAria}>
+    <div class="wrap">
+      <GoogleReviews />
+      <div class="gift-band">
+        <div data-reveal="image"><GiftCardArt amount="100" /></div>
+        <div data-reveal>
+          <span class="eyebrow">{T.giftEyebrow}</span>
+          <h2 class="title-l" set:html={T.giftTitle} />
+          <p>{T.giftText}</p>
+          <p class="btn-row" style="margin-top:1.8rem"><a class="btn btn--brass" href={r('giftcard', lang)}>{T.giftCta} <span class="btn-arrow"></span></a></p>
         </div>
       </div>
     </div>
